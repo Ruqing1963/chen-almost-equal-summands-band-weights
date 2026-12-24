@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,graphicx}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{computation}[theorem]{Numerical statement}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\numberwithin{equation}{section}
+
+\title{Chen's theorem with almost equal summands\\ and with small primes\\ via band-weight linear programming}
+\author{Ruqing Chen\thanks{Independent Researcher, Montreal, Quebec, Canada. \texttt{ruqing@hotmail.com}.
+Scripts, logs and figures accompany this draft (\texttt{chen\_short\_small\_lp.py},
+\texttt{verify\_short\_small\_enclosure.py}):
+\url{https://github.com/Ruqing1963/chen-almost-equal-summands-band-weights}.}}
+\date{Draft of 24 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
+Theorem~\ref{thm:main}, on the mean value theorem of Wu (Lemma~\ref{lem:wu}, quoted from the literature) and on the
+computer-assisted enclosure of Proposition~\ref{prop:encl}. Proposition~\ref{prop:B} is conditional. The other
+decimal values are floating-point output.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N$ be a large even integer and $P_2$ an integer with at most two prime factors. We study the two classical
+localised forms of Chen's theorem: $N=p+P_2$ with $|p-N/2|\le N^{\theta}$ (almost equal summands), where the
+published exponent is $\theta=0.97$ (Cai, 2008), and $N=p+P_2$ with $p\le N^{\theta}$ (small primes), where the
+exponents are $0.941$ (Cai, 2015) and $0.9409$ (R.~Li, preprint). We use sieve weights that are constant on bands
+of the logarithmic sizes of the prime factors of $N-p$, with single and pair marks. The lower bound is a concave
+piecewise linear function of the weight, so that the best weight solves a linear programme; the arithmetic input is
+the linear sieve, the Bombieri--Vinogradov theorem in short intervals, and Chen's switching principle with the
+mean value theorem of Wu. For an explicit weight on eight bands the functional at $\theta=0.969$ is enclosed in
+$[0.0189,0.0245]$ by an independent computation with guaranteed error bounds. Hence every large even $N$ is
+$p+P_2$ with $|p-N/2|\le N^{0.969}$. For small primes the range of Wu's theorem does not cover all the products
+that have to be switched; with that theorem alone the programme stops near $0.955$. Under the hypothesis that the
+mean value theorem holds for all these products, the same weight gives $p\le N^{0.939}$. The programme is
+negative at $\theta=0.968$ and at $\theta=0.935$ respectively, so the method does not reach $0.96$ or $0.93$.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The two problems}
+Throughout, $N$ is a large even integer, $p,p',q,r,\ell$ denote primes, $\cL=\log N$, and
+\[
+ C_N=\prod_{\ell>2}\Bigl(1-\frac1{(\ell-1)^2}\Bigr)\prod_{\ell\mid N,\ \ell>2}\frac{\ell-1}{\ell-2}.
+\]
+Chen's theorem states that $N=p+P_2$ is solvable. For $\frac12<\theta\le1$ put
+\begin{align*}
+ R_{\mathrm{short}}(N,\theta)&=\#\{p:\ |p-N/2|\le N^{\theta},\ N-p=P_2\},\\
+ R_{\mathrm{small}}(N,\theta)&=\#\{p\le N^{\theta}:\ N-p=P_2\}.
+\end{align*}
+In the first problem both summands lie in $[N/2-N^{\theta},N/2+N^{\theta}]$. Table~\ref{tab:hist} and
+Figure~\ref{fig:hist} list the exponents for which $R>0$ has been proved for all large even $N$.
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll@{\qquad}lll}\toprule
+\multicolumn{3}{c}{almost equal summands}&\multicolumn{3}{c}{small primes}\\
+$\theta$ & author & reference & $\theta$ & author & reference\\\midrule
+$0.98$ & Ross & \cite{Ross78} & $0.95$ & Cai & \cite{Cai02}\\
+$0.974$, $0.973$ & Wu & \cite{Wu93,Wu94} & $0.945$ & Li and Cai & \cite{LiCai}\\
+$0.9729$ & Salerno and Vitolo & \cite{SV} & $0.941$ & Cai & \cite{Cai15}\\
+$0.972$ & Cai and Lu & \cite{CaiLu} & $0.9409$ & R.~Li (preprint) & \cite{RLi}\\
+$0.971$ & Wu & \cite{Wu04} & & &\\
+$0.97$ & Cai & \cite{Cai08} & & &\\\bottomrule
+\end{tabular}
+\caption{Exponents in the literature, as listed in \cite{RLi}. The value $0.9409$ is Theorem~1.2 of the seventh
+version of \cite{RLi} and is not published in a journal; \cite{RLi} also extends $0.97$ to $N=ap+bP_2$.}\label{tab:hist}
+\end{table}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.95\textwidth]{fig1_exponent_history.pdf}
+\caption{Exponents for the two problems. Solid red: Theorem~\ref{thm:A}. Dashed red: the conditional
+Proposition~\ref{prop:B}.}\label{fig:hist}
+\end{figure}
+
+\subsection{Band weights}
+Fix $0<\alpha_0<\frac14$ and band edges $\alpha_0=e_0<e_1<\dots<e_M<e_{M+1}=1$; the last band $[e_M,1)$ is
+unmarked. For an integer $n$ without prime factor below $N^{\alpha_0}$ let $n_i$ be the number of its distinct
+prime factors in $[N^{e_i},N^{e_{i+1}})$. A \emph{band weight} is
+\begin{equation}\label{eq:W}
+ W(n)=1-\sum_{i<M}\varphi_i\,n_i+\sum_{i<j<M}\psi_{ij}\,n_in_j+\sum_{i<M}\psi_{ii}\binom{n_i}{2},\qquad \varphi_i,\psi_{ij}\ge0,
+\end{equation}
+where $\psi_{ij}$ may be non-zero only if $e_{i+1}+e_{j+1}\le\frac12$. A \emph{pattern} $P$ is a multiset of
+bands of cardinality $k\ge2$; a squarefree $n$ has pattern $P$ if $P$ is the multiset of the bands of its prime
+factors. The weight is constant on patterns, with value $W_P$. The \emph{mass} of $P$ is
+\begin{equation}\label{eq:mass}
+ \mu_P=\frac1{\prod_in_i(P)!}\int_{t_j\in\text{bands of }P,\ \sum t_j=1}\frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k}.
+\end{equation}
+
+\begin{definition}[data of the two problems]\label{def:data}
+For $\frac35<\theta\le1$ put
+\[
+\begin{array}{lll}
+ \text{almost equal summands:}& \lambda=\theta-\tfrac12, & K=\dfrac4{\theta-\frac12},\\[2mm]
+ \text{small primes:}& \lambda=\dfrac\theta2, & K=\dfrac{4\theta}{\theta-\frac12},
+\end{array}
+\qquad c_{\mathrm{sw}}=\frac{5-5\theta}2 .
+\]
+Here $N^{\lambda}$ is the level of distribution of the sequence $N-p$, $K$ is the price of the switched sieve
+(Section~\ref{sec:switch}), and $N^{c_{\mathrm{sw}}}$ is the least size of the prime that is switched. A pattern
+is \emph{admissible} if its largest band $[e,e')$ has $e>c_{\mathrm{sw}}$. A band weight is \emph{admissible} if
+$e_M<\lambda$ and $W_P\le0$ for every pattern $P$ with $|P|\ge3$ that is not admissible.
+\end{definition}
+
+Let $A_\pm$ be the functions of the linear sieve in the normalisation $A_+(s)=sF(s)/(2e^{\gamma})$,
+$A_-(s)=sf(s)/(2e^{\gamma})$, so that $A_+=1$ on $[1,3]$, $A_-=0$ on $[0,2]$ and $A_\pm'(s)=A_\mp(s-1)/(s-1)$. Define
+\begin{align}
+ U_i&=\int_{e_i}^{e_{i+1}}\frac{4A_+(\max((\lambda-t)/\alpha_0,1))}{\lambda-t}\,\frac{dt}t,\qquad
+ P_{ij}=\iint\frac{4A_-((\lambda-u-v)/\alpha_0)}{\lambda-u-v}\,\frac{du\,dv}{uv},\notag\\
+ \Lambda(\lambda,K;\varphi,\psi)&=\frac{4A_-(\lambda/\alpha_0)}{\lambda}-\sum_{i<M}\varphi_iU_i+\sum_{i\le j}\psi_{ij}P_{ij}
+ -K\sum_{|P|\ge3}\mu_P\,[W_P]_+ ,\label{eq:Lambda}
+\end{align}
+where $P_{ij}$ is taken over the box of the bands $i,j$ (with $u<v$ if $i=j$) and its integrand is $0$ for
+$\lambda-u-v\le2\alpha_0$. We write $\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)$ and
+$\Lambda_{\mathrm{small}}(\theta;\varphi,\psi)$ for the functional with the data of the first and of the second
+problem, and $C_{\mathrm{short}}(\theta)$, $C_{\mathrm{small}}(\theta)$ for the suprema over admissible weights.
+
+\subsection{Results}
+
+\begin{theorem}[weighted inequality]\label{thm:main}
+Let $\frac35<\theta\le1$ and $\varepsilon>0$, and let $(\varphi,\psi)$ be an admissible band weight for the
+problem in question. Then for all large even $N$
+\begin{align*}
+ \#\{N/2<p\le N/2+U:\ N-p=P_2\}&\ge\bigl(\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)-\varepsilon\bigr)\frac{C_NU}{\cL^2},
+ \qquad U=(N/3)^{\theta},\\
+ R_{\mathrm{small}}(N,\theta)&\ge\bigl(\Lambda_{\mathrm{small}}(\theta;\varphi,\psi)-\varepsilon\bigr)\frac{C_NN^{\theta}}{\theta\cL^2}.
+\end{align*}
+Both functionals are concave and piecewise linear in $(\varphi,\psi)$, and the admissible weights form a
+polyhedron; hence $C_{\mathrm{short}}(\theta)$ and $C_{\mathrm{small}}(\theta)$ are values of linear programmes.
+The proof uses the linear sieve, the Bombieri--Vinogradov theorem (in short intervals for the first problem),
+the prime number theorem in short intervals, and the mean value theorem of Wu \textup{(Lemma~\ref{lem:wu})}.
+\end{theorem}
+
+\begin{theorem}[almost equal summands]\label{thm:A}
+For all sufficiently large even $N$,
+\[
+ R_{\mathrm{short}}(N,0.969)\ \ge\ 0.006\,\frac{C_N\,N^{0.969}}{\log^2N}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:A}
+Every sufficiently large even integer $N$ can be written as $N=p+P_2$ with
+\[
+ \tfrac N2-N^{0.969}\le p,\ P_2\le\tfrac N2+N^{0.969}.
+\]
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:A}]
+The weight $W^\ast$ of Table~\ref{tab:weight} is admissible for the first problem at $\theta=0.969$, and
+$\Lambda_{\mathrm{short}}(0.969;W^\ast)\ge0.018911$ (Proposition~\ref{prop:encl}). Theorem~\ref{thm:main} with
+$\varepsilon=9\cdot10^{-4}$ gives at least $0.018\,C_NU/\cL^2$ primes $p\in(N/2,N/2+U]$ with $N-p=P_2$, and
+$U=(N/3)^{0.969}>N^{0.969}/3$. For these $p$ both $p$ and $N-p$ lie within $N^{0.969}$ of $N/2$.
+\end{proof}
+
+The published exponent is $0.97$ \cite{Cai08}; we know of no smaller value in print or in preprint form. The
+gain is small, and it has the same source as the constant $0.9358$ for Chen's theorem in the companion
+manuscript \cite{P12}: the weight is chosen by a linear programme, and the functional is evaluated by a program
+instead of by hand. The result is ineffective.
+
+For small primes the situation is different. The integers $n=N-p$ all of whose prime factors are below
+$N^{c_{\mathrm{sw}}}$ cannot be written as $n=ap'$ with $a$ in the range of Wu's theorem, and
+$c_{\mathrm{sw}}=0.1475$ at $\theta=0.941$. An admissible weight must be $\le0$ on them, and with this restriction
+the programme is positive only for $\theta\ge0.955$ (Numerical statement~\ref{num:lp}). Cai \cite{Cai15} proved a
+separate mean value theorem for the products that occur in his weight; \cite{RLi} uses the same theorem. We
+state the corresponding assumption for band weights.
+
+\begin{hypothesis}[M$(\theta,\alpha_0)$]\label{hyp:M}
+The estimate of Lemma~\ref{lem:wu} holds with $t=\theta$ and with the range $k\le x^{\beta}$ replaced by
+$k\le x^{1-\alpha_0}$, for every $g$ that is the indicator function of the squarefree integers with a given
+pattern, restricted to an interval. Moreover, for every pattern $P$ the number of squarefree integers with
+pattern $P$ in $(x-x^{\theta},x]$ is at most $(\mu_P+o(1))\,x^{\theta}/\log x$.
+\end{hypothesis}
+
+\begin{proposition}[small primes, conditional]\label{prop:B}
+Assume Hypothesis \textup{M}$(0.939,\frac9{125})$. Then for all sufficiently large even $N$,
+\[
+ R_{\mathrm{small}}(N,0.939)\ \ge\ 0.02\,\frac{C_N\,N^{0.939}}{\log^2N},
+\]
+and in particular $N=p+P_2$ is solvable with $p\le N^{0.939}$.
+\end{proposition}
+
+\begin{proof}
+Under the hypothesis every pattern may be switched (Section~\ref{sec:switch}), so that Theorem~\ref{thm:main}
+holds for every band weight with $e_M<\lambda$. By Proposition~\ref{prop:encl},
+$\Lambda_{\mathrm{small}}(0.939;W^\ast)\ge0.020645$, and $0.0206/0.939>0.0219$.
+\end{proof}
+
+Proposition~\ref{prop:B} is not a new unconditional exponent: Hypothesis~\ref{hyp:M} is a theorem only for
+$1-\alpha_0<(5\theta-3)/2$ (Wu) and for the particular sets of \cite{Cai15}. It shows what the band-weight
+programme gives once the arithmetic input of \cite{Cai15} is available for all patterns, namely $0.939$ against
+$0.941$ and $0.9409$.
+
+\begin{computation}[floating point, not certified]\label{num:lp}
+With bands of width $0.02$ and $\alpha_0=\lambda/6.5$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $C_{\mathrm{short}}(0.970)\approx0.062$, $C_{\mathrm{short}}(0.969)\approx0.030$,
+$C_{\mathrm{short}}(0.9685)\approx0.014$, $C_{\mathrm{short}}(0.968)\approx-0.012$,
+$C_{\mathrm{short}}(0.965)\approx-0.14$, $C_{\mathrm{short}}(0.960)\approx-0.39$.
+\item With Wu's theorem only (bands of width $0.03$): $C_{\mathrm{small}}(0.955)\approx0.144$,
+$C_{\mathrm{small}}(0.950)\approx-0.008$, $C_{\mathrm{small}}(0.941)\approx-0.171$.
+\item Under Hypothesis~\ref{hyp:M}: $C_{\mathrm{small}}(0.941)\approx0.062$, $C_{\mathrm{small}}(0.939)\approx0.029$,
+$C_{\mathrm{small}}(0.938)\approx0.013$, $C_{\mathrm{small}}(0.935)\approx-0.037$, $C_{\mathrm{small}}(0.930)\approx-0.123$.
+\end{enumerate}
+\end{computation}
+
+\section{Arithmetic input}\label{sec:input}
+
+\begin{lemma}[linear sieve]\label{lem:sieve}
+Let $\cB$ be a finite sequence of positive integers, $X>0$, and $R_d=|\cB_d|-X/\varphi(d)$ for squarefree $d$ coprime
+to $N$, where $\cB_d$ is the subsequence of the multiples of $d$. Let $P_N(w)=\prod_{\ell<w,\ \ell\nmid N}\ell$,
+$S(\cB,w)$ the number of terms of $\cB$ coprime to $P_N(w)$, $2\le w\le D$ and $s=\log D/\log w$. Then
+\begin{align*}
+ S(\cB,w)&\le XV(w)\{F(s)+o(1)\}+\sum_{d<D,\ d\mid P_N(w)}|R_d|,\\
+ S(\cB,w)&\ge XV(w)\{f(s)-o(1)\}-\sum_{d<D,\ d\mid P_N(w)}|R_d|\qquad(s\ge2),
+\end{align*}
+where $V(w)=\prod_{\ell<w,\ \ell\nmid N}(1-1/(\ell-1))=2e^{-\gamma}C_N(1+O(1/\log w))/\log w$ for $w\ge\cL^2$, and
+$o(1)\to0$ as $D\to\infty$ uniformly in $\cB$, $X$, $w$, $N$.
+\end{lemma}
+
+This is the linear sieve of Iwaniec \cite{Iw80}; see \cite[\S3.4]{P12} for the evaluation of $V(w)$. If
+$X=\xi X_0$, $w=N^{\beta}$ and $D=N^{\beta s}$, then
+\begin{equation}\label{eq:convert}
+ XV(w)F(s)=(1+o(1))\,\xi\,\frac{4A_+(s)}{\beta s}\cdot\frac{C_NX_0}{\cL},\qquad
+ XV(w)f(s)=(1+o(1))\,\xi\,\frac{4A_-(s)}{\beta s}\cdot\frac{C_NX_0}{\cL}.
+\end{equation}
+
+\begin{lemma}[Wu \cite{Wu93}, Theorem~2]\label{lem:wu}
+Let $\frac35<t\le1$, $0\le\beta<\frac{5t-3}2$, and let $g$ be a real function with $\sum_{k\le x}g(k)^2/k\ll\log^Cx$.
+For every $A>0$ there is $B=B(A,C)$ such that
+\[
+ \sum_{d\le x^{t-1/2}(\log x)^{-B}}\ \max_{x/2\le y\le x}\ \max_{(l,d)=1}\ \max_{h\le x^{t}}
+ \Bigl|\sum_{\substack{k\le x^{\beta}\\(k,d)=1}}g(k)\Bigl(\sum_{\substack{y<kp\le y+h\\ kp\equiv l\ (d)}}1-\frac1{\varphi(d)}\sum_{y<kp\le y+h}1\Bigr)\Bigr|
+ \ll\frac{x^{t}}{\log^Ax}.
+\]
+\end{lemma}
+
+We use the statement as it is quoted in \cite[Lemma~4.3]{RLi}; we have not re-derived it. With $g$ the indicator
+function of $k=1$ it contains the Bombieri--Vinogradov theorem in short intervals of Perelli, Pintz and
+Salerno \cite{PPS}: for $h\le x^{t}$, $x/2\le y\le x$,
+\begin{equation}\label{eq:pps}
+ \sum_{d\le x^{t-1/2}(\log x)^{-B}}\max_{(l,d)=1}\Bigl|\pi(y+h;d,l)-\pi(y;d,l)-\frac{\pi(y+h)-\pi(y)}{\varphi(d)}\Bigr|\ll\frac{x^{t}}{\log^Ax}.
+\end{equation}
+We also use the classical Bombieri--Vinogradov theorem, and the prime number theorem in short intervals in
+Huxley's range \cite{Huxley}: $\pi(y+h)-\pi(y)=(1+o(1))h/\log y$ uniformly for $y^{7/12+\delta}\le h\le y$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The sequence and the pointwise inequality}
+Let $\cI$ be the set of primes $p\in(N/2,N/2+U]$, $U=(N/3)^{\theta}$, in the first problem and the set of primes
+$p\le N^{\theta}$ in the second, and put
+\[
+ X_0=|\cI|,\qquad H=\frac{C_NX_0}{\cL},\qquad \cA=\{N-p:\ p\in\cI\},\qquad z=N^{\alpha_0}.
+\]
+By the prime number theorem (in short intervals in the first case), $X_0=(1+o(1))U/\cL$ and
+$X_0=(1+o(1))N^{\theta}/(\theta\cL)$ respectively, so that Theorem~\ref{thm:main} states that the number of
+$p\in\cI$ with $N-p=P_2$ is at least $(\Lambda-\varepsilon)H$. All terms of $\cA$ lie in an interval
+$(y_0,y_0+h_0]$ with $h_0\le N^{\theta}$ and $N/3<y_0<N$: $y_0=N/2-U-1$, $h_0=U$, respectively
+$y_0=N-N^{\theta}-1$, $h_0=N^{\theta}$.
+
+Let $\cN$ be the set of the $n\in\cA$ without prime factor $\ell<z$, $\ell\nmid N$, and extend $W$ to $\cN$ by
+\eqref{eq:W}. Since $n<N$ has at most $1/\alpha_0$ prime factors $\ge z$, $|W(n)|\le C_W$. Counting pairs $(n,p)$
+and triples $(n,p_1,p_2)$ in two ways,
+\begin{equation}\label{eq:interchange}
+ \sum_{n\in\cN}W(n)=S(\cA,z)-\sum_{i<M}\varphi_i\!\!\sum_{p\text{ in band }i}\!\!S(\cA_p,z)
+ +\sum_{i\le j}\psi_{ij}\!\!\sum_{\substack{p_1\text{ in band }i,\ p_2\text{ in band }j\\ p_1<p_2}}\!\!S(\cA_{p_1p_2},z).
+\end{equation}
+Let $\cN^\ast$ be the set of the squarefree $n\in\cN$ coprime to $N$. If $\ell\mid(n,N)$ with $n=N-p$ then $\ell=p$;
+an $n\in\cN$ that is not squarefree is divisible by $\ell^2$ for some $\ell\ge z$, and an interval of length $h_0$
+contains at most $h_0\ell^{-2}+1$ multiples of $\ell^2$, where only $\ell\le N^{1/2}$ matter. Hence
+\begin{equation}\label{eq:exc}
+ \#(\cN\setminus\cN^\ast)\le\cL+\sum_{z\le\ell\le N^{1/2}}\bigl(h_0\ell^{-2}+1\bigr)\le 2h_0N^{-\alpha_0}+N^{1/2}=o(H),
+\end{equation}
+because $\theta-\alpha_0>\frac12$. For $n\in\cN^\ast$ we claim
+\begin{equation}\label{eq:pointwise}
+ \mathbf 1[\omega(n)\le2]\ \ge\ W(n)-[W(n)]_+\,\mathbf 1[\omega(n)\ge3].
+\end{equation}
+If $\omega(n)\ge3$ the right side is $\le0$. If $n$ is prime then $n>N/3$ lies in no marked band, since
+$e_M<\lambda\le\frac12$, and $W(n)=1$. If $n=rq$ with $r<q$ and both primes lie in marked bands $i\le j$, then
+$\psi_{ij}=0$, because otherwise $n<N^{e_{i+1}+e_{j+1}}\le N^{1/2}$; so $W(n)\le1$ in all cases. Summing
+\eqref{eq:pointwise} over $\cN^\ast$, and using that an admissible weight has $W_P\le0$ on the patterns that are
+not admissible,
+\begin{equation}\label{eq:sum}
+ \#\{p\in\cI:\ N-p=P_2\}\ \ge\ \sum_{n\in\cN}W(n)-C_W\,\#(\cN\setminus\cN^\ast)-\sum_{\substack{|P|\ge3\\ P\text{ admissible}}}[W_P]_+\,T_P ,
+\end{equation}
+where $T_P$ is the number of squarefree $n\in\cN$ with pattern $P$. It remains to prove, for every $\varepsilon>0$
+and large $N$,
+\begin{align}
+ S(\cA,z)&\ge\bigl(4A_-(\lambda/\alpha_0)/\lambda-\varepsilon\bigr)H,\label{eq:L1}\\
+ \sum_{p\text{ in band }i}S(\cA_p,z)&\le(U_i+\varepsilon)H\qquad(i<M),\label{eq:L2}\\
+ \sum_{\substack{p_1\text{ in band }i,\ p_2\text{ in band }j\\ p_1<p_2}}S(\cA_{p_1p_2},z)&\ge(P_{ij}-\varepsilon)H\qquad(i\le j<M),\label{eq:L3}\\
+ T_P&\le(K\mu_P+\varepsilon)H\qquad(P\text{ admissible}).\label{eq:L4}
+\end{align}
+Inserting \eqref{eq:interchange}, \eqref{eq:exc} and \eqref{eq:L1}--\eqref{eq:L4} in \eqref{eq:sum} gives the
+theorem, since the number of patterns is finite. Concavity and piecewise linearity of $\Lambda$ follow from the
+convexity of $x\mapsto[x]_+$ and $K\mu_P\ge0$; the conditions $W_P\le0$ are linear.
+
+\subsection{The sieve bounds \eqref{eq:L1}--\eqref{eq:L3}}
+For squarefree $m$ coprime to $N$ put $r_m=|\cA_m|-X_0/\varphi(m)$, where $|\cA_m|=\#\{p\in\cI:\ p\equiv N\ (m)\}$.
+Let $D_0=N^{\lambda}\cL^{-B}$. In the first problem \eqref{eq:pps} with $x=N$, $t=\theta$, $y=N/2$, $h=U$ gives
+$\sum_{m<D_0}|r_m|\ll U\cL^{-3}$, since $x^{t-1/2}=N^{\lambda}$. In the second problem the Bombieri--Vinogradov
+theorem for the primes up to $N^{\theta}$ gives $\sum_{m<D_0}|r_m|\ll N^{\theta}\cL^{-3}$, since
+$(N^{\theta})^{1/2}=N^{\lambda}$. In both cases the sum is $o(H)$.
+
+The rest is as in \cite[Proposition~3.6]{P12}, with $\frac12$ replaced by $\lambda$ and $N/\cL$ by $X_0$. For
+\eqref{eq:L1} apply Lemma~\ref{lem:sieve} to $\cA$ with $X=X_0$, $w=z$, $D=D_0$ and use \eqref{eq:convert} with
+$\beta=\alpha_0$, $s=\lambda/\alpha_0-o(1)$. For \eqref{eq:L2}, let $p\nmid N$ be in band $i$; since
+$e_{i+1}\le e_M<\lambda$, $D=D_0/p\to\infty$. Lemma~\ref{lem:sieve} for $\cA_p$ with $X=X_0/(p-1)$,
+$w=\min(z,D)$ and \eqref{eq:convert} give
+\[
+ S(\cA_p,z)\le\frac{1+o(1)}{p-1}\cdot\frac{4A_+(\max(\lambda_p/\alpha_0,1))}{\lambda_p}\,H+\sum_{d<D_0/p,\ d\mid P_N(w)}|r_{pd}|,
+ \qquad\lambda_p=\frac{\log(D_0/p)}{\cL},
+\]
+and summation over $p$ by Mertens' theorem gives $U_i$; in the remainder $m=pd$ determines $p$. The primes
+$p\mid N$ contribute at most $\cL$. For \eqref{eq:L3} we use $S(\cA_{p_1p_2},z)\ge0$ unless
+$D=D_0/(p_1p_2)\ge z^2$, and in that case the lower bound of Lemma~\ref{lem:sieve} with $w=z$; $m=p_1p_2d$
+determines $\{p_1,p_2\}$.
+
+\subsection{Switching: proof of \eqref{eq:L4}}\label{sec:switch}
+Let $P$ be an admissible pattern, $k=|P|\ge3$, $[e,e')$ its largest band, $n^\ast$ the multiplicity of that band
+in $P$, $P'$ the multiset $P$ with one copy of the largest band removed, and $\cM$ the set of the squarefree
+integers with pattern $P'$. A squarefree $n$ with pattern $P$ has exactly $n^\ast$ representations $n=ap'$ with
+$a\in\cM$ and $p'$ a prime in $[N^{e},N^{e'})$, and $n\in\cA$ means that $n\in(y_0,y_0+h_0]$ and $N-n$ is a prime
+of $\cI$. Hence
+\begin{equation}\label{eq:sw1}
+ n^\ast T_P\le\#\{(a,p'):\ a\in\cM,\ N^{e}\le p'<N^{e'},\ y_0<ap'\le y_0+h_0,\ N-ap'\text{ prime}\}.
+\end{equation}
+Here $a<N^{1-e}$, and $e>c_{\mathrm{sw}}$ means
+\begin{equation}\label{eq:range}
+ 1-e<\frac{5\theta-3}2 .
+\end{equation}
+Let $\Delta=1+\cL^{-2}$ and $A_j=z\Delta^{j}$, $0\le j\le J\ll\cL^{3}$. For $a\in[A_j,A_{j+1})$ the conditions on
+$p'$ imply that $ap'$ lies in the interval
+\[
+ \cI_j=(y_0,y_0+h_0]\cap[A_jN^{e},A_{j+1}N^{e'}),
+\]
+which does not depend on $a$. Let $\cB$ be the sequence of the numbers $N-ap'$ over all $j$, all
+$a\in\cM\cap[A_j,A_{j+1})$ and all primes $p'$ with $ap'\in\cI_j$; it contains the sequence in \eqref{eq:sw1}. Let
+$D_1=x^{\theta-1/2}(\log x)^{-B}$ with $x=N-2U-2$ in the first problem and $x=N$ in the second, and $w=D_1^{1/2}$.
+In both problems $x/2\le y_0$, $y_0+h_0\le x+1$ and $h_0\le x^{\theta}$; for the first problem this is the reason
+for the choice $U=(N/3)^{\theta}$. A prime term of $\cB$ is coprime to $P_N(w)$ or smaller than $w$, so
+\begin{equation}\label{eq:sw2}
+ n^\ast T_P\le S(\cB,w)+w\cL .
+\end{equation}
+
+\emph{Remainder.} Let $X=|\cB|$, $d<D_1$ squarefree and coprime to $N$, and $g_j$ the indicator function of
+$\cM\cap[A_j,A_{j+1})$. If $d\mid N-ap'$ then $(a,d)=1$, and
+\[
+ |\cB_d|-\frac X{\varphi(d)}=\sum_{j\le J}\sum_{(a,d)=1}g_j(a)\Bigl(\sum_{\substack{ap'\in\cI_j\\ ap'\equiv N\ (d)}}1-\frac1{\varphi(d)}\sum_{ap'\in\cI_j}1\Bigr)
+ -\frac1{\varphi(d)}\sum_{j\le J}\sum_{(a,d)>1}g_j(a)\sum_{ap'\in\cI_j}1 .
+\]
+Each $\cI_j$ is an interval $(y,y+h]$ with $x/2\le y\le x$ and $h\le x^{\theta}$, up to one end point. By
+\eqref{eq:range} and $x>N/3$ there is $\beta<(5\theta-3)/2$ with $N^{1-e}\le x^{\beta}$ for large $N$, and
+$\sum_kg_j(k)^2/k\le\cL$. Lemma~\ref{lem:wu} with $t=\theta$ and $A=6$, applied to each $g_j$, bounds the
+contribution of the first term to $\sum_{d<D_1}||\cB_d|-X/\varphi(d)|$ by $J\,x^{\theta}\cL^{-6}\ll N^{\theta}\cL^{-3}$.
+If $(a,d)>1$ a prime $\ell\ge z$ divides both, and the second term contributes
+$\ll\cL^{3}(h_0z^{-1}+N^{1/2})=o(H\cL^{-1})$. Under Hypothesis~\ref{hyp:M} the same bound holds for every
+pattern, without \eqref{eq:range}.
+
+\emph{Sieve.} Lemma~\ref{lem:sieve} with $D=D_1$, $s=2$, $F(2)=e^{\gamma}$ gives
+\begin{equation}\label{eq:sw3}
+ S(\cB,w)\le X\cdot\frac{2e^{-\gamma}C_N}{\frac12(\theta-\frac12)\cL}\,(e^{\gamma}+o(1))+o(H)=\Bigl(\frac4{\theta-\frac12}+o(1)\Bigr)\frac{C_NX}{\cL}+o(H).
+\end{equation}
+
+\emph{Main term.} If $(a,p')$ is counted in $X$ then $a\in\cM$, $y_0<ap'\le y_0+h_0$ and
+$N^{e}/\Delta\le p'<\Delta N^{e'}$, so for every fixed $\eta>0$ and large $N$ the integer $a$ lies in
+$\cM(\eta)=\{a\in\cM:\ N^{1-e'-\eta}\le a\le N^{1-e+\eta}\}$ and
+\[
+ X\le\sum_{a\in\cM(\eta)}\Bigl(\pi\Bigl(\frac{y_0+h_0}a\Bigr)-\pi\Bigl(\frac{y_0}a\Bigr)\Bigr).
+\]
+The interval for $p'$ has length $h_0/a$ at height $y_0/a\asymp N/a$, and $h_0/a\ge(N/a)^{7/12+\delta}$ holds for
+$a\le N^{(12\theta-7)/5-\delta'}$; since $(12\theta-7)/5>(5\theta-3)/2$ for $\theta<1$, \eqref{eq:range} and small
+$\eta$ place $a$ in this range (for $\theta=1$ the classical prime number theorem suffices). By the prime number
+theorem in short intervals and Mertens' theorem, as in \cite[Lemma~3.5 and Proposition~3.7]{P12},
+\[
+ X\le(1+o(1))\,h_0\sum_{a\in\cM(\eta)}\frac1{a\log(N/a)}=\bigl(n^\ast\mu_P+o(1)+O(\eta)\bigr)\frac{h_0}{\cL}.
+\]
+(Under Hypothesis~\ref{hyp:M} the bound $X\le(n^\ast\mu_P+o(1))h_0/\cL$ for patterns that are not admissible is
+part of the hypothesis: by \eqref{eq:sw1}, $X$ is at most $n^\ast$ times the number of integers with pattern $P$ in
+$(y_0,y_0+h_0]$, up to the terms with $p'$ within a factor $\Delta$ of the ends of its band, which are $o(h_0/\cL)$.)
+In the first problem $h_0/\cL=(1+o(1))X_0$, and \eqref{eq:sw2}, \eqref{eq:sw3} give
+$T_P\le(4\mu_P/(\theta-\frac12)+o(1))H$. In the second problem $h_0/\cL=(\theta+o(1))X_0$, which gives
+$T_P\le(4\theta\mu_P/(\theta-\frac12)+o(1))H$. These are the values of $K$ in Definition~\ref{def:data}, and
+\eqref{eq:L4} is proved. \qed
+
+\begin{remark}
+In the second problem the sequence $N-p$ has level $N^{\theta/2}$, but the switched sequence $N-ap'$, with $ap'$ in
+an interval of length $N^{\theta}$ below $N$, has level $N^{\theta-1/2}$ only. At $\theta=0.941$ the two are
+$0.4705$ and $0.441$, and the price $K=8.535$ is nearly the same as in the first problem at $\theta=0.97$, where
+$\lambda=0.47$ and $K=8.511$. This is why the two published exponents are close to $0.97$ and $0.941$, and why one
+weight serves both problems below.
+\end{remark}
+
+\section{Computation}\label{sec:num}
+
+\subsection{The linear programme}
+The script \texttt{chen\_short\_small\_lp.py} runs on one thread in about $50$ seconds. It integrates the delay
+equations for $A_\pm$ with step $10^{-3}$, computes the pattern masses by discrete convolution on a grid of mesh
+$1/2000$, and solves the programme with the dual simplex method. The conditions $W_P\le0$ on patterns that are not
+admissible are imposed by a prohibitive price. Table~\ref{tab:cal} is the calibration and Table~\ref{tab:lp} the
+output; Figure~\ref{fig:curves} shows the two functions of $\theta$.
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lr}\toprule
+quantity & value\\\midrule
+level $\frac12$, weight $\frac12$ below $N^{1/3}$, $\alpha_0=\frac1{10}$ (Halberstam--Richert: $0.689$) & $0.6895$\\
+level $\frac12$, programme, $\alpha_0=1/13.27$, $11$ bands (\cite{P12}, $23$ bands: $0.9385$) & $0.9311$\\\midrule
+three-term weight, first problem, $\theta=0.98$ / $0.974$ / $0.97$ & $+0.135$ / $-0.071$ / $-0.217$\\
+zero of the three-term functional, first problem & $\theta=0.9760$\\
+three-term weight, second problem, $\theta=0.95$ / $0.945$ / $0.941$ & $-0.043$ / $-0.133$ / $-0.208$\\\bottomrule
+\end{tabular}
+\caption{Calibration. The first two lines are Chen's theorem without localisation. The three-term weight is $\varphi=\frac12$ below $N^{1/3}$ without pair marks, every pattern
+being switched. The weights of \cite{Wu04,Cai08,Cai15} use Chen's double sieve and further terms and are not
+reproduced here; the three-term values only locate the classical starting point (Ross: $0.98$).}\label{tab:cal}
+\end{table}
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrrrrr}\toprule
+problem & $\theta$ & $\lambda$ & $K$ & $c_{\mathrm{sw}}$ & patterns & $C(\theta)$\\\midrule
+almost equal & $0.972$ & $0.4720$ & $8.4746$ & $0.0700$ & $12057$ & $+0.1243$\\
+(Wu's theorem) & $0.970$ & $0.4700$ & $8.5106$ & $0.0750$ & $26863$ & $+0.0618$\\
+ & $0.969$ & $0.4690$ & $8.5288$ & $0.0775$ & $26596$ & $+0.0301$\\
+ & $0.9685$ & $0.4685$ & $8.5379$ & $0.0787$ & $25845$ & $+0.0141$\\
+ & $0.968$ & $0.4680$ & $8.5470$ & $0.0800$ & $25704$ & $-0.0117$\\
+ & $0.965$ & $0.4650$ & $8.6022$ & $0.0875$ & $14051$ & $-0.1399$\\
+ & $0.960$ & $0.4600$ & $8.6957$ & $0.1000$ & $26031$ & $-0.3908$\\\midrule
+small primes & $0.960$ & $0.4800$ & $8.3478$ & $0.1000$ & $2512$ & $+0.2906$\\
+(Wu's theorem) & $0.955$ & $0.4775$ & $8.3956$ & $0.1125$ & $2326$ & $+0.1442$\\
+ & $0.950$ & $0.4750$ & $8.4444$ & $0.1250$ & $2552$ & $-0.0079$\\
+ & $0.941$ & $0.4705$ & $8.5351$ & $0.1475$ & $2403$ & $-0.1714$\\\midrule
+small primes & $0.941$ & $0.4705$ & $8.5351$ & --- & $12274$ & $+0.0620$\\
+(Hypothesis~\ref{hyp:M}) & $0.939$ & $0.4695$ & $8.5558$ & --- & $12273$ & $+0.0292$\\
+ & $0.938$ & $0.4690$ & $8.5662$ & --- & $12273$ & $+0.0127$\\
+ & $0.935$ & $0.4675$ & $8.5977$ & --- & $13688$ & $-0.0375$\\
+ & $0.930$ & $0.4650$ & $8.6512$ & --- & $13447$ & $-0.1229$\\\bottomrule
+\end{tabular}
+\caption{Output of the programme (floating point). Bands of width $0.02$ ($15$ to $17$ marked bands) in the first
+and third block, $0.03$ ($11$ bands) in the second; $\alpha_0=\lambda/6.5$ or the better of $\lambda/6.2$,
+$\lambda/6.7$.}\label{tab:lp}
+\end{table}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.95\textwidth]{fig2_constant_curves.pdf}
+\caption{The optimal constants $C_{\mathrm{short}}(\theta)$ and $C_{\mathrm{small}}(\theta)$ of the programme. The red
+square is the enclosed value of Proposition~\ref{prop:encl}.}\label{fig:curves}
+\end{figure}
+
+At $\theta=0.9685$ the balance of \eqref{eq:Lambda} at the optimum of the first problem is
+$15.579-13.103+1.475-3.937=0.014$: root, single marks, pair marks, switched term. The optimal $\varphi_i$ decrease
+from $0.66$ at $N^{\alpha_0}$ to $0.35$ on $[0.292,0.312)$ and vanish above (Figure~\ref{fig:weight}).
+
+\subsection{The explicit weight and its enclosure}
+
+\begin{table}[!ht]\centering\footnotesize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{lccccccccc}\toprule
+band $i$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & unmarked\\\midrule
+$[e_i,e_{i+1})\cdot2000$ & $[144,156)$ & $[156,200)$ & $[200,268)$ & $[268,310)$ & $[310,367)$ & $[367,402)$ & $[402,626)$ & $[626,648)$ & $[648,2000)$\\
+$\varphi_i$ & $\frac58$ & $\frac58$ & $\frac58$ & $\frac58$ & $\frac58$ & $\frac12$ & $\frac38$ & $\frac38$ & $0$\\\bottomrule
+\end{tabular}
+\caption{The weight $W^\ast$: $\alpha_0=\frac9{125}$; $\psi_{00}=\frac1{16}$; $\psi_{ij}=\frac14$ for
+$(i,j)\in\{(0,1),(0,2),(0,3),(0,4),(1,1),(1,2),(1,3),(1,4),(2,2),(2,3),(2,4),(3,3),(3,4)\}$;
+$\psi_{05}=\psi_{15}=\psi_{25}=\frac18$; $\psi_{ij}=0$ otherwise.}\label{tab:weight}
+\end{table}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.8\textwidth]{fig3_band_weights.pdf}
+\caption{Single-mark coefficients: optimum of the programme at $\theta=0.969$ and the weight $W^\ast$.}\label{fig:weight}
+\end{figure}
+
+\begin{proposition}\label{prop:encl}
+Let $W^\ast$ be the weight of Table~\ref{tab:weight}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $W^\ast$ is admissible for the first problem at $\theta=0.969$: $e_M=0.324<\lambda=0.469$, the pair marks
+satisfy $e_{i+1}+e_{j+1}\le0.3385$, and the only pattern that is not admissible \textup{(}thirteen prime factors
+in band $0$; $c_{\mathrm{sw}}=0.0775<0.078=e_1$\textup{)} has $W^\ast=1-13\cdot\frac58+78\cdot\frac1{16}=-\frac94$.
+\item $0.018911\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024409$.
+\item $0.020645\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$.
+\end{enumerate}
+The four terms of \eqref{eq:Lambda} are enclosed as follows.
+\begin{center}\small
+\begin{tabular}{lllll}\toprule
+ & root & single marks & pair marks & switched term\\\midrule
+\textup{(b)} & $[15.59564,15.59583]$ & $[13.43201,13.43231]$ & $[1.39395,1.39588]$ & $[3.53528,3.53839]$\\
+\textup{(c)} & $[15.59566,15.59585]$ & $[13.42328,13.42359]$ & $[1.39815,1.40008]$ & $[3.54648,3.54960]$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+The proof is the program \texttt{verify\_short\_small\_enclosure.py} (single thread, $12$ seconds), which shares
+no code with the optimisation script and follows the enclosure program of \cite{P12}. The functions $A_\pm$ are
+enclosed by monotone step bounds for their delay equations on a mesh of width $10^{-5}$. The single marks are
+bounded above and the pair marks below cell by cell, each factor at its worst end point. There are $5347$
+patterns of rank at least $3$, of which $3235$ have $W^\ast>0$; the largest value is $\frac{189}{16}$ and the
+largest rank is $13$. For each of them all variables but one are placed in cells of width $1/32000$, whose end
+points include the band edges, the last variable is eliminated exactly and $1/t_k$ is replaced by its largest
+possible value; this gives $0.41451\le\sum_P\mu_P[W^\ast_P]_+\le0.41488$, the same number for both problems. The
+patterns with three prime factors contribute $0.40823$ of the upper bound, those with six to nine factors
+$0.00664$, and no pattern with four or five factors has positive weight. Admissibility is checked in exact
+rational arithmetic. All sums have non-negative terms, so their rounding error is at most $n2^{-53}$ relative
+for $n$ terms, and every result is moved by the factor $1\pm10^{-9}$ in the safe direction; this is an enclosure
+with a priori rounding bounds, not an operation-by-operation interval computation. The floating-point values of
+the first script, $0.02199$ and $0.02372$, lie in the two enclosures.
+
+The proposition is a statement about two real numbers and about finitely many rational inequalities. The sieve
+inequality is Theorem~\ref{thm:main}.
+
+\section{Limits of the method}\label{sec:limits}
+
+The aim of this project was an exponent near $0.96$ in the first problem and near $0.93$ in the second. Neither
+is reached, and the programme shows that band weights with single and pair marks do not reach them with the
+present arithmetic input: $C_{\mathrm{short}}(0.968)<0$ and $C_{\mathrm{short}}(0.960)\approx-0.39$, and even
+under Hypothesis~\ref{hyp:M}, $C_{\mathrm{small}}(0.935)<0$ and $C_{\mathrm{small}}(0.930)\approx-0.12$
+(Table~\ref{tab:lp}). In both problems the constant falls by about $0.03$ when $\theta$ decreases by $0.001$,
+because the root term and the single marks, each of size $15$, react to the level $\lambda$ with opposite signs
+and nearly cancel.
+
+Three inputs would change the picture, and none is used here.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item A mean value theorem of the type of \cite[Lemma~8]{Cai15} for all patterns would turn
+Proposition~\ref{prop:B} into a theorem. We have not examined whether the proof in \cite{Cai15} extends from the
+sets considered there to the indicator functions of patterns.
+\item A level beyond $\theta-\frac12$ in short intervals for the sequences $N-p$ and $N-ap'$, even for special
+moduli, enters $\lambda$ and $K$ directly. A gain of $0.01$ in the level corresponds to about $0.3$ in the
+constant.
+\item Chen's double sieve, used in \cite{Wu04,Cai08}, improves the linear sieve bounds \eqref{eq:L1} and
+\eqref{eq:L2} themselves; it is not a band weight and could be combined with the programme.
+\end{enumerate}
+The status of Theorem~\ref{thm:A} should be read with the following in mind. Its margin is $0.019$ against
+terms of size $15$. It depends on the weighted inequality with pair marks, which in the classical setting gives
+the constant $0.9358$ for Chen's theorem at level $\frac12$ \cite{P12}, above the published $0.899$ of
+\cite{Wu08}; that manuscript is not refereed. Lemma~\ref{lem:wu} is used in the form quoted in \cite{RLi}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Cai02} Y. Cai, \emph{Chen's theorem with small primes}, Acta Math. Sin. (Engl. Ser.) 18 (2002), 597--604.
+\bibitem{Cai08} Y. Cai, \emph{On Chen's theorem. II}, J. Number Theory 128 (2008), 1336--1357.
+\bibitem{Cai15} Y. Cai, \emph{A remark on Chen's theorem with small primes}, Taiwanese J. Math. 19 (2015), 1183--1202.
+\bibitem{CaiLu} Y. Cai, M. Lu, \emph{Chen's theorem in short intervals}, Acta Arith. 91 (1999), 311--323.
+\bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 2026.
+\bibitem{Huxley} M. N. Huxley, \emph{On the difference between consecutive primes}, Invent. Math. 15 (1972), 164--170.
+\bibitem{Iw80} H. Iwaniec, \emph{Rosser's sieve}, Acta Arith. 36 (1980), 171--202.
+\bibitem{LiCai} Y. Li, Y. Cai, \emph{Chen's theorem with small primes}, Chinese Ann. Math. Ser. B 32 (2011), 387--396.
+\bibitem{RLi} R. Li, \emph{Remarks on additive representations of natural numbers}, arXiv:2309.03218v7, 2025.
+\bibitem{PPS} A. Perelli, J. Pintz, S. Salerno, \emph{Bombieri's theorem in short intervals. II}, Invent. Math. 79 (1985), 1--9.
+\bibitem{Ross78} P. M. Ross, \emph{A short intervals result in additive prime number theory}, J. London Math. Soc. (2) 17 (1978), 219--227.
+\bibitem{SV} S. Salerno, A. Vitolo, \emph{$p+2=P_2$ in short intervals}, Note Mat. 13 (1993), 309--328.
+\bibitem{Wu93} J. Wu, \emph{Th\'eor\`emes g\'en\'eralis\'es de Bombieri--Vinogradov dans les petits intervalles}, Quart. J. Math. Oxford Ser. (2) 44 (1993), 109--128.
+\bibitem{Wu94} J. Wu, \emph{Sur l'\'equation $p+2=P_2$ dans les petits intervalles}, J. London Math. Soc. (2) 49 (1994), 61--72.
+\bibitem{Wu04} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith. 114 (2004), 215--273.
+\bibitem{Wu08} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem. II}, Acta Arith. 131 (2008), 367--387.
+\end{thebibliography}
+\end{document}

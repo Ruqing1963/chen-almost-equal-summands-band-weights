@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.toc
+*.synctex.gz
+paper13_chen_short_small_draft.log
