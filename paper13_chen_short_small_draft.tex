@@ -25,7 +25,7 @@
 Scripts, logs and figures accompany this draft (\texttt{chen\_short\_small\_lp.py},
 \texttt{verify\_short\_small\_enclosure.py}):
 \url{https://github.com/Ruqing1963/chen-almost-equal-summands-band-weights}.}}
-\date{Draft of 24 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
+\date{Draft of 24 December 2026, revised 26 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
 Theorem~\ref{thm:main}, on the mean value theorem of Wu (Lemma~\ref{lem:wu}, quoted from the literature) and on the
 computer-assisted enclosure of Proposition~\ref{prop:encl}. Proposition~\ref{prop:B} is conditional. The other
 decimal values are floating-point output.}
@@ -92,15 +92,35 @@ prime factors in $[N^{e_i},N^{e_{i+1}})$. A \emph{band weight} is
 \begin{equation}\label{eq:W}
  W(n)=1-\sum_{i<M}\varphi_i\,n_i+\sum_{i<j<M}\psi_{ij}\,n_in_j+\sum_{i<M}\psi_{ii}\binom{n_i}{2},\qquad \varphi_i,\psi_{ij}\ge0,
 \end{equation}
-where $\psi_{ij}$ may be non-zero only if $e_{i+1}+e_{j+1}\le\frac12$. A \emph{pattern} $P$ is a multiset of
-bands of cardinality $k\ge2$; a squarefree $n$ has pattern $P$ if $P$ is the multiset of the bands of its prime
-factors. The weight is constant on patterns, with value $W_P$. The \emph{mass} of $P$ is
-\begin{equation}\label{eq:mass}
- \mu_P=\frac1{\prod_in_i(P)!}\int_{t_j\in\text{bands of }P,\ \sum t_j=1}\frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k}.
+where $\psi_{ij}$ may be non-zero only if $e_{i+1}+e_{j+1}\le\frac12$. A multiset $P$ of bands (the unmarked
+band included) of cardinality $|P|=k\ge2$ is called a \emph{pattern}; a squarefree $n$ has pattern $P$ if $P$ is
+the multiset of the bands of its prime factors. The weight is constant on the integers with a given pattern,
+with value $W_P$. Let $\sigma^-(P)$ and $\sigma^+(P)$ be the sums of the lower and of the upper ends of the bands
+of $P$, counted with multiplicity, so that a squarefree $n$ with pattern $P$ satisfies
+$N^{\sigma^-(P)}\le n<N^{\sigma^+(P)}$. We call $P$ \emph{realisable} if
+\begin{equation}\label{eq:real}
+ \sigma^-(P)<1\le\sigma^+(P).
 \end{equation}
+A realisable pattern has fewer than $1/\alpha_0$ elements, since $k\alpha_0\le\sigma^-(P)$; so there are finitely
+many realisable patterns. If $\sigma^-(P)\ge1$ no integer below $N$ has pattern $P$, and if $\sigma^+(P)<1$ no
+integer above $N/3$ has pattern $P$ as soon as $N^{1-\sigma^+(P)}\ge3$. Since only finitely many patterns have
+$\sigma^-(P)<1$, there is $N_0$, depending on the band edges only, such that for $N\ge N_0$
+\begin{equation}\label{eq:realN}
+ \left.\begin{array}{l}\text{every squarefree $n\in(N/3,N)$ with $\omega(n)\ge2$ and without}\\
+ \text{prime factor below $N^{\alpha_0}$ has a realisable pattern.}\end{array}\right\}
+\end{equation}
+The condition \eqref{eq:real} is part of all statements below: without it the multiset of twenty copies of the
+first band of the weight of Table~\ref{tab:weight} would have $W=1-20\cdot\frac58+190\cdot\frac1{16}=\frac38>0$, but
+its integers exceed $N^{1.44}$. A realisable pattern with $\sigma^+(P)=1$ is called a \emph{boundary pattern};
+integers in $(N/3,N)$ with such a pattern may exist for every $N$. The \emph{mass} of $P$ is
+\begin{equation}\label{eq:mass}
+ \mu_P=\frac1{\prod_in_i(P)!}\int_{t_j\in\text{bands of }P,\ \sum t_j=1}\frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k};
+\end{equation}
+it is positive if $\sigma^-(P)<1<\sigma^+(P)$ and $0$ for boundary patterns, which are nevertheless kept in the
+conditions on the weight and in the proof.
 
 \begin{definition}[data of the two problems]\label{def:data}
-For $\frac35<\theta\le1$ put
+For $\frac35<\theta<1$ put
 \[
 \begin{array}{lll}
  \text{almost equal summands:}& \lambda=\theta-\tfrac12, & K=\dfrac4{\theta-\frac12},\\[2mm]
@@ -109,10 +129,14 @@ For $\frac35<\theta\le1$ put
 \qquad c_{\mathrm{sw}}=\frac{5-5\theta}2 .
 \]
 Here $N^{\lambda}$ is the level of distribution of the sequence $N-p$, $K$ is the price of the switched sieve
-(Section~\ref{sec:switch}), and $N^{c_{\mathrm{sw}}}$ is the least size of the prime that is switched. A pattern
-is \emph{admissible} if its largest band $[e,e')$ has $e>c_{\mathrm{sw}}$. A band weight is \emph{admissible} if
-$e_M<\lambda$ and $W_P\le0$ for every pattern $P$ with $|P|\ge3$ that is not admissible.
+(Section~\ref{sec:switch}), and $N^{c_{\mathrm{sw}}}$ is the least size of the prime that is switched. A
+realisable pattern is \emph{admissible} if its largest band $[e,e')$ has $e>c_{\mathrm{sw}}$. A band weight is
+\emph{admissible} if $e_M<\lambda$ and $W_P\le0$ for every realisable pattern $P$ with $|P|\ge3$ that is not
+admissible, the boundary patterns included.
 \end{definition}
+
+The value $\theta=1$ is excluded: the intervals of Section~\ref{sec:proof} are placed inside $(N/3,N)$ and inside
+the range of Lemma~\ref{lem:wu}, and this uses $N^{\theta}=o(N)$.
 
 Let $A_\pm$ be the functions of the linear sieve in the normalisation $A_+(s)=sF(s)/(2e^{\gamma})$,
 $A_-(s)=sf(s)/(2e^{\gamma})$, so that $A_+=1$ on $[1,3]$, $A_-=0$ on $[0,2]$ and $A_\pm'(s)=A_\mp(s-1)/(s-1)$. Define
@@ -122,15 +146,16 @@ $A_-(s)=sf(s)/(2e^{\gamma})$, so that $A_+=1$ on $[1,3]$, $A_-=0$ on $[0,2]$ and
  \Lambda(\lambda,K;\varphi,\psi)&=\frac{4A_-(\lambda/\alpha_0)}{\lambda}-\sum_{i<M}\varphi_iU_i+\sum_{i\le j}\psi_{ij}P_{ij}
  -K\sum_{|P|\ge3}\mu_P\,[W_P]_+ ,\label{eq:Lambda}
 \end{align}
-where $P_{ij}$ is taken over the box of the bands $i,j$ (with $u<v$ if $i=j$) and its integrand is $0$ for
-$\lambda-u-v\le2\alpha_0$. We write $\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)$ and
+where $P_{ij}$ is taken over the box of the bands $i,j$ (with $u<v$ if $i=j$), its integrand is $0$ for
+$\lambda-u-v\le2\alpha_0$, and the last sum is over the realisable patterns (only those with
+$\sigma^+(P)>1$ contribute). We write $\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)$ and
 $\Lambda_{\mathrm{small}}(\theta;\varphi,\psi)$ for the functional with the data of the first and of the second
 problem, and $C_{\mathrm{short}}(\theta)$, $C_{\mathrm{small}}(\theta)$ for the suprema over admissible weights.
 
 \subsection{Results}
 
 \begin{theorem}[weighted inequality]\label{thm:main}
-Let $\frac35<\theta\le1$ and $\varepsilon>0$, and let $(\varphi,\psi)$ be an admissible band weight for the
+Let $\frac35<\theta<1$ and $\varepsilon>0$ be fixed, and let $(\varphi,\psi)$ be an admissible band weight for the
 problem in question. Then for all large even $N$
 \begin{align*}
  \#\{N/2<p\le N/2+U:\ N-p=P_2\}&\ge\bigl(\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)-\varepsilon\bigr)\frac{C_NU}{\cL^2},
@@ -177,10 +202,16 @@ separate mean value theorem for the products that occur in his weight; \cite{RLi
 state the corresponding assumption for band weights.
 
 \begin{hypothesis}[M$(\theta,\alpha_0)$]\label{hyp:M}
-The estimate of Lemma~\ref{lem:wu} holds with $t=\theta$ and with the range $k\le x^{\beta}$ replaced by
-$k\le x^{1-\alpha_0}$, for every $g$ that is the indicator function of the squarefree integers with a given
-pattern, restricted to an interval. Moreover, for every pattern $P$ the number of squarefree integers with
-pattern $P$ in $(x-x^{\theta},x]$ is at most $(\mu_P+o(1))\,x^{\theta}/\log x$.
+Let $\frac35<\theta<1$, and let the bands be defined with respect to $N$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \textup{(mean value)} For every $A>0$ there is $B$ such that the estimate of Lemma~\ref{lem:wu} holds with
+$x=N$, $t=\theta$ and with the range $k\le x^{\beta}$ replaced by $k\le2N^{1-\alpha_0}$, for every $g$ that is the
+indicator function of the squarefree integers of an interval whose prime factors form a given multiset of fewer
+than $1/\alpha_0$ bands. The implied constant depends on $A$, $\theta$ and the band edges only; it does not
+depend on $N$, on the interval or on the multiset.
+\item \textup{(pattern count)} For every realisable pattern $P$, the number of squarefree integers $n$ with
+$N-N^{\theta}-1<n\le N$ and with pattern $P$ is at most $(\mu_P+o(1))\,N^{\theta}/\log N$ as $N\to\infty$.
+\end{enumerate}
 \end{hypothesis}
 
 \begin{proposition}[small primes, conditional]\label{prop:B}
@@ -192,13 +223,16 @@ and in particular $N=p+P_2$ is solvable with $p\le N^{0.939}$.
 \end{proposition}
 
 \begin{proof}
-Under the hypothesis every pattern may be switched (Section~\ref{sec:switch}), so that Theorem~\ref{thm:main}
-holds for every band weight with $e_M<\lambda$. By Proposition~\ref{prop:encl},
-$\Lambda_{\mathrm{small}}(0.939;W^\ast)\ge0.020645$, and $0.0206/0.939>0.0219$.
+Under the hypothesis every realisable pattern may be switched in the second problem
+(Section~\ref{sec:switch}: part~(i) is used in the remainder term and part~(ii) in the main term), so that the
+second inequality of Theorem~\ref{thm:main} holds for every band weight with $e_M<\lambda$. By
+Proposition~\ref{prop:encl}, $\Lambda_{\mathrm{small}}(0.939;W^\ast)\ge0.020644$, and $0.0206/0.939>0.0219$.
 \end{proof}
 
-Proposition~\ref{prop:B} is not a new unconditional exponent: Hypothesis~\ref{hyp:M} is a theorem only for
-$1-\alpha_0<(5\theta-3)/2$ (Wu) and for the particular sets of \cite{Cai15}. It shows what the band-weight
+Proposition~\ref{prop:B} is not a new unconditional exponent: part~(i) of Hypothesis~\ref{hyp:M} is a theorem only
+for $1-\alpha_0<(5\theta-3)/2$ (Wu) and for the particular sets of \cite{Cai15}. At $\theta=0.939$ and
+$\alpha_0=\frac9{125}$ the hypothesis asks for $k$ up to $N^{0.928}$, while Lemma~\ref{lem:wu} stops at
+$N^{0.8475}$; the gap in the exponent is $0.0805$, and both parts of the hypothesis are used. The proposition shows what the band-weight
 programme gives once the arithmetic input of \cite{Cai15} is available for all patterns, namely $0.939$ against
 $0.941$ and $0.9409$.
 
@@ -258,16 +292,23 @@ Huxley's range \cite{Huxley}: $\pi(y+h)-\pi(y)=(1+o(1))h/\log y$ uniformly for $
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 
 \subsection{The sequence and the pointwise inequality}
-Let $\cI$ be the set of primes $p\in(N/2,N/2+U]$, $U=(N/3)^{\theta}$, in the first problem and the set of primes
+Let $U=(N/3)^{\theta}$ and $U_0=\lfloor U\rfloor$. Let $\cI$ be the set of primes $p\in(N/2,N/2+U]$ in the first
+problem, which is the set of primes with $N/2<p\le N/2+U_0$ because $N/2$ is an integer, and the set of primes
 $p\le N^{\theta}$ in the second, and put
 \[
  X_0=|\cI|,\qquad H=\frac{C_NX_0}{\cL},\qquad \cA=\{N-p:\ p\in\cI\},\qquad z=N^{\alpha_0}.
 \]
 By the prime number theorem (in short intervals in the first case), $X_0=(1+o(1))U/\cL$ and
 $X_0=(1+o(1))N^{\theta}/(\theta\cL)$ respectively, so that Theorem~\ref{thm:main} states that the number of
-$p\in\cI$ with $N-p=P_2$ is at least $(\Lambda-\varepsilon)H$. All terms of $\cA$ lie in an interval
-$(y_0,y_0+h_0]$ with $h_0\le N^{\theta}$ and $N/3<y_0<N$: $y_0=N/2-U-1$, $h_0=U$, respectively
-$y_0=N-N^{\theta}-1$, $h_0=N^{\theta}$.
+$p\in\cI$ with $N-p=P_2$ is at least $(\Lambda-\varepsilon)H$. The terms of $\cA$ are integers $n$ with
+$N/2-U_0\le n\le N/2-1$ in the first problem and with $N-\lfloor N^{\theta}\rfloor\le n\le N-2$ in the second. Hence
+they lie in $(y_0,y_0+h_0]$, where
+\begin{equation}\label{eq:y0}
+ y_0=\tfrac N2-U_0-1,\quad h_0=U_0\qquad\text{respectively}\qquad y_0=N-\lfloor N^{\theta}\rfloor-1,\quad h_0=\lfloor N^{\theta}\rfloor .
+\end{equation}
+Here $y_0$ and $h_0$ are integers, $h_0\le N^{\theta}$, and since $\theta<1$ we have $N/3<y_0<y_0+h_0<N$ for large
+$N$. No integer of $\cA$ is lost by the rounding, and $(y_0,y_0+h_0]$ contains at most one integer outside the
+range of $N-p$, which is harmless because the interval is only used for upper bounds.
 
 Let $\cN$ be the set of the $n\in\cA$ without prime factor $\ell<z$, $\ell\nmid N$, and extend $W$ to $\cN$ by
 \eqref{eq:W}. Since $n<N$ has at most $1/\alpha_0$ prime factors $\ge z$, $|W(n)|\le C_W$. Counting pairs $(n,p)$
@@ -280,30 +321,34 @@ Let $\cN^\ast$ be the set of the squarefree $n\in\cN$ coprime to $N$. If $\ell\m
 an $n\in\cN$ that is not squarefree is divisible by $\ell^2$ for some $\ell\ge z$, and an interval of length $h_0$
 contains at most $h_0\ell^{-2}+1$ multiples of $\ell^2$, where only $\ell\le N^{1/2}$ matter. Hence
 \begin{equation}\label{eq:exc}
- \#(\cN\setminus\cN^\ast)\le\cL+\sum_{z\le\ell\le N^{1/2}}\bigl(h_0\ell^{-2}+1\bigr)\le 2h_0N^{-\alpha_0}+N^{1/2}=o(H),
+ \#(\cN\setminus\cN^\ast)\le\cL+\sum_{z\le\ell\le N^{1/2}}\bigl(h_0\ell^{-2}+1\bigr)\le\cL+2h_0N^{-\alpha_0}+N^{1/2}=o(H).
 \end{equation}
-because $\theta-\alpha_0>\frac12$. For $n\in\cN^\ast$ we claim
+Each of the three terms is $o(H)$, because $H\gg N^{\theta}\cL^{-2}$, $\alpha_0>0$ and $\theta>\frac12$; no relation
+between $\theta$ and $\alpha_0$ is needed. For $n\in\cN^\ast$ we claim
 \begin{equation}\label{eq:pointwise}
  \mathbf 1[\omega(n)\le2]\ \ge\ W(n)-[W(n)]_+\,\mathbf 1[\omega(n)\ge3].
 \end{equation}
 If $\omega(n)\ge3$ the right side is $\le0$. If $n$ is prime then $n>N/3$ lies in no marked band, since
 $e_M<\lambda\le\frac12$, and $W(n)=1$. If $n=rq$ with $r<q$ and both primes lie in marked bands $i\le j$, then
-$\psi_{ij}=0$, because otherwise $n<N^{e_{i+1}+e_{j+1}}\le N^{1/2}$; so $W(n)\le1$ in all cases. Summing
-\eqref{eq:pointwise} over $\cN^\ast$, and using that an admissible weight has $W_P\le0$ on the patterns that are
-not admissible,
+$\psi_{ij}=0$, because otherwise $n<N^{e_{i+1}+e_{j+1}}\le N^{1/2}$; so $W(n)\le1$ in all cases. Let $N\ge N_0$.
+Every $n\in\cN^\ast$ with $\omega(n)\ge3$ lies in $(N/3,N)$ and has all its prime factors $\ge z$, so by
+\eqref{eq:realN} it has a realisable pattern $P$ with $|P|\ge3$. If $P$ is not admissible then $W_P\le0$ by the
+definition of an admissible weight, whether $\mu_P$ is positive or $P$ is a boundary pattern. Summing
+\eqref{eq:pointwise} over $\cN^\ast$ therefore gives
 \begin{equation}\label{eq:sum}
- \#\{p\in\cI:\ N-p=P_2\}\ \ge\ \sum_{n\in\cN}W(n)-C_W\,\#(\cN\setminus\cN^\ast)-\sum_{\substack{|P|\ge3\\ P\text{ admissible}}}[W_P]_+\,T_P ,
+ \#\{p\in\cI:\ N-p=P_2\}\ \ge\ \sum_{n\in\cN}W(n)-C_W\,\#(\cN\setminus\cN^\ast)-\sum_{\substack{|P|\ge3,\ P\text{ realisable}\\ P\text{ admissible}}}[W_P]_+\,T_P ,
 \end{equation}
-where $T_P$ is the number of squarefree $n\in\cN$ with pattern $P$. It remains to prove, for every $\varepsilon>0$
-and large $N$,
+where $T_P$ is the number of squarefree $n\in\cN$ with pattern $P$. The last sum has finitely many terms, and it
+contains the admissible boundary patterns; for these $\mu_P=0$ and \eqref{eq:L4} below states $T_P\le\varepsilon H$.
+It remains to prove, for every $\varepsilon>0$ and large $N$,
 \begin{align}
  S(\cA,z)&\ge\bigl(4A_-(\lambda/\alpha_0)/\lambda-\varepsilon\bigr)H,\label{eq:L1}\\
  \sum_{p\text{ in band }i}S(\cA_p,z)&\le(U_i+\varepsilon)H\qquad(i<M),\label{eq:L2}\\
  \sum_{\substack{p_1\text{ in band }i,\ p_2\text{ in band }j\\ p_1<p_2}}S(\cA_{p_1p_2},z)&\ge(P_{ij}-\varepsilon)H\qquad(i\le j<M),\label{eq:L3}\\
- T_P&\le(K\mu_P+\varepsilon)H\qquad(P\text{ admissible}).\label{eq:L4}
+ T_P&\le(K\mu_P+\varepsilon)H\qquad(P\text{ realisable and admissible},\ |P|\ge3).\label{eq:L4}
 \end{align}
 Inserting \eqref{eq:interchange}, \eqref{eq:exc} and \eqref{eq:L1}--\eqref{eq:L4} in \eqref{eq:sum} gives the
-theorem, since the number of patterns is finite. Concavity and piecewise linearity of $\Lambda$ follow from the
+theorem, since the number of realisable patterns is finite. Concavity and piecewise linearity of $\Lambda$ follow from the
 convexity of $x\mapsto[x]_+$ and $K\mu_P\ge0$; the conditions $W_P\le0$ are linear.
 
 \subsection{The sieve bounds \eqref{eq:L1}--\eqref{eq:L3}}
@@ -328,7 +373,7 @@ $D=D_0/(p_1p_2)\ge z^2$, and in that case the lower bound of Lemma~\ref{lem:siev
 determines $\{p_1,p_2\}$.
 
 \subsection{Switching: proof of \eqref{eq:L4}}\label{sec:switch}
-Let $P$ be an admissible pattern, $k=|P|\ge3$, $[e,e')$ its largest band, $n^\ast$ the multiplicity of that band
+Let $P$ be a realisable admissible pattern, $k=|P|\ge3$, $[e,e')$ its largest band, $n^\ast$ the multiplicity of that band
 in $P$, $P'$ the multiset $P$ with one copy of the largest band removed, and $\cM$ the set of the squarefree
 integers with pattern $P'$. A squarefree $n$ with pattern $P$ has exactly $n^\ast$ representations $n=ap'$ with
 $a\in\cM$ and $p'$ a prime in $[N^{e},N^{e'})$, and $n\in\cA$ means that $n\in(y_0,y_0+h_0]$ and $N-n$ is a prime
@@ -346,10 +391,27 @@ $p'$ imply that $ap'$ lies in the interval
  \cI_j=(y_0,y_0+h_0]\cap[A_jN^{e},A_{j+1}N^{e'}),
 \]
 which does not depend on $a$. Let $\cB$ be the sequence of the numbers $N-ap'$ over all $j$, all
-$a\in\cM\cap[A_j,A_{j+1})$ and all primes $p'$ with $ap'\in\cI_j$; it contains the sequence in \eqref{eq:sw1}. Let
-$D_1=x^{\theta-1/2}(\log x)^{-B}$ with $x=N-2U-2$ in the first problem and $x=N$ in the second, and $w=D_1^{1/2}$.
-In both problems $x/2\le y_0$, $y_0+h_0\le x+1$ and $h_0\le x^{\theta}$; for the first problem this is the reason
-for the choice $U=(N/3)^{\theta}$. A prime term of $\cB$ is coprime to $P_N(w)$ or smaller than $w$, so
+$a\in\cM\cap[A_j,A_{j+1})$ and all primes $p'$ with $ap'\in\cI_j$; it contains the sequence in \eqref{eq:sw1}. For
+the pairs $(a,p')$ of $\cB$ we have $N^{e}/\Delta<p'<\Delta N^{e'}$ and therefore
+\begin{equation}\label{eq:arange}
+ a<\Delta N^{1-e}<2N^{1-e}.
+\end{equation}
+Let $D_1=x^{\theta-1/2}(\log x)^{-B}$ with $x=N-2U-2$ in the first problem and $x=N$ in the second, and
+$w=D_1^{1/2}$. For large $N$,
+\begin{equation}\label{eq:xrange}
+ \frac x2\le y_0,\qquad y_0+h_0\le x,\qquad h_0\le x^{\theta}.
+\end{equation}
+In the first problem $x/2=N/2-U-1\le y_0$ by \eqref{eq:y0}; $y_0+h_0=N/2-1\le x$ because $2U+1\le N/2$; and
+$x\ge N/3$ because $2U+2\le2N/3$, so that $x^{\theta}\ge U\ge h_0$. The last two steps use $\theta<1$, and the
+third is the reason for the choice $U=(N/3)^{\theta}$. In the second problem $y_0\ge N/2$ because
+$\lfloor N^{\theta}\rfloor+1\le N/2$, and $y_0+h_0=N-1$. Since the end points in \eqref{eq:y0} are integers, the
+integers of $\cI_j$ are the integers of an interval $(y,y+h]$ with integers $y_0\le y\le y+h\le y_0+h_0$ (or
+$\cI_j$ contains no integer): the integers of $(y_0,y_0+h_0]\cap[u,v)$ are those of
+$(\max(y_0,\lceil u\rceil-1),\min(y_0+h_0,\lceil v\rceil-1)]$. By \eqref{eq:xrange},
+\begin{equation}\label{eq:yh}
+ \frac x2\le y\le x,\qquad h\le x^{\theta}.
+\end{equation}
+A prime term of $\cB$ is coprime to $P_N(w)$ or smaller than $w$, so
 \begin{equation}\label{eq:sw2}
  n^\ast T_P\le S(\cB,w)+w\cL .
 \end{equation}
@@ -360,13 +422,16 @@ $\cM\cap[A_j,A_{j+1})$. If $d\mid N-ap'$ then $(a,d)=1$, and
  |\cB_d|-\frac X{\varphi(d)}=\sum_{j\le J}\sum_{(a,d)=1}g_j(a)\Bigl(\sum_{\substack{ap'\in\cI_j\\ ap'\equiv N\ (d)}}1-\frac1{\varphi(d)}\sum_{ap'\in\cI_j}1\Bigr)
  -\frac1{\varphi(d)}\sum_{j\le J}\sum_{(a,d)>1}g_j(a)\sum_{ap'\in\cI_j}1 .
 \]
-Each $\cI_j$ is an interval $(y,y+h]$ with $x/2\le y\le x$ and $h\le x^{\theta}$, up to one end point. By
-\eqref{eq:range} and $x>N/3$ there is $\beta<(5\theta-3)/2$ with $N^{1-e}\le x^{\beta}$ for large $N$, and
-$\sum_kg_j(k)^2/k\le\cL$. Lemma~\ref{lem:wu} with $t=\theta$ and $A=6$, applied to each $g_j$, bounds the
-contribution of the first term to $\sum_{d<D_1}||\cB_d|-X/\varphi(d)|$ by $J\,x^{\theta}\cL^{-6}\ll N^{\theta}\cL^{-3}$.
-If $(a,d)>1$ a prime $\ell\ge z$ divides both, and the second term contributes
-$\ll\cL^{3}(h_0z^{-1}+N^{1/2})=o(H\cL^{-1})$. Under Hypothesis~\ref{hyp:M} the same bound holds for every
-pattern, without \eqref{eq:range}.
+The inner sums over $ap'\in\cI_j$ are sums over $y<ap'\le y+h$ with $y$, $h$ as in \eqref{eq:yh}. By
+\eqref{eq:range}, \eqref{eq:arange} and $x\ge N/3$ there is $\beta<(5\theta-3)/2$ with $2N^{1-e}\le x^{\beta}$ for
+large $N$, so that $g_j$ is supported on $k\le x^{\beta}$, and $\sum_kg_j(k)^2/k\le\cL$. (For the weight of
+Table~\ref{tab:weight} at $\theta=0.969$: $1-e\le0.922<0.9225$, and $\beta=0.92225$ will do.) Lemma~\ref{lem:wu}
+with $t=\theta$ and $A=6$, applied to each $g_j$, bounds the contribution of the first term to
+$\sum_{d<D_1}||\cB_d|-X/\varphi(d)|$ by $J\,x^{\theta}\cL^{-6}\ll N^{\theta}\cL^{-3}$; the implied constant of the
+lemma depends on $g_j$ only through the bound $\sum_kg_j(k)^2/k\le\cL$. If $(a,d)>1$ a prime $\ell\ge z$ divides
+both, and the second term contributes $\ll\cL^{3}(h_0z^{-1}+N^{1/2})=o(H\cL^{-1})$. Under part~(i) of
+Hypothesis~\ref{hyp:M} the same bound holds in the second problem for every realisable pattern, without
+\eqref{eq:range}: there $x=N$, and $a<2N^{1-\alpha_0}$ by \eqref{eq:arange}.
 
 \emph{Sieve.} Lemma~\ref{lem:sieve} with $D=D_1$, $s=2$, $F(2)=e^{\gamma}$ gives
 \begin{equation}\label{eq:sw3}
@@ -380,16 +445,42 @@ $\cM(\eta)=\{a\in\cM:\ N^{1-e'-\eta}\le a\le N^{1-e+\eta}\}$ and
  X\le\sum_{a\in\cM(\eta)}\Bigl(\pi\Bigl(\frac{y_0+h_0}a\Bigr)-\pi\Bigl(\frac{y_0}a\Bigr)\Bigr).
 \]
 The interval for $p'$ has length $h_0/a$ at height $y_0/a\asymp N/a$, and $h_0/a\ge(N/a)^{7/12+\delta}$ holds for
-$a\le N^{(12\theta-7)/5-\delta'}$; since $(12\theta-7)/5>(5\theta-3)/2$ for $\theta<1$, \eqref{eq:range} and small
-$\eta$ place $a$ in this range (for $\theta=1$ the classical prime number theorem suffices). By the prime number
+$a\le N^{(12\theta-7)/5-\delta'}$; since $(12\theta-7)/5-(5\theta-3)/2=(1-\theta)/10>0$, \eqref{eq:range} and small
+$\eta$ place $a$ in this range. By the prime number
 theorem in short intervals and Mertens' theorem, as in \cite[Lemma~3.5 and Proposition~3.7]{P12},
-\[
+\begin{equation}\label{eq:Xmain}
  X\le(1+o(1))\,h_0\sum_{a\in\cM(\eta)}\frac1{a\log(N/a)}=\bigl(n^\ast\mu_P+o(1)+O(\eta)\bigr)\frac{h_0}{\cL}.
+\end{equation}
+The argument does not use $\mu_P>0$: for an admissible boundary pattern it gives $X\le(o(1)+O(\eta))h_0/\cL$.
+
+\emph{Main term under Hypothesis~\ref{hyp:M}.} For a realisable pattern that is not admissible the prime number
+theorem is not available for $p'$, and \eqref{eq:Xmain} is replaced by part~(ii) of the hypothesis. This is only
+used in the second problem, where $(y_0,y_0+h_0]\subset(N-N^{\theta}-1,N]$. We split the pairs $(a,p')$ counted
+in $X$ into three classes.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $N^{e}\le p'<N^{e'}$ and $p'\nmid a$. Then $n=ap'$ is squarefree, has pattern $P$ and lies in
+$(y_0,y_0+h_0]$, and each such $n$ arises from exactly $n^\ast$ pairs. By part~(ii) the number of these pairs is at
+most $n^\ast(\mu_P+o(1))N^{\theta}/\cL$.
+\item $p'\mid a$. Then $m=ap'$ is divisible by $p'^2$, where $p'>N^{e}/\Delta\ge z/2$, and $m$ and $p'$ determine
+the pair. An integer $m<N$ has at most $\cL$ prime factors, so as in \eqref{eq:exc} the number of these pairs is at
+most $\cL\sum_{z/2<\ell\le N^{1/2}}(h_0\ell^{-2}+1)\le\cL(4h_0z^{-1}+N^{1/2})=o(h_0/\cL)$.
+\item $p'$ lies within the factor $\Delta$ of an end of its band: $N^{e}/\Delta<p'<N^{e}$ or
+$N^{e'}\le p'<\Delta N^{e'}$. If $e'=1$ the second range does not occur, since $ap'\ge zN>N$ there. In every other
+case the range is $(Y/\Delta,Y)$ or $[Y,\Delta Y)$ with $z\le Y\le N^{e_M}$, because every band end other than
+$1$ is at most $e_M$. Such a range contains at most $Y\cL^{-2}+1$ integers, each of them at least $Y/2$, and for a
+given $p'$ there are at most $h_0/p'+1$ integers $a$ with $y_0<ap'\le y_0+h_0$. Hence the number of these pairs
+is at most
+\[
+ \sum_{p'}\Bigl(\frac{h_0}{p'}+1\Bigr)\le\bigl(Y\cL^{-2}+1\bigr)\Bigl(\frac{2h_0}Y+1\Bigr)
+ \le2h_0\cL^{-2}+2h_0z^{-1}+N^{e_M}\cL^{-2}+1=o(h_0/\cL),
 \]
-(Under Hypothesis~\ref{hyp:M} the bound $X\le(n^\ast\mu_P+o(1))h_0/\cL$ for patterns that are not admissible is
-part of the hypothesis: by \eqref{eq:sw1}, $X$ is at most $n^\ast$ times the number of integers with pattern $P$ in
-$(y_0,y_0+h_0]$, up to the terms with $p'$ within a factor $\Delta$ of the ends of its band, which are $o(h_0/\cL)$.)
-In the first problem $h_0/\cL=(1+o(1))X_0$, and \eqref{eq:sw2}, \eqref{eq:sw3} give
+since $e_M<\lambda=\theta/2<\theta$.
+\end{enumerate}
+Altogether $X\le(n^\ast\mu_P+o(1))h_0/\cL$, with $N^{\theta}=h_0+O(1)$; the terms $o(1)$ are uniform because there
+are finitely many realisable patterns and the bounds in \textup{(2)} and \textup{(3)} do not depend on the
+pattern.
+
+\emph{Conclusion.} In the first problem $h_0/\cL=(1+o(1))X_0$, and \eqref{eq:sw2}, \eqref{eq:sw3} give
 $T_P\le(4\mu_P/(\theta-\frac12)+o(1))H$. In the second problem $h_0/\cL=(\theta+o(1))X_0$, which gives
 $T_P\le(4\theta\mu_P/(\theta-\frac12)+o(1))H$. These are the values of $K$ in Definition~\ref{def:data}, and
 \eqref{eq:L4} is proved. \qed
@@ -408,7 +499,9 @@ weight serves both problems below.
 The script \texttt{chen\_short\_small\_lp.py} runs on one thread in about $50$ seconds. It integrates the delay
 equations for $A_\pm$ with step $10^{-3}$, computes the pattern masses by discrete convolution on a grid of mesh
 $1/2000$, and solves the programme with the dual simplex method. The conditions $W_P\le0$ on patterns that are not
-admissible are imposed by a prohibitive price. Table~\ref{tab:cal} is the calibration and Table~\ref{tab:lp} the
+admissible are imposed by a prohibitive price. The programme only sees the patterns of positive mass on its
+grid; boundary patterns do not enter it, and admissibility in the sense of Definition~\ref{def:data}, for all
+realisable patterns, is verified only for the explicit weight of Proposition~\ref{prop:encl}. Table~\ref{tab:cal} is the calibration and Table~\ref{tab:lp} the
 output; Figure~\ref{fig:curves} shows the two functions of $\theta$.
 
 \begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
@@ -482,12 +575,13 @@ $\psi_{05}=\psi_{15}=\psi_{25}=\frac18$; $\psi_{ij}=0$ otherwise.}\label{tab:wei
 Let $W^\ast$ be the weight of Table~\ref{tab:weight}.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
 \item $W^\ast$ is admissible for the first problem at $\theta=0.969$: $e_M=0.324<\lambda=0.469$, the pair marks
-satisfy $e_{i+1}+e_{j+1}\le0.3385$, and the only pattern that is not admissible \textup{(}thirteen prime factors
-in band $0$; $c_{\mathrm{sw}}=0.0775<0.078=e_1$\textup{)} has $W^\ast=1-13\cdot\frac58+78\cdot\frac1{16}=-\frac94$.
-\item $0.018911\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024409$.
-\item $0.020645\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$.
+satisfy $e_{i+1}+e_{j+1}\le0.3385$, and exactly one realisable pattern is not admissible, namely thirteen prime
+factors in band $0$, with $W^\ast=1-13\cdot\frac58+78\cdot\frac1{16}=-\frac94$.
+\item $0.018911\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024410$.
+\item $0.020644\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$.
 \end{enumerate}
-The four terms of \eqref{eq:Lambda} are enclosed as follows.
+The four terms of \eqref{eq:Lambda} are enclosed as follows; here and in \textup{(b)}, \textup{(c)} lower ends
+are rounded down and upper ends are rounded up.
 \begin{center}\small
 \begin{tabular}{lllll}\toprule
  & root & single marks & pair marks & switched term\\\midrule
@@ -497,20 +591,76 @@ The four terms of \eqref{eq:Lambda} are enclosed as follows.
 \end{center}
 \end{proposition}
 
-The proof is the program \texttt{verify\_short\_small\_enclosure.py} (single thread, $12$ seconds), which shares
-no code with the optimisation script and follows the enclosure program of \cite{P12}. The functions $A_\pm$ are
-enclosed by monotone step bounds for their delay equations on a mesh of width $10^{-5}$. The single marks are
-bounded above and the pair marks below cell by cell, each factor at its worst end point. There are $5347$
-patterns of rank at least $3$, of which $3235$ have $W^\ast>0$; the largest value is $\frac{189}{16}$ and the
-largest rank is $13$. For each of them all variables but one are placed in cells of width $1/32000$, whose end
-points include the band edges, the last variable is eliminated exactly and $1/t_k$ is replaced by its largest
-possible value; this gives $0.41451\le\sum_P\mu_P[W^\ast_P]_+\le0.41488$, the same number for both problems. The
-patterns with three prime factors contribute $0.40823$ of the upper bound, those with six to nine factors
-$0.00664$, and no pattern with four or five factors has positive weight. Admissibility is checked in exact
-rational arithmetic. All sums have non-negative terms, so their rounding error is at most $n2^{-53}$ relative
-for $n$ terms, and every result is moved by the factor $1\pm10^{-9}$ in the safe direction; this is an enclosure
-with a priori rounding bounds, not an operation-by-operation interval computation. The floating-point values of
-the first script, $0.02199$ and $0.02372$, lie in the two enclosures.
+\begin{proof}[Proof of \textup{(a)}]
+In band units of $1/2000$, $c_{\mathrm{sw}}=\frac{31}{400}=0.0775$ lies between $e_0=0.072$ and $e_1=0.078$. A
+pattern that is not admissible therefore consists of $k$ copies of band $0$, with $\sigma^-=0.072k$ and
+$\sigma^+=0.078k$. Since $12\cdot0.078=0.936<1\le13\cdot0.078$ and $13\cdot0.072=0.936<1\le14\cdot0.072$,
+condition \eqref{eq:real} holds for $k=13$ only. The program confirms this by enumerating, in exact rational
+arithmetic, all multisets of bands with $\sigma^-<1\le\sigma^+$ and at least three elements: there are $5347$
+with $\sigma^+>1$ and $6$ boundary patterns, and the thirteen-fold band $0$ is the only one whose largest band
+starts at or below $c_{\mathrm{sw}}$. The six boundary patterns, with multiplicities of the bands $0,\dots,5$,
+are $(0,10,0,0,0,0)$, $(0,2,1,3,0,1)$, $(1,4,0,1,2,0)$, $(2,4,1,2,0,0)$, $(3,1,0,3,0,1)$ and $(5,3,0,2,0,0)$; they
+have $W^\ast=6,\frac78,\frac{11}4,\frac{67}{16},\frac{21}{16},\frac{33}8$, their largest band starts at $0.078$ or
+above, so they are admissible and are covered by \eqref{eq:L4} with $\mu_P=0$. For every admissible pattern the
+switched prime has $e\ge0.078$, so that $1-e\le0.922<0.9225=(5\theta-3)/2$.
+\end{proof}
+
+The proof of \textup{(b)} and \textup{(c)} is the program \texttt{verify\_short\_small\_enclosure.py} (single
+thread, about $10$ seconds), which shares no code with the optimisation script and follows the enclosure program
+of \cite{P12}. The functions $A_\pm$ are enclosed by monotone step bounds for their delay equations on a mesh of
+width $10^{-5}$. The single marks are bounded above and the pair marks below cell by cell, each factor at its
+worst end point. Of the $5347$ patterns with $\sigma^-<1<\sigma^+$ and rank at least $3$, $3235$ have
+$W^\ast>0$; the largest value is $\frac{189}{16}$ and the largest rank is $13$. For each of them all variables
+but one are placed in cells of width $1/32000$, whose end points include the band edges, the last variable is
+eliminated exactly and $1/t_k$ is replaced by its largest possible value; this gives
+$0.41451\le\sum_P\mu_P[W^\ast_P]_+\le0.41488$, the same number for both problems. The patterns with three prime
+factors contribute about $0.4082$ of the upper bound, those with six to nine factors about $0.0066$, and no
+pattern with four or five factors has positive weight.
+
+\emph{Rounding.} The program works in binary floating point with $53$ digits, rounding to nearest; let
+$u=2^{-53}$. Every sum in it has non-negative terms. If each of $n$ such terms is computed with a relative error
+of at most $64u$ and the terms are added in any order, each addition is exact up to a factor $1+\delta$ with
+$|\delta|\le u$, so the computed sum $\tilde S$ and the true sum $S$ satisfy
+\begin{equation}\label{eq:round}
+ \tilde S/G(n)\le S\le\tilde S\,G(n),\qquad G(n)=1+(n+64)\,2^{-52},
+\end{equation}
+because $(1+u)^{n+63}\le G(n)$ and $(1-u)^{n+63}\ge1/G(n)$ for $n\le2^{40}$. Every term is a product or quotient
+of at most six factors, each of which is a bound obtained earlier, an integer, or a difference such as
+$\lambda-t$ or $\lambda-u-v$ that is at least $0.13$ and has relative error below $16u$; cell widths are entered
+as exact quotients and not as differences of neighbouring grid points, and the arguments of $A_\pm$ are moved by
+the factor $1\pm10^{-12}$ and by one mesh point before the table is read. Each sum is multiplied or divided by
+its factor $G(n)$ at the place where it is formed. Table~\ref{tab:round} lists the sums. The factors compound
+along a chain: a value of $A_\pm$ at $s\le7$ depends on at most five layers, and a pattern mass on at most
+eleven convolutions followed by two sums, which gives at most $5\cdot2.3\cdot10^{-11}$ and
+$11\cdot9.2\cdot10^{-12}+7.2\cdot10^{-12}<1.1\cdot10^{-10}$ in the relative size of the bounds. After that each
+of the four terms of \eqref{eq:Lambda} is moved once more by the factor $1\pm10^{-9}$, and the final combination,
+three additions of numbers below $16$ with absolute error below $10^{-14}$, by $10^{-12}$. The convolutions are
+direct sums of products, not fast Fourier transforms. This is an enclosure with a priori rounding bounds, not an
+operation-by-operation interval computation.
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrr}\toprule
+sum & terms $n\le$ & $G(n)-1\le$\\\midrule
+$A_\pm$: one layer $m\le s\le m+1$ (cumulative sum) & $100001$ & $2.3\cdot10^{-11}$\\
+pattern masses: one convolution, cells $1/32000$ ($1/48000$) & $27393$ ($41089$) & $6.1\cdot10^{-12}$ ($9.2\cdot10^{-12}$)\\
+pattern masses: sum over the cells of the last variable & $19329$ ($28993$) & $4.4\cdot10^{-12}$ ($6.5\cdot10^{-12}$)\\
+pattern masses: sum over the patterns with $W^\ast>0$ & $3235$ & $7.4\cdot10^{-13}$\\
+single marks: cells of one band & $112000$ & $2.5\cdot10^{-11}$\\
+pair marks: cells of one box & $1440000$ & $3.2\cdot10^{-10}$\\\bottomrule
+\end{tabular}
+\caption{The sums of the enclosure program and their rounding factors \eqref{eq:round}, as printed by the
+program.}\label{tab:round}
+\end{table}
+
+\emph{Stability.} With cells of width $1/48000$ the same program gives
+\[
+ \Lambda_{\mathrm{short}}(0.969;W^\ast)\in[0.019535,0.024001],\qquad
+ \Lambda_{\mathrm{small}}(0.939;W^\ast)\in[0.021271,0.025743],
+\]
+with the same $5347$ and $3235$ patterns. The floating-point values of the first script, $0.02199$ and
+$0.02372$, lie in the corresponding intervals at both cell widths. The finer run
+and the first script test the stability of the computation; they are not a second proof, and neither is any
+other use of the weight $W^\ast$.
 
 The proposition is a statement about two real numbers and about finitely many rational inequalities. The sieve
 inequality is Theorem~\ref{thm:main}.
@@ -527,7 +677,8 @@ and nearly cancel.
 
 Three inputs would change the picture, and none is used here.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-\item A mean value theorem of the type of \cite[Lemma~8]{Cai15} for all patterns would turn
+\item A mean value theorem of the type of \cite[Lemma~8]{Cai15} for all patterns, together with the upper bound
+for the number of integers with a given pattern in part~(ii) of Hypothesis~\ref{hyp:M}, would turn
 Proposition~\ref{prop:B} into a theorem. We have not examined whether the proof in \cite{Cai15} extends from the
 sets considered there to the indicator functions of patterns.
 \item A level beyond $\theta-\frac12$ in short intervals for the sequences $N-p$ and $N-ap'$, even for special
@@ -539,7 +690,9 @@ constant.
 The status of Theorem~\ref{thm:A} should be read with the following in mind. Its margin is $0.019$ against
 terms of size $15$. It depends on the weighted inequality with pair marks, which in the classical setting gives
 the constant $0.9358$ for Chen's theorem at level $\frac12$ \cite{P12}, above the published $0.899$ of
-\cite{Wu08}; that manuscript is not refereed. Lemma~\ref{lem:wu} is used in the form quoted in \cite{RLi}.
+\cite{Wu08}; that manuscript is not refereed. Lemma~\ref{lem:wu} is used in the form quoted in \cite{RLi}. The
+enclosure of Proposition~\ref{prop:encl} rests on a priori rounding bounds and has not been repeated with
+directed rounding or by an independent program.
 
 \begin{thebibliography}{99}\small
 \bibitem{Cai02} Y. Cai, \emph{Chen's theorem with small primes}, Acta Math. Sin. (Engl. Ser.) 18 (2002), 597--604.
