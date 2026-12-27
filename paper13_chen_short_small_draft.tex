@@ -405,9 +405,18 @@ In the first problem $x/2=N/2-U-1\le y_0$ by \eqref{eq:y0}; $y_0+h_0=N/2-1\le x$
 $x\ge N/3$ because $2U+2\le2N/3$, so that $x^{\theta}\ge U\ge h_0$. The last two steps use $\theta<1$, and the
 third is the reason for the choice $U=(N/3)^{\theta}$. In the second problem $y_0\ge N/2$ because
 $\lfloor N^{\theta}\rfloor+1\le N/2$, and $y_0+h_0=N-1$. Since the end points in \eqref{eq:y0} are integers, the
-integers of $\cI_j$ are the integers of an interval $(y,y+h]$ with integers $y_0\le y\le y+h\le y_0+h_0$ (or
-$\cI_j$ contains no integer): the integers of $(y_0,y_0+h_0]\cap[u,v)$ are those of
-$(\max(y_0,\lceil u\rceil-1),\min(y_0+h_0,\lceil v\rceil-1)]$. By \eqref{eq:xrange},
+integers of $(y_0,y_0+h_0]\cap[u,v)$ are those $n$ with
+\[
+ y_j<n\le y_j+h_j,\qquad y_j=\max(y_0,\lceil u\rceil-1),\quad y_j+h_j=\min(y_0+h_0,\lceil v\rceil-1),
+\]
+for $u=A_jN^{e}$, $v=A_{j+1}N^{e'}$, because an integer $n$ satisfies $n\ge u$ if and only if $n>\lceil u\rceil-1$,
+and $n<v$ if and only if $n\le\lceil v\rceil-1$. Let $\mathcal J$ be the set of the $j\le J$ with $h_j\ge1$. For
+$j\notin\mathcal J$ the interval $\cI_j$ contains no integer: this is so, for instance, when $A_jN^{e}>y_0+h_0$ or
+$A_{j+1}N^{e'}\le y_0+1$, and such $j$ occur, since the integers $a\in\cM$ are restricted by the pattern $P'$
+only. Such $j$ give no pair in \eqref{eq:sw1} and no term of $\cB$, and they are left out of all sums over $j$
+below; in particular $g_j$ is defined for $j\in\mathcal J$ only. For $j\in\mathcal J$ we write $y=y_j$, $h=h_j$;
+these are integers with $y_0\le y<y+h\le y_0+h_0$, and the integers of $\cI_j$ are those of $(y,y+h]$. By
+\eqref{eq:xrange},
 \begin{equation}\label{eq:yh}
  \frac x2\le y\le x,\qquad h\le x^{\theta}.
 \end{equation}
@@ -416,13 +425,13 @@ A prime term of $\cB$ is coprime to $P_N(w)$ or smaller than $w$, so
  n^\ast T_P\le S(\cB,w)+w\cL .
 \end{equation}
 
-\emph{Remainder.} Let $X=|\cB|$, $d<D_1$ squarefree and coprime to $N$, and $g_j$ the indicator function of
-$\cM\cap[A_j,A_{j+1})$. If $d\mid N-ap'$ then $(a,d)=1$, and
+\emph{Remainder.} Let $X=|\cB|$, $d<D_1$ squarefree and coprime to $N$, and for $j\in\mathcal J$ let $g_j$ be the
+indicator function of $\cM\cap[A_j,A_{j+1})$. If $d\mid N-ap'$ then $(a,d)=1$, and
 \[
- |\cB_d|-\frac X{\varphi(d)}=\sum_{j\le J}\sum_{(a,d)=1}g_j(a)\Bigl(\sum_{\substack{ap'\in\cI_j\\ ap'\equiv N\ (d)}}1-\frac1{\varphi(d)}\sum_{ap'\in\cI_j}1\Bigr)
- -\frac1{\varphi(d)}\sum_{j\le J}\sum_{(a,d)>1}g_j(a)\sum_{ap'\in\cI_j}1 .
+ |\cB_d|-\frac X{\varphi(d)}=\sum_{j\in\mathcal J}\sum_{(a,d)=1}g_j(a)\Bigl(\sum_{\substack{ap'\in\cI_j\\ ap'\equiv N\ (d)}}1-\frac1{\varphi(d)}\sum_{ap'\in\cI_j}1\Bigr)
+ -\frac1{\varphi(d)}\sum_{j\in\mathcal J}\sum_{(a,d)>1}g_j(a)\sum_{ap'\in\cI_j}1 .
 \]
-The inner sums over $ap'\in\cI_j$ are sums over $y<ap'\le y+h$ with $y$, $h$ as in \eqref{eq:yh}. By
+The inner sums over $ap'\in\cI_j$ are sums over $y<ap'\le y+h$ with $y=y_j$, $h=h_j\ge1$ as in \eqref{eq:yh}. By
 \eqref{eq:range}, \eqref{eq:arange} and $x\ge N/3$ there is $\beta<(5\theta-3)/2$ with $2N^{1-e}\le x^{\beta}$ for
 large $N$, so that $g_j$ is supported on $k\le x^{\beta}$, and $\sum_kg_j(k)^2/k\le\cL$. (For the weight of
 Table~\ref{tab:weight} at $\theta=0.969$: $1-e\le0.922<0.9225$, and $\beta=0.92225$ will do.) Lemma~\ref{lem:wu}
@@ -455,8 +464,9 @@ The argument does not use $\mu_P>0$: for an admissible boundary pattern it gives
 
 \emph{Main term under Hypothesis~\ref{hyp:M}.} For a realisable pattern that is not admissible the prime number
 theorem is not available for $p'$, and \eqref{eq:Xmain} is replaced by part~(ii) of the hypothesis. This is only
-used in the second problem, where $(y_0,y_0+h_0]\subset(N-N^{\theta}-1,N]$. We split the pairs $(a,p')$ counted
-in $X$ into three classes.
+used in the second problem, where $(y_0,y_0+h_0]\subset(N-N^{\theta}-1,N]$. Every pair $(a,p')$ counted
+in $X$ lies in at least one of the following three classes. The classes are not disjoint; only an upper bound
+for each of them is used, and the bounds are added.
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
 \item $N^{e}\le p'<N^{e'}$ and $p'\nmid a$. Then $n=ap'$ is squarefree, has pattern $P$ and lies in
 $(y_0,y_0+h_0]$, and each such $n$ arises from exactly $n^\ast$ pairs. By part~(ii) the number of these pairs is at
