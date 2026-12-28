@@ -69,3 +69,11 @@ A [0.018911, 0.024410], B [0.020644, 0.026153]; 5347 patterns, 3235 positive, 6 
   The limiting argument for boundary (zero-mass) patterns in Section 3 is kept.
 - **Lemma 2.2 (Wu):** quoted via R. Li, arXiv:2309.03218v7, Lemma 4.3. **Wu's original paper (1993) was not
   consulted**; the attribution "Theorem 2" and the ranges are Li's. This remains open.
+
+### Literature check of 2026-12-28 (updates open point 2 and the "Lemma 2.2 (Wu)" line above)
+
+Lemma 2.2 was compared with R. Li, arXiv:2309.03218v7, Lemma 4.3: it agrees clause by clause (hypothesis on g,
+3/5 < t ≤ 1, 0 ≤ β < (5t−3)/2, level x^{t−1/2}(log x)^{−B}, the three maxima, (k,d)=1, main term; B = 3A + C + 34 there).
+A second quotation of the same theorem, Wu, arXiv:0705.1652v1 (Acta Arith. 114, 2004), Lemma 2.4, has the same level
+and the same range M = x^{(5θ−3)/2−ε} (for f ≪ 1). Both are noted after the lemma. Wu's 1993 paper itself is not
+online and was still not read.
