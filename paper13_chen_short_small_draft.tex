@@ -25,9 +25,9 @@
 Scripts, logs and figures accompany this draft (\texttt{chen\_short\_small\_lp.py},
 \texttt{verify\_short\_small\_enclosure.py}):
 \url{https://github.com/Ruqing1963/chen-almost-equal-summands-band-weights}.}}
-\date{Draft of 24 December 2026, revised 26 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
+\date{Draft of 28 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
 Theorem~\ref{thm:main}, on the mean value theorem of Wu (Lemma~\ref{lem:wu}, quoted from the literature) and on the
-computer-assisted enclosure of Proposition~\ref{prop:encl}. Proposition~\ref{prop:B} is conditional. The other
+computer-assisted enclosure of Proposition~\ref{prop:encl}. Proposition~\ref{prop:B} (small primes, $0.939$) is conditional on Hypothesis~M and is not a theorem. The other
 decimal values are floating-point output.}
 
 \begin{document}
@@ -43,10 +43,13 @@ piecewise linear function of the weight, so that the best weight solves a linear
 the linear sieve, the Bombieri--Vinogradov theorem in short intervals, and Chen's switching principle with the
 mean value theorem of Wu. For an explicit weight on eight bands the functional at $\theta=0.969$ is enclosed in
 $[0.0189,0.0245]$ by an independent computation with guaranteed error bounds. Hence every large even $N$ is
-$p+P_2$ with $|p-N/2|\le N^{0.969}$. For small primes the range of Wu's theorem does not cover all the products
-that have to be switched; with that theorem alone the programme stops near $0.955$. Under the hypothesis that the
-mean value theorem holds for all these products, the same weight gives $p\le N^{0.939}$. The programme is
-negative at $\theta=0.968$ and at $\theta=0.935$ respectively, so the method does not reach $0.96$ or $0.93$.
+$p+P_2$ with $|p-N/2|\le N^{0.969}$; this is the only unconditional result of the paper. For small primes nothing
+unconditional is obtained: the range of Wu's theorem does not cover all the products
+that have to be switched, and with that theorem alone the programme stops near $0.955$, above the known $0.941$.
+Under Hypothesis~M, which asks for the mean value theorem for these products up to $N^{0.928}$ (it is proved up to
+$N^{0.8475}$) and for an upper bound for the number of integers with a given pattern of prime factors in a short
+interval, the same weight gives $p\le N^{0.939}$; this second statement is conditional. The programme is
+negative at $\theta=0.968$ and, under Hypothesis~M, at $\theta=0.935$, so the method does not reach $0.96$ or $0.93$.
 \end{abstract}
 
 \section{Introduction}
@@ -81,7 +84,7 @@ version of \cite{RLi} and is not published in a journal; \cite{RLi} also extends
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=0.95\textwidth]{fig1_exponent_history.pdf}
-\caption{Exponents for the two problems. Solid red: Theorem~\ref{thm:A}. Dashed red: the conditional
+\caption{Exponents for the two problems. Solid red: Theorem~\ref{thm:A} ($0.969$). Dashed red: $0.939$ under Hypothesis~\ref{hyp:M}, the conditional
 Proposition~\ref{prop:B}.}\label{fig:hist}
 \end{figure}
 
@@ -232,7 +235,12 @@ Proposition~\ref{prop:encl}, $\Lambda_{\mathrm{small}}(0.939;W^\ast)\ge0.020644$
 Proposition~\ref{prop:B} is not a new unconditional exponent: part~(i) of Hypothesis~\ref{hyp:M} is a theorem only
 for $1-\alpha_0<(5\theta-3)/2$ (Wu) and for the particular sets of \cite{Cai15}. At $\theta=0.939$ and
 $\alpha_0=\frac9{125}$ the hypothesis asks for $k$ up to $N^{0.928}$, while Lemma~\ref{lem:wu} stops at
-$N^{0.8475}$; the gap in the exponent is $0.0805$, and both parts of the hypothesis are used. The proposition shows what the band-weight
+$N^{0.8475}=N^{(5\theta-3)/2}$; the gap in the exponent is $0.928-0.8475=0.0805$. Part~(ii), the upper bound for the
+number of integers with a given pattern in the interval $(N-N^{\theta}-1,N]$, is not available either for general
+patterns, and both parts of the hypothesis are used. The two results of this paper therefore have different
+status: Theorem~\ref{thm:A} ($0.969$, almost equal summands) is unconditional, given the quoted
+Lemma~\ref{lem:wu} and the enclosure; Proposition~\ref{prop:B} ($0.939$, small primes) holds under
+Hypothesis~\ref{hyp:M} only, and a positive value of the functional does not replace the hypothesis. The proposition shows what the band-weight
 programme gives once the arithmetic input of \cite{Cai15} is available for all patterns, namely $0.939$ against
 $0.941$ and $0.9409$.
 
@@ -280,7 +288,7 @@ For every $A>0$ there is $B=B(A,C)$ such that
 \]
 \end{lemma}
 
-We use the statement as it is quoted in \cite[Lemma~4.3]{RLi}; we have not re-derived it. With $g$ the indicator
+We use the statement as it is quoted in \cite[Lemma~4.3]{RLi}. We have not consulted \cite{Wu93} itself, so the attribution to its Theorem~2 and the exact ranges are those given in \cite{RLi}, and we have not re-derived the estimate. With $g$ the indicator
 function of $k=1$ it contains the Bombieri--Vinogradov theorem in short intervals of Perelli, Pintz and
 Salerno \cite{PPS}: for $h\le x^{t}$, $x/2\le y\le x$,
 \begin{equation}\label{eq:pps}
@@ -555,7 +563,7 @@ $\lambda/6.7$.}\label{tab:lp}
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=0.95\textwidth]{fig2_constant_curves.pdf}
-\caption{The optimal constants $C_{\mathrm{short}}(\theta)$ and $C_{\mathrm{small}}(\theta)$ of the programme. The red
+\caption{The optimal constants $C_{\mathrm{short}}(\theta)$ and $C_{\mathrm{small}}(\theta)$ of the programme (floating point). For small primes two curves are shown: with Wu's theorem only, which is negative at $\theta=0.950$ and below, and under Hypothesis~\ref{hyp:M}; the positive values at $0.941$ and $0.939$ belong to the conditional curve. The red
 square is the enclosed value of Proposition~\ref{prop:encl}.}\label{fig:curves}
 \end{figure}
 
@@ -588,7 +596,7 @@ Let $W^\ast$ be the weight of Table~\ref{tab:weight}.
 satisfy $e_{i+1}+e_{j+1}\le0.3385$, and exactly one realisable pattern is not admissible, namely thirteen prime
 factors in band $0$, with $W^\ast=1-13\cdot\frac58+78\cdot\frac1{16}=-\frac94$.
 \item $0.018911\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024410$.
-\item $0.020644\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$.
+\item $0.020644\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$. This is a statement about the functional; it gives a lower bound for $R_{\mathrm{small}}(N,0.939)$ only under Hypothesis~\ref{hyp:M} \textup{(Proposition~\ref{prop:B})}.
 \end{enumerate}
 The four terms of \eqref{eq:Lambda} are enclosed as follows; here and in \textup{(b)}, \textup{(c)} lower ends
 are rounded down and upper ends are rounded up.
@@ -602,7 +610,10 @@ are rounded down and upper ends are rounded up.
 \end{proposition}
 
 \begin{proof}[Proof of \textup{(a)}]
-In band units of $1/2000$, $c_{\mathrm{sw}}=\frac{31}{400}=0.0775$ lies between $e_0=0.072$ and $e_1=0.078$. A
+All comparisons are between exact fractions with denominator $2000$: $c_{\mathrm{sw}}=(5-5\theta)/2=\frac{31}{400}=\frac{155}{2000}$,
+$e_0=\frac{144}{2000}$ and $e_1=\frac{156}{2000}$, so that $e_0<c_{\mathrm{sw}}<e_1$ with the margin
+$e_1-c_{\mathrm{sw}}=\frac1{2000}$; the program makes the same comparison with rational numbers and not with
+decimal approximations. A
 pattern that is not admissible therefore consists of $k$ copies of band $0$, with $\sigma^-=0.072k$ and
 $\sigma^+=0.078k$. Since $12\cdot0.078=0.936<1\le13\cdot0.078$ and $13\cdot0.072=0.936<1\le14\cdot0.072$,
 condition \eqref{eq:real} holds for $k=13$ only. The program confirms this by enumerating, in exact rational
@@ -667,7 +678,8 @@ program.}\label{tab:round}
  \Lambda_{\mathrm{short}}(0.969;W^\ast)\in[0.019535,0.024001],\qquad
  \Lambda_{\mathrm{small}}(0.939;W^\ast)\in[0.021271,0.025743],
 \]
-with the same $5347$ and $3235$ patterns. The floating-point values of the first script, $0.02199$ and
+with the same $5347$ and $3235$ patterns (the second interval, like part~(c) of the proposition, is used only
+under Hypothesis~\ref{hyp:M}). The floating-point values of the first script, $0.02199$ and
 $0.02372$, lie in the corresponding intervals at both cell widths. The finer run
 and the first script test the stability of the computation; they are not a second proof, and neither is any
 other use of the weight $W^\ast$.

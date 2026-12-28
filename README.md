@@ -1,6 +1,6 @@
 # Paper 13 — Chen's theorem with almost equal summands / small primes, band-weight LP
 
-Status 2026-12-26: draft revised after the internal review of commit cd24a13 (Astra 6.3), not refereed.
+Status 2026-12-28: draft revised after three internal reviews (of commits cd24a13, d279b6a, f755b6d), not refereed.
 Repository (private): https://github.com/Ruqing1963/chen-almost-equal-summands-band-weights
 
 ## What is obtained
@@ -52,3 +52,20 @@ Repository (private): https://github.com/Ruqing1963/chen-almost-equal-summands-b
    (zero at θ = 0.9760 in problem A) and Paper 12's level-1/2 numbers.
 6. Hypothesis M: not examined whether Cai's proof (Taiwanese J. Math. 19, Lemma 8) extends to all patterns;
    part (ii) (pattern counts in an interval of length N^θ) is also unproved for small largest band.
+
+## Revision of 2026-12-28 (after the third internal review, of commit f755b6d; package `Astra 6.3审稿意见/十四篇论文复审包`, folder `paper13/round3`; verdict: branch A to a specialist, branch B stays conditional)
+
+Text only; no program and no number is changed. The review closed the end-point question for 0.969 (its own
+enumeration of 16,641 window cases agreed) and reran the enclosure with 16 cells:
+A [0.018911, 0.024410], B [0.020644, 0.026153]; 5347 patterns, 3235 positive, 6 boundary patterns.
+
+- **Two results, two statuses.** Abstract, date line, Section 1.3, Proposition 5.x(c), the stability paragraph and the
+  captions of Figures 1 and 2 now say, next to every occurrence of 0.939, that it holds under Hypothesis M only;
+  0.969 (almost equal summands) is the only unconditional result.
+- **The gap of Hypothesis M is written out:** Wu's range ends at N^{(5θ−3)/2} = N^{0.8475}, the hypothesis needs
+  N^{0.928} (gap 0.0805), and in addition the short-interval pattern count (part (ii)).
+- **Exact comparison at the band edge:** c_sw = 31/400 = 155/2000 against e_1 = 156/2000 (margin 1/2000) is
+  stated as a comparison of fractions; `verify_short_small_enclosure.py` already compares `Fraction`s (line 267).
+  The limiting argument for boundary (zero-mass) patterns in Section 3 is kept.
+- **Lemma 2.2 (Wu):** quoted via R. Li, arXiv:2309.03218v7, Lemma 4.3. **Wu's original paper (1993) was not
+  consulted**; the attribution "Theorem 2" and the ranges are Li's. This remains open.
