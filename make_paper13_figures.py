@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""make_paper13_figures.py -- three vector figures for Paper 13 (reads chen_short_small_lp.json)."""
+"""make_paper13_figures.py -- three vector figures for Paper 13 (reads chen_short_small_lp.json).
+
+Figures 2 and 3 show the output of the floating-point search of chen_short_small_lp.py (version of
+30 December 2026: finitely many grids, pattern conditions of Definition 1 imposed exactly).  They are
+not used in any proof.  Figure 1 (history of the exponents) does not depend on the search."""
 import os, json
 import matplotlib
 matplotlib.use("Agg")
@@ -41,27 +45,43 @@ fig.tight_layout()
 fig.savefig(os.path.join(HERE, "fig1_exponent_history.pdf"))
 plt.close(fig)
 
-# ---------------------------------------------------------------- figure 2: C(theta)
-fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.1))
-A = sorted(D["A"]["scan"], key=lambda r: r["theta"])
-ax[0].plot([r["theta"] for r in A], [r["C"] for r in A], "-o", ms=3.5, color=BLUE, lw=1.1, label=r"$C_{\rm short}(\theta)$, programme")
+# ---------------------------------------------------------------- figure 2: values of the search
+# One grey dot per grid of the family (alpha0 and band edges), the line joins the largest value at
+# each theta.  These are floating-point values on finitely many grids, not bounds for the method.
+YLIM = (-0.52, 0.36)
+
+
+def panel(a, rows, color, ls, label, mfc=None, dots=GREY):
+    rows = sorted(rows, key=lambda r: r["theta"])
+    for r in rows:
+        ys = [g["C"] for g in r["grids"] if YLIM[0] < g["C"] < YLIM[1]]
+        a.plot([r["theta"]] * len(ys), ys, ".", ms=3.0, color=dots, alpha=0.55, zorder=1)
+    kw = {"mfc": mfc} if mfc else {}
+    a.plot([r["theta"] for r in rows], [r["C"] for r in rows], ls, marker="o", ms=3.5, color=color, lw=1.1,
+           label=label, zorder=3, **kw)
+    return rows
+
+
+fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.3))
+A = panel(ax[0], D["A"]["scan"], BLUE, "-", "largest value over the grids tried")
+ax[0].plot([], [], ".", ms=4, color=GREY, label="one grid of the family")
 ax[0].axhline(0, color=GREY, lw=0.7)
 ax[0].axvline(0.97, color=INK, lw=0.8, ls=":")
-ax[0].annotate("Cai 0.97", (0.97, -0.33), fontsize=8, rotation=90, textcoords="offset points", xytext=(3, 0))
-ax[0].plot([0.969], [D["Wstar"]["A_0.9690"]["value"]], "s", ms=5, color=RED, label=r"$\Lambda_{\rm short}(0.969;W^{*})$, enclosed")
-ax[0].set_xlabel(r"$\theta$"); ax[0].set_ylabel("constant"); ax[0].set_title("almost equal summands", fontsize=9.5)
-ax[0].legend(frameon=False, fontsize=7.5, loc="upper left")
-Bw = sorted(D["B"]["scan_wu"], key=lambda r: r["theta"])
-Bh = sorted(D["B"]["scan_hypM"], key=lambda r: r["theta"])
-ax[1].plot([r["theta"] for r in Bw], [r["C"] for r in Bw], "-o", ms=3.5, color=BLUE, lw=1.1,
-           label=r"$C_{\rm small}(\theta)$, Wu's theorem only")
-ax[1].plot([r["theta"] for r in Bh], [r["C"] for r in Bh], "--o", ms=3.5, color=RED, lw=1.1, mfc="white",
-           label=r"$C_{\rm small}(\theta)$ under Hypothesis M")
+ax[0].annotate("Cai 0.97", (0.97, -0.46), fontsize=8, rotation=90, textcoords="offset points", xytext=(3, 0))
+ax[0].plot([0.969], [D["Wstar"]["A_0.9690"]["value"]], "s", ms=5, color=RED, zorder=4,
+           label=r"$\Lambda_{\rm short}(0.969;W^{*})$, enclosed")
+ax[0].set_xlabel(r"$\theta$"); ax[0].set_ylabel("value of the functional (floating point)")
+ax[0].set_title("almost equal summands (search)", fontsize=9.5)
+ax[0].set_ylim(*YLIM)
+ax[0].legend(frameon=False, fontsize=7.2, loc="upper left")
+panel(ax[1], D["B"]["scan_wu"], BLUE, "-", "largest value, Wu's theorem only")
+panel(ax[1], D["B"]["scan_hypM"], RED, "--", "largest value under Hypothesis M", mfc="white", dots="#c9a09d")
 ax[1].axhline(0, color=GREY, lw=0.7)
 ax[1].axvline(0.9409, color=INK, lw=0.8, ls=":")
-ax[1].annotate("Li 0.9409", (0.9409, -0.36), fontsize=8, rotation=90, textcoords="offset points", xytext=(3, 0))
-ax[1].set_xlabel(r"$\theta$"); ax[1].set_title("small primes", fontsize=9.5)
-ax[1].legend(frameon=False, fontsize=7.5, loc="upper left")
+ax[1].annotate("Li 0.9409", (0.9409, -0.46), fontsize=8, rotation=90, textcoords="offset points", xytext=(3, 0))
+ax[1].set_xlabel(r"$\theta$"); ax[1].set_title("small primes (search)", fontsize=9.5)
+ax[1].set_ylim(*YLIM)
+ax[1].legend(frameon=False, fontsize=7.2, loc="upper left")
 fig.tight_layout()
 fig.savefig(os.path.join(HERE, "fig2_constant_curves.pdf"))
 plt.close(fig)
@@ -73,7 +93,10 @@ e, phi = r["edges"], r["phi"]
 xs, ys = [], []
 for i, p in enumerate(phi):
     xs += [e[i], e[i + 1]]; ys += [p, p]
-ax.plot(xs, ys, color=BLUE, lw=1.1, label=r"optimal $\varphi_i$ of the programme at $\theta=0.969$ (%d bands)" % r["bands"])
+g = r["best_grid"]
+glabel = (r"\lambda/%s" % g[4:]) if g.startswith("lam/") else (r"\tau" if g == "tau" else g)
+ax.plot(xs, ys, color=BLUE, lw=1.1,
+        label=r"$\varphi_i$ found by the search at $\theta=0.969$ (grid $\alpha_0=%s$, %d bands)" % (glabel, r["bands"]))
 E = [144, 156, 200, 268, 310, 367, 402, 626, 648, 1000]
 P = [5 / 8] * 5 + [1 / 2, 3 / 8, 3 / 8, 0]
 xs, ys = [], []

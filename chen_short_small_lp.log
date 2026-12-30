@@ -1,6 +1,9 @@
-============================================================================================
+chen_short_small_lp.py, version of 30 December 2026 ; Python 3.12.4, numpy 1.26.4, scipy 1.13.1 (HiGHS), Windows-11-10.0.26300-SP0
+solver: dual simplex; sections 1 and 4 on the programme with one row for each pattern, sections 2 and 3 on its dual
+floating-point SEARCH on finitely many grids; not a certificate; no statement of the paper depends on it
+====================================================================================================
 1. Calibration
-============================================================================================
+====================================================================================================
   classical Chen, level 1/2, alpha0 = 1/13.27: LP constant 0.9311   (Paper 12, other bands: 0.9385)
   classical Chen, weight 1/2 below N^(1/3), alpha0 = 1/10: 0.6895   (Halberstam--Richert: 0.689)
   three-term weight (1/2 below N^(1/3), no pair marks, every pattern switched) at the exponents of the literature:
@@ -13,55 +16,544 @@
     problem B, theta = 0.941 (Cai 2015): -0.2078   (alpha0 = level/5.4)
     zero of the three-term functional for problem A: theta = 0.9760
 
-============================================================================================
-2. Linear programme (single + pair marks)
-============================================================================================
-Problem A, switching by Wu's theorem (largest prime factor above N^c_sw), bands of width 0.02
-  theta = 0.9720  level 0.4720  K = 8.4746  c_sw = 0.0700  alpha0 = 0.07262  bands 15  patterns  12057  C = +0.12430  (1s)
-  theta = 0.9700  level 0.4700  K = 8.5106  c_sw = 0.0750  alpha0 = 0.07231  bands 16  patterns  26863  C = +0.06182  (4s)
-  theta = 0.9690  level 0.4690  K = 8.5288  c_sw = 0.0775  alpha0 = 0.07215  bands 16  patterns  26596  C = +0.03012  (4s)
-  theta = 0.9685  level 0.4685  K = 8.5379  c_sw = 0.0787  alpha0 = 0.07208  bands 16  patterns  25845  C = +0.01412  (4s)
-  theta = 0.9680  level 0.4680  K = 8.5470  c_sw = 0.0800  alpha0 = 0.07200  bands 16  patterns  25704  C = -0.01174  (4s)
-  theta = 0.9650  level 0.4650  K = 8.6022  c_sw = 0.0875  alpha0 = 0.07154  bands 16  patterns  14051  C = -0.13992  (2s)
-  theta = 0.9620  level 0.4620  K = 8.6580  c_sw = 0.0950  alpha0 = 0.07108  bands 16  patterns  13602  C = -0.28807  (2s)
-  theta = 0.9600  level 0.4600  K = 8.6957  c_sw = 0.1000  alpha0 = 0.07077  bands 17  patterns  26031  C = -0.39078  (4s)
-  smallest theta of this scan with C > 0: 0.9685
-    balance: root 15.5791 - marks 13.1032 + pairs 1.4747 - switched 3.9365 ; patterns 25845 (inadmissible 0), max W 17.396
-    phi: [0.0721,0.0790) 0.661  [0.0790,0.0921) 0.648  [0.0921,0.1121) 0.637  [0.1121,0.1321) 0.621  [0.1321,0.1521) 0.617  [0.1521,0.1721) 0.597  [0.1721,0.1921) 0.557  [0.1921,0.2121) 0.443  [0.2121,0.2321) 0.403  [0.2321,0.2521) 0.383  [0.2521,0.2721) 0.379  [0.2721,0.2921) 0.363  [0.2921,0.3121) 0.352
-    psi: (0,0) 0.322, (0,1) 0.309, (0,2) 0.299, (0,3) 0.282, (0,4) 0.278, (0,5) 0.258, (0,6) 0.218, (0,7) 0.104, (0,8) 0.064, (0,9) 0.044, (1,1) 0.296, (1,2) 0.285, (1,3) 0.269, (1,4) 0.265, (1,5) 0.245, (1,6) 0.205, (1,7) 0.091, (1,8) 0.051, (1,9) 0.031, (2,2) 0.275, (2,3) 0.258, (2,4) 0.255, (2,5) 0.235, (2,6) 0.194, (2,7) 0.081, (2,8) 0.040, (3,3) 0.242, (3,4) 0.238, (3,5) 0.218, (3,6) 0.178, (3,7) 0.064, (4,4) 0.235, (4,5) 0.215
-Problem B, switching by Wu's theorem only, bands of width 0.03
-  theta = 0.9600  level 0.4800  K = 8.3478  c_sw = 0.1000  alpha0 = 0.07742  bands 11  patterns   2512  C = +0.29063  (1s)
-  theta = 0.9550  level 0.4775  K = 8.3956  c_sw = 0.1125  alpha0 = 0.07702  bands 11  patterns   2326  C = +0.14421  (1s)
-  theta = 0.9500  level 0.4750  K = 8.4444  c_sw = 0.1250  alpha0 = 0.07661  bands 11  patterns   2552  C = -0.00790  (1s)
-  theta = 0.9450  level 0.4725  K = 8.4944  c_sw = 0.1375  alpha0 = 0.07621  bands 11  patterns   2493  C = -0.10282  (1s)
-  theta = 0.9410  level 0.4705  K = 8.5351  c_sw = 0.1475  alpha0 = 0.07589  bands 11  patterns   2403  C = -0.17135  (1s)
-  theta = 0.9380  level 0.4690  K = 8.5662  c_sw = 0.1550  alpha0 = 0.07565  bands 11  patterns   2678  C = -0.22651  (1s)
-  theta = 0.9350  level 0.4675  K = 8.5977  c_sw = 0.1625  alpha0 = 0.07540  bands 11  patterns   2621  C = -0.27966  (1s)
-  theta = 0.9320  level 0.4660  K = 8.6296  c_sw = 0.1700  alpha0 = 0.07516  bands 11  patterns   2575  C = -0.33363  (1s)
-  theta = 0.9300  level 0.4650  K = 8.6512  c_sw = 0.1750  alpha0 = 0.07500  bands 11  patterns   2492  C = -0.37006  (1s)
-  smallest theta of this scan with C > 0: 0.9550
-    balance: root 14.5795 - marks 11.9294 + pairs 0.9287 - switched 3.4345 ; patterns 2326 (inadmissible 4), max W 5.091
-    phi: [0.0770,0.1125) 0.625  [0.1125,0.1370) 0.625  [0.1370,0.1670) 0.625  [0.1670,0.1970) 0.625  [0.1970,0.2270) 0.375  [0.2270,0.2570) 0.375  [0.2570,0.2870) 0.375  [0.2870,0.3170) 0.375
-    psi: (0,0) 0.098, (0,1) 0.250, (0,2) 0.250, (0,3) 0.250, (1,1) 0.250, (1,2) 0.250, (1,3) 0.250, (2,2) 0.250, (2,3) 0.013
-Problem B under Hypothesis M (every pattern switched), bands of width 0.02
-  theta = 0.9410  level 0.4705  K = 8.5351  c_sw = 0.0000  alpha0 = 0.07238  bands 15  patterns  12274  C = +0.06204  (1s)
-  theta = 0.9400  level 0.4700  K = 8.5455  c_sw = 0.0000  alpha0 = 0.07231  bands 15  patterns  12273  C = +0.04567  (1s)
-  theta = 0.9390  level 0.4695  K = 8.5558  c_sw = 0.0000  alpha0 = 0.07223  bands 15  patterns  12273  C = +0.02921  (2s)
-  theta = 0.9380  level 0.4690  K = 8.5662  c_sw = 0.0000  alpha0 = 0.07215  bands 15  patterns  12273  C = +0.01267  (1s)
-  theta = 0.9350  level 0.4675  K = 8.5977  c_sw = 0.0000  alpha0 = 0.07192  bands 16  patterns  13688  C = -0.03749  (1s)
-  theta = 0.9320  level 0.4660  K = 8.6296  c_sw = 0.0000  alpha0 = 0.07169  bands 16  patterns  13672  C = -0.08844  (2s)
-  theta = 0.9300  level 0.4650  K = 8.6512  c_sw = 0.0000  alpha0 = 0.07154  bands 16  patterns  13447  C = -0.12287  (2s)
-  smallest theta of this scan with C > 0: 0.9380
-    balance: root 15.5625 - marks 13.0691 + pairs 1.4683 - switched 3.9490 ; patterns 12273 (inadmissible 0), max W 16.500
-    phi: [0.0722,0.0922) 0.654  [0.0922,0.1122) 0.635  [0.1122,0.1322) 0.623  [0.1322,0.1522) 0.615  [0.1522,0.1722) 0.596  [0.1722,0.1922) 0.558  [0.1922,0.2122) 0.442  [0.2122,0.2322) 0.404  [0.2322,0.2522) 0.385  [0.2522,0.2722) 0.377  [0.2722,0.2922) 0.365  [0.2922,0.3122) 0.346
-    psi: (0,0) 0.308, (0,1) 0.288, (0,2) 0.277, (0,3) 0.269, (0,4) 0.250, (0,5) 0.212, (0,6) 0.096, (0,7) 0.058, (0,8) 0.038, (1,1) 0.269, (1,2) 0.258, (1,3) 0.250, (1,4) 0.231, (1,5) 0.192, (1,6) 0.077, (1,7) 0.038, (2,2) 0.246, (2,3) 0.238, (2,4) 0.219, (2,5) 0.181, (2,6) 0.065, (3,3) 0.231, (3,4) 0.212
+====================================================================================================
+2. Search: the linear programme of Definition 1 (single + pair marks) on a family of grids
+====================================================================================================
+  grid: alpha0, alpha0 + k*width (below 9/25), 9/25, 1/2, 1 ; threshold edge tau = smallest multiple of 1/2000 above c_sw
+  family: alpha0 = lam/r for nine ratios r, and (if there is a threshold) alpha0 = 1/(m+1) and alpha0 = tau, all with width 0.0200 ;
+          then the three alpha0 with the largest values once more with width 0.0125 ; then the best of these with width 0.0100
+  each programme is solved through its dual (dual simplex); the value printed is Lambda evaluated directly for the weight
+  columns: alpha0 ; band width ; markable bands ; switched patterns (numerical mass > 1e-13) ; forbidden patterns (exact, one row each) ;
+           largest W_P on a forbidden pattern as returned by the solver / after the adjustment (exact) ; value of Lambda
 
-============================================================================================
-3. The explicit weight W* of the paper (floating point value; the enclosure is in the other script)
-============================================================================================
-  problem A, theta = 0.9690: Lambda(W*) = +0.02199 ; LP optimum on the same bands +0.02937 ; admissible
-  problem A, theta = 0.9685: Lambda(W*) = +0.00518 ; LP optimum on the same bands -0.08976 ; NOT admissible: an unswitchable pattern has W* = 10.000 > 0
-  problem B, theta = 0.9390 (Hypothesis M): Lambda(W*) = +0.02372 ; LP optimum on the same bands +0.03110 ; admissible
-  problem B, theta = 0.9410: Lambda(W*) = +0.05794 ; LP optimum on the same bands -0.26118 ; NOT admissible: an unswitchable pattern has W* = 10.000 > 0
+Problem A, switching by Wu's theorem (largest prime factor above N^c_sw)
+  theta = 0.972  level 0.4720  K = 8.4746  c_sw = 0.07000  tau = 141/2000 = 0.0705
+    alpha0 = lam/4.2   = 0.11238  width 0.0200  bands 12  switched   1874  forbidden     0  max W forb     -     /     -      C = -0.21931  (0s)
+    alpha0 = lam/4.6   = 0.10261  width 0.0200  bands 13  switched   2962  forbidden     0  max W forb     -     /     -      C = -0.09002  (0s)
+    alpha0 = lam/5.0   = 0.09440  width 0.0200  bands 13  switched   4066  forbidden     0  max W forb     -     /     -      C = -0.02701  (0s)
+    alpha0 = lam/5.4   = 0.08741  width 0.0200  bands 14  switched   5968  forbidden     0  max W forb     -     /     -      C = +0.00295  (0s)
+    alpha0 = lam/5.8   = 0.08138  width 0.0200  bands 14  switched   7987  forbidden     0  max W forb     -     /     -      C = +0.06441  (0s)
+    alpha0 = lam/6.2   = 0.07613  width 0.0200  bands 14  switched  10420  forbidden     0  max W forb     -     /     -      C = +0.11473  (0s)
+    alpha0 = lam/6.5   = 0.07262  width 0.0200  bands 14  switched  12057  forbidden     0  max W forb     -     /     -      C = +0.12430  (0s)
+    alpha0 = lam/6.7   = 0.07045  width 0.0200  bands 15  switched  14245  forbidden     0  max W forb     -     /     -      C = +0.12888  (1s)
+    alpha0 = lam/7.0   = 0.06743  width 0.0200  bands 16  switched  38057  forbidden     0  max W forb     -     /     -      C = +0.12291  (2s)
+    alpha0 = 1/15      = 0.06667  width 0.0200  bands 16  switched  39208  forbidden     0  max W forb     -     /     -      C = +0.11597  (2s)
+    alpha0 = tau       = 0.07050  width 0.0200  bands 15  switched  14249  forbidden     0  max W forb     -     /     -      C = +0.12874  (1s)
+    alpha0 = lam/6.7   = 0.07045  width 0.0125  bands 23  switched 105109  forbidden     0  max W forb     -     /     -      C = +0.13441  (6s)
+    alpha0 = tau       = 0.07050  width 0.0125  bands 23  switched 105108  forbidden     0  max W forb     -     /     -      C = +0.13455  (5s)
+    alpha0 = lam/6.5   = 0.07262  width 0.0125  bands 23  switched  95634  forbidden     0  max W forb     -     /     -      C = +0.13272  (5s)
+    alpha0 = tau       = 0.07050  width 0.0100  bands 29  switched 303380  forbidden     0  max W forb     -     /     -      C = +0.13515  (18s)
+    largest value at theta = 0.972: C = +0.13515 on the grid alpha0 = tau, width 0.0100 ; by width: 0.0200: +0.12888 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: +0.13455 at alpha0 = tau ; 0.0100: +0.13515 at alpha0 = tau ; smallest value: -0.21931
+  theta = 0.970  level 0.4700  K = 8.5106  c_sw = 0.07500  tau = 151/2000 = 0.0755
+    alpha0 = lam/4.2   = 0.11190  width 0.0200  bands 13  switched   2119  forbidden     0  max W forb     -     /     -      C = -0.28055  (0s)
+    alpha0 = lam/4.6   = 0.10217  width 0.0200  bands 13  switched   3051  forbidden     0  max W forb     -     /     -      C = -0.15175  (0s)
+    alpha0 = lam/5.0   = 0.09400  width 0.0200  bands 13  switched   4086  forbidden     0  max W forb     -     /     -      C = -0.08990  (0s)
+    alpha0 = lam/5.4   = 0.08704  width 0.0200  bands 14  switched   5968  forbidden     0  max W forb     -     /     -      C = -0.05984  (0s)
+    alpha0 = lam/5.8   = 0.08103  width 0.0200  bands 14  switched   7986  forbidden     0  max W forb     -     /     -      C = +0.00223  (0s)
+    alpha0 = lam/6.2   = 0.07581  width 0.0200  bands 14  switched  10557  forbidden     0  max W forb     -     /     -      C = +0.05133  (0s)
+    alpha0 = lam/6.5   = 0.07231  width 0.0200  bands 15  switched  26717  forbidden     0  max W forb     -     /     -      C = +0.06184  (1s)
+    alpha0 = lam/6.7   = 0.07015  width 0.0200  bands 16  switched  31827  forbidden     1  max W forb -4.2e-17 / -9.3e-12  C = +0.05865  (1s)
+    alpha0 = lam/7.0   = 0.06714  width 0.0200  bands 16  switched  36917  forbidden     1  max W forb -1.4e-16 / -9.3e-12  C = +0.04590  (2s)
+    alpha0 = 1/14      = 0.07143  width 0.0200  bands 16  switched  29502  forbidden     0  max W forb     -     /     -      C = +0.05949  (1s)
+    alpha0 = tau       = 0.07550  width 0.0200  bands 14  switched  10488  forbidden     0  max W forb     -     /     -      C = +0.05313  (0s)
+    alpha0 = lam/6.5   = 0.07231  width 0.0125  bands 24  switched 177373  forbidden     0  max W forb     -     /     -      C = +0.06864  (9s)
+    alpha0 = 1/14      = 0.07143  width 0.0125  bands 24  switched 180658  forbidden     0  max W forb     -     /     -      C = +0.07080  (11s)
+    alpha0 = lam/6.7   = 0.07015  width 0.0125  bands 24  switched 200715  forbidden     1  max W forb -3.3e-16 / -9.3e-12  C = +0.06602  (12s)
+    alpha0 = 1/14      = 0.07143  width 0.0100  bands 30  switched 494606  forbidden     0  max W forb     -     /     -      C = +0.07142  (38s)
+    largest value at theta = 0.970: C = +0.07142 on the grid alpha0 = 1/14, width 0.0100 ; by width: 0.0200: +0.06184 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: +0.07080 at alpha0 = 1/14 ; 0.0100: +0.07142 at alpha0 = 1/14 ; smallest value: -0.28055
+  theta = 0.969  level 0.4690  K = 8.5288  c_sw = 0.07750  tau = 39/500 = 0.0780
+    alpha0 = lam/4.2   = 0.11167  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.31155  (0s)
+    alpha0 = lam/4.6   = 0.10196  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.18301  (0s)
+    alpha0 = lam/5.0   = 0.09380  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.12174  (0s)
+    alpha0 = lam/5.4   = 0.08685  width 0.0200  bands 14  switched   6122  forbidden     0  max W forb     -     /     -      C = -0.09163  (0s)
+    alpha0 = lam/5.8   = 0.08086  width 0.0200  bands 14  switched   8015  forbidden     0  max W forb     -     /     -      C = -0.02923  (0s)
+    alpha0 = lam/6.2   = 0.07565  width 0.0200  bands 15  switched  22929  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = +0.01839  (1s)
+    alpha0 = lam/6.5   = 0.07215  width 0.0200  bands 15  switched  26583  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = +0.02497  (1s)
+    alpha0 = lam/6.7   = 0.07000  width 0.0200  bands 16  switched  30513  forbidden     2  max W forb +2.5e-16 / -9.3e-12  C = +0.01974  (2s)
+    alpha0 = lam/7.0   = 0.06700  width 0.0200  bands 16  switched  35822  forbidden     2  max W forb +8.3e-16 / -9.3e-12  C = +0.00453  (2s)
+    alpha0 = 1/13      = 0.07692  width 0.0200  bands 15  switched  19421  forbidden     0  max W forb     -     /     -      C = +0.01026  (1s)
+    alpha0 = tau       = 0.07800  width 0.0200  bands 14  switched   9186  forbidden     0  max W forb     -     /     -      C = +0.00053  (0s)
+    alpha0 = lam/6.5   = 0.07215  width 0.0125  bands 24  switched 175018  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = +0.03095  (11s)
+    alpha0 = lam/6.7   = 0.07000  width 0.0125  bands 23  switched 110693  forbidden     2  max W forb +8.3e-16 / -9.3e-12  C = +0.02775  (7s)
+    alpha0 = lam/6.2   = 0.07565  width 0.0125  bands 24  switched 139881  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = +0.02075  (8s)
+    alpha0 = lam/6.5   = 0.07215  width 0.0100  bands 30  switched 458368  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = +0.03234  (36s)
+    largest value at theta = 0.969: C = +0.03234 on the grid alpha0 = lam/6.5, width 0.0100 ; by width: 0.0200: +0.02497 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: +0.03095 at alpha0 = lam/6.5 ; 0.0100: +0.03234 at alpha0 = lam/6.5 ; smallest value: -0.31155
+  theta = 0.9685  level 0.4685  K = 8.5379  c_sw = 0.07875  tau = 79/1000 = 0.0790
+    alpha0 = lam/4.2   = 0.11155  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.32715  (0s)
+    alpha0 = lam/4.6   = 0.10185  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.19873  (0s)
+    alpha0 = lam/5.0   = 0.09370  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.13776  (0s)
+    alpha0 = lam/5.4   = 0.08676  width 0.0200  bands 14  switched   6122  forbidden     0  max W forb     -     /     -      C = -0.10763  (0s)
+    alpha0 = lam/5.8   = 0.08078  width 0.0200  bands 14  switched   8009  forbidden     0  max W forb     -     /     -      C = -0.04506  (0s)
+    alpha0 = lam/6.2   = 0.07556  width 0.0200  bands 15  switched  22536  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = +0.00125  (1s)
+    alpha0 = lam/6.5   = 0.07208  width 0.0200  bands 15  switched  25845  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = +0.00684  (1s)
+    alpha0 = lam/6.7   = 0.06993  width 0.0200  bands 16  switched  31084  forbidden     2  max W forb -2.4e-16 / -9.3e-12  C = +0.00002  (1s)
+    alpha0 = lam/7.0   = 0.06693  width 0.0200  bands 15  switched  18491  forbidden     2  max W forb +8.3e-16 / -9.3e-12  C = -0.01622  (1s)
+    alpha0 = 1/13      = 0.07692  width 0.0200  bands 15  switched  19946  forbidden     0  max W forb     -     /     -      C = -0.00655  (1s)
+    alpha0 = tau       = 0.07900  width 0.0200  bands 14  switched   9194  forbidden     0  max W forb     -     /     -      C = -0.02841  (0s)
+    alpha0 = lam/6.5   = 0.07208  width 0.0125  bands 24  switched 169932  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = +0.01251  (9s)
+    alpha0 = lam/6.2   = 0.07556  width 0.0125  bands 24  switched 139780  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = +0.00379  (8s)
+    alpha0 = lam/6.7   = 0.06993  width 0.0125  bands 23  switched 110908  forbidden     2  max W forb +3.5e-16 / -9.3e-12  C = +0.00849  (6s)
+    alpha0 = lam/6.5   = 0.07208  width 0.0100  bands 29  switched 268615  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = +0.01383  (19s)
+    largest value at theta = 0.9685: C = +0.01383 on the grid alpha0 = lam/6.5, width 0.0100 ; by width: 0.0200: +0.00684 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: +0.01251 at alpha0 = lam/6.5 ; 0.0100: +0.01383 at alpha0 = lam/6.5 ; smallest value: -0.32715
+  theta = 0.968  level 0.4680  K = 8.5470  c_sw = 0.08000  tau = 161/2000 = 0.0805
+    alpha0 = lam/4.2   = 0.11143  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.34282  (0s)
+    alpha0 = lam/4.6   = 0.10174  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.21452  (0s)
+    alpha0 = lam/5.0   = 0.09360  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.15385  (0s)
+    alpha0 = lam/5.4   = 0.08667  width 0.0200  bands 14  switched   5944  forbidden     0  max W forb     -     /     -      C = -0.12368  (0s)
+    alpha0 = lam/5.8   = 0.08069  width 0.0200  bands 14  switched   8009  forbidden     0  max W forb     -     /     -      C = -0.06096  (0s)
+    alpha0 = lam/6.2   = 0.07548  width 0.0200  bands 15  switched  22143  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = -0.01706  (1s)
+    alpha0 = lam/6.5   = 0.07200  width 0.0200  bands 15  switched  25605  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = -0.01303  (1s)
+    alpha0 = lam/6.7   = 0.06985  width 0.0200  bands 16  switched  30486  forbidden     2  max W forb +8.3e-16 / -9.3e-12  C = -0.02194  (2s)
+    alpha0 = lam/7.0   = 0.06686  width 0.0200  bands 15  switched  18388  forbidden     2  max W forb -2.4e-16 / -9.3e-12  C = -0.03970  (1s)
+    alpha0 = 1/13      = 0.07692  width 0.0200  bands 15  switched  20203  forbidden     0  max W forb     -     /     -      C = -0.02346  (1s)
+    alpha0 = tau       = 0.08050  width 0.0200  bands 14  switched   7969  forbidden     0  max W forb     -     /     -      C = -0.05971  (0s)
+    alpha0 = lam/6.5   = 0.07200  width 0.0125  bands 23  switched  96028  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = -0.00772  (5s)
+    alpha0 = lam/6.2   = 0.07548  width 0.0125  bands 24  switched 136109  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = -0.01435  (7s)
+    alpha0 = lam/6.7   = 0.06985  width 0.0125  bands 23  switched 110311  forbidden     2  max W forb +5.6e-17 / -9.3e-12  C = -0.01298  (7s)
+    alpha0 = lam/6.5   = 0.07200  width 0.0100  bands 29  switched 266484  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = -0.00645  (17s)
+    largest value at theta = 0.968: C = -0.00645 on the grid alpha0 = lam/6.5, width 0.0100 ; by width: 0.0200: -0.01303 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: -0.00772 at alpha0 = lam/6.5 ; 0.0100: -0.00645 at alpha0 = lam/6.5 ; smallest value: -0.34282
+  theta = 0.9675  level 0.4675  K = 8.5561  c_sw = 0.08125  tau = 163/2000 = 0.0815
+    alpha0 = lam/4.2   = 0.11131  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.35855  (0s)
+    alpha0 = lam/4.6   = 0.10163  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.23038  (0s)
+    alpha0 = lam/5.0   = 0.09350  width 0.0200  bands 13  switched   4100  forbidden     0  max W forb     -     /     -      C = -0.17001  (0s)
+    alpha0 = lam/5.4   = 0.08657  width 0.0200  bands 14  switched   5906  forbidden     0  max W forb     -     /     -      C = -0.13979  (0s)
+    alpha0 = lam/5.8   = 0.08060  width 0.0200  bands 15  switched  16908  forbidden     0  max W forb     -     /     -      C = -0.07684  (1s)
+    alpha0 = lam/6.2   = 0.07540  width 0.0200  bands 15  switched  22149  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = -0.03522  (1s)
+    alpha0 = lam/6.5   = 0.07192  width 0.0200  bands 16  switched  27992  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = -0.03225  (1s)
+    alpha0 = lam/6.7   = 0.06978  width 0.0200  bands 16  switched  30605  forbidden     2  max W forb +6.4e-16 / -9.3e-12  C = -0.04288  (1s)
+    alpha0 = lam/7.0   = 0.06679  width 0.0200  bands 15  switched  18326  forbidden     2  max W forb +6.4e-16 / -9.3e-12  C = -0.06163  (1s)
+    alpha0 = 1/13      = 0.07692  width 0.0200  bands 15  switched  20209  forbidden     0  max W forb     -     /     -      C = -0.04048  (1s)
+    alpha0 = tau       = 0.08150  width 0.0200  bands 14  switched   7894  forbidden     0  max W forb     -     /     -      C = -0.08348  (0s)
+    alpha0 = lam/6.5   = 0.07192  width 0.0125  bands 23  switched  96218  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = -0.02724  (5s)
+    alpha0 = lam/6.2   = 0.07540  width 0.0125  bands 24  switched 136673  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = -0.03237  (7s)
+    alpha0 = 1/13      = 0.07692  width 0.0125  bands 24  switched 125305  forbidden     0  max W forb     -     /     -      C = -0.03714  (7s)
+    alpha0 = lam/6.5   = 0.07192  width 0.0100  bands 29  switched 279473  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = -0.02608  (16s)
+    largest value at theta = 0.9675: C = -0.02608 on the grid alpha0 = lam/6.5, width 0.0100 ; by width: 0.0200: -0.03225 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: -0.02724 at alpha0 = lam/6.5 ; 0.0100: -0.02608 at alpha0 = lam/6.5 ; smallest value: -0.35855
+  theta = 0.967  level 0.4670  K = 8.5653  c_sw = 0.08250  tau = 83/1000 = 0.0830
+    alpha0 = lam/4.2   = 0.11119  width 0.0200  bands 13  switched   2127  forbidden     0  max W forb     -     /     -      C = -0.37435  (0s)
+    alpha0 = lam/4.6   = 0.10152  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.24630  (0s)
+    alpha0 = lam/5.0   = 0.09340  width 0.0200  bands 13  switched   4100  forbidden     0  max W forb     -     /     -      C = -0.18623  (0s)
+    alpha0 = lam/5.4   = 0.08648  width 0.0200  bands 14  switched   6373  forbidden     0  max W forb     -     /     -      C = -0.15598  (0s)
+    alpha0 = lam/5.8   = 0.08052  width 0.0200  bands 15  switched  16980  forbidden     0  max W forb     -     /     -      C = -0.09281  (1s)
+    alpha0 = lam/6.2   = 0.07532  width 0.0200  bands 15  switched  21951  forbidden     1  max W forb -5.6e-17 / -8.7e-12  C = -0.05495  (1s)
+    alpha0 = lam/6.5   = 0.07185  width 0.0200  bands 16  switched  27601  forbidden     1  max W forb +3.1e-16 / -8.7e-12  C = -0.05369  (1s)
+    alpha0 = lam/6.7   = 0.06970  width 0.0200  bands 15  switched  15737  forbidden     2  max W forb +2.5e-16 / -9.3e-12  C = -0.06674  (1s)
+    alpha0 = lam/7.0   = 0.06671  width 0.0200  bands 15  switched  18074  forbidden     2  max W forb +7.4e-16 / -9.3e-12  C = -0.08686  (1s)
+    alpha0 = 1/13      = 0.07692  width 0.0200  bands 15  switched  20057  forbidden     0  max W forb     -     /     -      C = -0.05753  (1s)
+    alpha0 = tau       = 0.08300  width 0.0200  bands 14  switched   7247  forbidden     0  max W forb     -     /     -      C = -0.11319  (0s)
+    alpha0 = lam/6.5   = 0.07185  width 0.0125  bands 23  switched  94598  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = -0.04900  (5s)
+    alpha0 = lam/6.2   = 0.07532  width 0.0125  bands 23  switched  79073  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = -0.05202  (4s)
+    alpha0 = 1/13      = 0.07692  width 0.0125  bands 24  switched 122109  forbidden     0  max W forb     -     /     -      C = -0.05416  (6s)
+    alpha0 = lam/6.5   = 0.07185  width 0.0100  bands 29  switched 277297  forbidden     1  max W forb -4.2e-16 / -8.7e-12  C = -0.04778  (21s)
+    largest value at theta = 0.967: C = -0.04778 on the grid alpha0 = lam/6.5, width 0.0100 ; by width: 0.0200: -0.05369 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: -0.04900 at alpha0 = lam/6.5 ; 0.0100: -0.04778 at alpha0 = lam/6.5 ; smallest value: -0.37435
+  theta = 0.965  level 0.4650  K = 8.6022  c_sw = 0.08750  tau = 11/125 = 0.0880
+    alpha0 = lam/4.2   = 0.11071  width 0.0200  bands 13  switched   2163  forbidden     0  max W forb     -     /     -      C = -0.43821  (0s)
+    alpha0 = lam/4.6   = 0.10109  width 0.0200  bands 13  switched   3085  forbidden     0  max W forb     -     /     -      C = -0.31067  (0s)
+    alpha0 = lam/5.0   = 0.09300  width 0.0200  bands 13  switched   4448  forbidden     0  max W forb     -     /     -      C = -0.25183  (0s)
+    alpha0 = lam/5.4   = 0.08611  width 0.0200  bands 15  switched  12870  forbidden     0  max W forb     -     /     -      C = -0.22139  (1s)
+    alpha0 = lam/5.8   = 0.08017  width 0.0200  bands 15  switched  16320  forbidden     1  max W forb -2.8e-17 / -8.0e-12  C = -0.16626  (1s)
+    alpha0 = lam/6.2   = 0.07500  width 0.0200  bands 14  switched  11148  forbidden     2  max W forb -4.2e-16 / -8.7e-12  C = -0.13800  (1s)
+    alpha0 = lam/6.5   = 0.07154  width 0.0200  bands 15  switched  14010  forbidden     2  max W forb -4.2e-16 / -8.7e-12  C = -0.14240  (1s)
+    alpha0 = lam/6.7   = 0.06940  width 0.0200  bands 15  switched  15598  forbidden     3  max W forb -1.4e-16 / -9.3e-12  C = -0.16422  (1s)
+    alpha0 = lam/7.0   = 0.06643  width 0.0200  bands 15  switched  17719  forbidden     4  max W forb +6.4e-16 / -1.0e-11  C = -0.19329  (1s)
+    alpha0 = 1/12      = 0.08333  width 0.0200  bands 15  switched  14260  forbidden     0  max W forb     -     /     -      C = -0.18583  (1s)
+    alpha0 = tau       = 0.08800  width 0.0200  bands 14  switched   5637  forbidden     0  max W forb     -     /     -      C = -0.24238  (0s)
+    alpha0 = lam/6.2   = 0.07500  width 0.0125  bands 23  switched  70027  forbidden     2  max W forb +3.1e-16 / -8.7e-12  C = -0.13423  (3s)
+    alpha0 = lam/6.5   = 0.07154  width 0.0125  bands 23  switched  92633  forbidden     2  max W forb -4.2e-16 / -8.7e-12  C = -0.13900  (5s)
+    alpha0 = lam/6.7   = 0.06940  width 0.0125  bands 24  switched 196108  forbidden    21  max W forb +3.7e-15 / -8.7e-12  C = -0.15017  (12s)
+    alpha0 = lam/6.2   = 0.07500  width 0.0100  bands 29  switched 205183  forbidden     2  max W forb -4.2e-16 / -8.7e-12  C = -0.13424  (13s)
+    largest value at theta = 0.965: C = -0.13423 on the grid alpha0 = lam/6.2, width 0.0125 ; by width: 0.0200: -0.13800 at alpha0 = lam/6.2 (inside the range of alpha0 that was tried) ; 0.0125: -0.13423 at alpha0 = lam/6.2 ; 0.0100: -0.13424 at alpha0 = lam/6.2 ; smallest value: -0.43821
+  theta = 0.962  level 0.4620  K = 8.6580  c_sw = 0.09500  tau = 191/2000 = 0.0955
+    alpha0 = lam/4.2   = 0.11000  width 0.0200  bands 13  switched   2035  forbidden     0  max W forb     -     /     -      C = -0.53603  (0s)
+    alpha0 = lam/4.6   = 0.10043  width 0.0200  bands 13  switched   3083  forbidden     0  max W forb     -     /     -      C = -0.40928  (0s)
+    alpha0 = lam/5.0   = 0.09240  width 0.0200  bands 14  switched   8713  forbidden     0  max W forb     -     /     -      C = -0.35234  (0s)
+    alpha0 = lam/5.4   = 0.08556  width 0.0200  bands 15  switched  12318  forbidden     1  max W forb +5.8e-16 / -7.3e-12  C = -0.33260  (1s)
+    alpha0 = lam/5.8   = 0.07966  width 0.0200  bands 14  switched   9060  forbidden     2  max W forb +6.4e-16 / -8.0e-12  C = -0.28849  (0s)
+    alpha0 = lam/6.2   = 0.07452  width 0.0200  bands 14  switched  10722  forbidden     3  max W forb -4.2e-16 / -8.7e-12  C = -0.27771  (1s)
+    alpha0 = lam/6.5   = 0.07108  width 0.0200  bands 15  switched  13512  forbidden     4  max W forb -1.4e-16 / -9.3e-12  C = -0.29518  (1s)
+    alpha0 = lam/6.7   = 0.06896  width 0.0200  bands 15  switched  14721  forbidden     4  max W forb +5.6e-17 / -9.3e-12  C = -0.32504  (1s)
+    alpha0 = lam/7.0   = 0.06600  width 0.0200  bands 16  switched  33027  forbidden    30  max W forb +1.5e-15 / -8.7e-12  C = -0.36068  (1s)
+    alpha0 = 1/11      = 0.09091  width 0.0200  bands 15  switched   9868  forbidden     0  max W forb     -     /     -      C = -0.35052  (0s)
+    alpha0 = tau       = 0.09550  width 0.0200  bands 13  switched   3985  forbidden     0  max W forb     -     /     -      C = -0.37315  (0s)
+    alpha0 = lam/6.2   = 0.07452  width 0.0125  bands 23  switched  83418  forbidden    18  max W forb -6.9e-17 / -8.0e-12  C = -0.27074  (4s)
+    alpha0 = lam/5.8   = 0.07966  width 0.0125  bands 23  switched  56924  forbidden     2  max W forb +1.4e-16 / -8.0e-12  C = -0.28100  (3s)
+    alpha0 = lam/6.5   = 0.07108  width 0.0125  bands 23  switched 104429  forbidden    25  max W forb +2.8e-16 / -8.0e-12  C = -0.29063  (5s)
+    alpha0 = lam/6.2   = 0.07452  width 0.0100  bands 29  switched 220485  forbidden    20  max W forb +7.6e-16 / -8.0e-12  C = -0.27072  (11s)
+    largest value at theta = 0.962: C = -0.27072 on the grid alpha0 = lam/6.2, width 0.0100 ; by width: 0.0200: -0.27771 at alpha0 = lam/6.2 (inside the range of alpha0 that was tried) ; 0.0125: -0.27074 at alpha0 = lam/6.2 ; 0.0100: -0.27072 at alpha0 = lam/6.2 ; smallest value: -0.53603
+  theta = 0.960  level 0.4600  K = 8.6957  c_sw = 0.10000  tau = 201/2000 = 0.1005
+    alpha0 = lam/4.2   = 0.10952  width 0.0200  bands 13  switched   2299  forbidden     0  max W forb     -     /     -      C = -0.60265  (0s)
+    alpha0 = lam/4.6   = 0.10000  width 0.0200  bands 14  switched   5149  forbidden     0  max W forb     -     /     -      C = -0.47642  (0s)
+    alpha0 = lam/5.0   = 0.09200  width 0.0200  bands 14  switched   8183  forbidden     1  max W forb -4.0e+00 / -4.0e+00  C = -0.42079  (0s)
+    alpha0 = lam/5.4   = 0.08519  width 0.0200  bands 14  switched   6811  forbidden     2  max W forb -3.3e-16 / -7.3e-12  C = -0.41246  (0s)
+    alpha0 = lam/5.8   = 0.07931  width 0.0200  bands 14  switched   8842  forbidden     3  max W forb +6.4e-16 / -8.0e-12  C = -0.37636  (0s)
+    alpha0 = lam/6.2   = 0.07419  width 0.0200  bands 14  switched  10641  forbidden     4  max W forb -4.2e-16 / -8.7e-12  C = -0.37778  (0s)
+    alpha0 = lam/6.5   = 0.07077  width 0.0200  bands 16  switched  26041  forbidden    25  max W forb +4.6e-16 / -8.0e-12  C = -0.39612  (1s)
+    alpha0 = lam/6.7   = 0.06866  width 0.0200  bands 16  switched  28188  forbidden    27  max W forb +5.3e-16 / -8.7e-12  C = -0.43241  (1s)
+    alpha0 = lam/7.0   = 0.06571  width 0.0200  bands 15  switched  19174  forbidden    33  max W forb +3.9e-16 / -8.7e-12  C = -0.47946  (1s)
+    alpha0 = tau       = 0.10050  width 0.0200  bands 13  switched   3083  forbidden     0  max W forb     -     /     -      C = -0.48096  (0s)
+    alpha0 = lam/5.8   = 0.07931  width 0.0125  bands 23  switched  60313  forbidden    16  max W forb +1.4e-17 / -7.3e-12  C = -0.36821  (3s)
+    alpha0 = lam/6.2   = 0.07419  width 0.0125  bands 23  switched  83824  forbidden    21  max W forb +3.7e-16 / -8.0e-12  C = -0.36820  (4s)
+    alpha0 = lam/6.5   = 0.07077  width 0.0125  bands 23  switched 101825  forbidden    28  max W forb +1.5e-15 / -8.0e-12  C = -0.39652  (5s)
+    alpha0 = lam/6.2   = 0.07419  width 0.0100  bands 29  switched 231236  forbidden    92  max W forb +6.4e-15 / -7.4e-12  C = -0.36840  (12s)
+    largest value at theta = 0.960: C = -0.36820 on the grid alpha0 = lam/6.2, width 0.0125 ; by width: 0.0200: -0.37636 at alpha0 = lam/5.8 (inside the range of alpha0 that was tried) ; 0.0125: -0.36820 at alpha0 = lam/6.2 ; 0.0100: -0.36840 at alpha0 = lam/6.2 ; smallest value: -0.60265
+  smallest theta of this list with a positive value on one of its grids: 1937/2000 (grid alpha0 = lam/6.5, width 0.0100)
+    balance: root 15.5791 - marks 13.3596 + pairs 1.4835 - switched 3.6891 ; switched patterns 268615, max W 13.382
+    phi: [0.0721,0.0790) 0.670  [0.0790,0.0921) 0.652  [0.0921,0.1021) 0.642  [0.1021,0.1121) 0.634  [0.1121,0.1221) 0.629  [0.1221,0.1321) 0.624  [0.1321,0.1421) 0.618  [0.1421,0.1521) 0.608  [0.1521,0.1621) 0.595  [0.1621,0.1721) 0.582  [0.1721,0.1821) 0.563  [0.1821,0.1921) 0.529  [0.1921,0.2021) 0.471  [0.2021,0.2121) 0.437  [0.2121,0.2221) 0.405  [0.2221,0.2321) 0.392  [0.2321,0.2421) 0.382  [0.2421,0.2521) 0.376  [0.2521,0.2621) 0.371  [0.2621,0.2721) 0.371  [0.2721,0.2821) 0.366  [0.2821,0.2921) 0.358  [0.2921,0.3021) 0.348  [0.3021,0.3121) 0.348  [0.3121,0.3221) 0.330
+    psi: (0,0) 0.099, (0,1) 0.322, (0,2) 0.312, (0,3) 0.304, (0,4) 0.299, (0,5) 0.294, (0,6) 0.288, (0,7) 0.277, (0,8) 0.265, (0,9) 0.252, (0,10) 0.233, (0,11) 0.198, (0,12) 0.141, (0,13) 0.107, (0,14) 0.075, (0,15) 0.062, (0,16) 0.052, (0,17) 0.046, (1,1) 0.303, (1,2) 0.294, (1,3) 0.285, (1,4) 0.281, (1,5) 0.276, (1,6) 0.269, (1,7) 0.259, (1,8) 0.246, (1,9) 0.233, (1,10) 0.215, (1,11) 0.180, (1,12) 0.123, (1,13) 0.088, (1,14) 0.057, (1,15) 0.044, (1,16) 0.034, (2,2) 0.285, (2,3) 0.276, (2,4) 0.272, (2,5) 0.267, (2,6) 0.260, (2,7) 0.250, (2,8) 0.237, (2,9) 0.224, (2,10) 0.206, (2,11) 0.171, (2,12) 0.114, (2,13) 0.079, (2,14) 0.048, (2,15) 0.035, (3,3) 0.267, (3,4) 0.263, (3,5) 0.258, (3,6) 0.251, (3,7) 0.241, (3,8) 0.228, (3,9) 0.215, (3,10) 0.197, (3,11) 0.162, (3,12) 0.105, (3,13) 0.070, (3,14) 0.039, (4,4) 0.258, (4,5) 0.253, (4,6) 0.247, (4,7) 0.237, (4,8) 0.224, (4,9) 0.211, (4,10) 0.192, (4,11) 0.158, (4,12) 0.100, (4,13) 0.025, (5,5) 0.249, (5,6) 0.242, (5,7) 0.232, (5,8) 0.219, (5,9) 0.206, (5,10) 0.188, (5,11) 0.153, (6,6) 0.235, (6,7) 0.225, (6,8) 0.212, (6,9) 0.199, (6,10) 0.181, (7,7) 0.215, (7,8) 0.202, (7,9) 0.189, (8,8) 0.189
 
-total time 49.5s
+Problem B, switching by Wu's theorem only
+  theta = 0.960  level 0.4800  K = 8.3478  c_sw = 0.10000  tau = 201/2000 = 0.1005
+    alpha0 = lam/4.2   = 0.11429  width 0.0200  bands 12  switched   1738  forbidden     0  max W forb     -     /     -      C = +0.00940  (0s)
+    alpha0 = lam/4.6   = 0.10435  width 0.0200  bands 13  switched   2728  forbidden     0  max W forb     -     /     -      C = +0.14064  (0s)
+    alpha0 = lam/5.0   = 0.09600  width 0.0200  bands 14  switched   7045  forbidden     1  max W forb -4.0e+00 / -4.0e+00  C = +0.20828  (0s)
+    alpha0 = lam/5.4   = 0.08889  width 0.0200  bands 15  switched  10472  forbidden     2  max W forb -2.8e-17 / -7.3e-12  C = +0.22741  (0s)
+    alpha0 = lam/5.8   = 0.08276  width 0.0200  bands 14  switched   7599  forbidden     3  max W forb +6.4e-16 / -8.0e-12  C = +0.26913  (0s)
+    alpha0 = lam/6.2   = 0.07742  width 0.0200  bands 14  switched   9200  forbidden     3  max W forb +6.4e-16 / -8.0e-12  C = +0.28969  (1s)
+    alpha0 = lam/6.5   = 0.07385  width 0.0200  bands 14  switched  10945  forbidden     4  max W forb -4.2e-16 / -8.7e-12  C = +0.27135  (0s)
+    alpha0 = lam/6.7   = 0.07164  width 0.0200  bands 16  switched  24227  forbidden    24  max W forb +1.7e-15 / -7.3e-12  C = +0.26295  (1s)
+    alpha0 = lam/7.0   = 0.06857  width 0.0200  bands 16  switched  28234  forbidden    27  max W forb +5.6e-16 / -7.3e-12  C = +0.21980  (1s)
+    alpha0 = 1/10      = 0.10000  width 0.0200  bands 14  switched   5149  forbidden     0  max W forb     -     /     -      C = +0.17909  (0s)
+    alpha0 = tau       = 0.10050  width 0.0200  bands 13  switched   3083  forbidden     0  max W forb     -     /     -      C = +0.17334  (0s)
+    alpha0 = lam/6.2   = 0.07742  width 0.0125  bands 23  switched  67095  forbidden    17  max W forb +6.4e-16 / -7.3e-12  C = +0.29083  (3s)
+    alpha0 = lam/6.5   = 0.07385  width 0.0125  bands 23  switched  84907  forbidden    23  max W forb +5.1e-16 / -8.0e-12  C = +0.28341  (4s)
+    alpha0 = lam/5.8   = 0.08276  width 0.0125  bands 23  switched  76581  forbidden    10  max W forb +6.4e-16 / -7.3e-12  C = +0.27635  (4s)
+    alpha0 = lam/6.2   = 0.07742  width 0.0100  bands 28  switched 176549  forbidden    18  max W forb +5.4e-16 / -8.0e-12  C = +0.29235  (10s)
+    largest value at theta = 0.960: C = +0.29235 on the grid alpha0 = lam/6.2, width 0.0100 ; by width: 0.0200: +0.28969 at alpha0 = lam/6.2 (inside the range of alpha0 that was tried) ; 0.0125: +0.29083 at alpha0 = lam/6.2 ; 0.0100: +0.29235 at alpha0 = lam/6.2 ; smallest value: +0.00940
+  theta = 0.955  level 0.4775  K = 8.3956  c_sw = 0.11250  tau = 113/1000 = 0.1130
+    alpha0 = lam/4.2   = 0.11369  width 0.0200  bands 12  switched   1776  forbidden     0  max W forb     -     /     -      C = -0.06428  (0s)
+    alpha0 = lam/4.6   = 0.10380  width 0.0200  bands 14  switched   5019  forbidden     1  max W forb -3.5e+00 / -3.5e+00  C = +0.06640  (0s)
+    alpha0 = lam/5.0   = 0.09550  width 0.0200  bands 13  switched   3975  forbidden     2  max W forb -3.5e+00 / -3.5e+00  C = +0.13279  (0s)
+    alpha0 = lam/5.4   = 0.08843  width 0.0200  bands 14  switched   5451  forbidden     3  max W forb -1.8e-16 / -7.3e-12  C = +0.14184  (0s)
+    alpha0 = lam/5.8   = 0.08233  width 0.0200  bands 15  switched  13078  forbidden    17  max W forb +8.9e-16 / -6.7e-12  C = +0.14372  (1s)
+    alpha0 = lam/6.2   = 0.07702  width 0.0200  bands 14  switched   9757  forbidden    23  max W forb -5.6e-17 / -7.3e-12  C = +0.14658  (0s)
+    alpha0 = lam/6.5   = 0.07346  width 0.0200  bands 14  switched  11281  forbidden    27  max W forb +8.3e-17 / -7.3e-12  C = +0.11067  (1s)
+    alpha0 = lam/6.7   = 0.07127  width 0.0200  bands 15  switched  13494  forbidden    31  max W forb +9.3e-16 / -8.0e-12  C = +0.08967  (1s)
+    alpha0 = lam/7.0   = 0.06821  width 0.0200  bands 15  switched  15928  forbidden    36  max W forb +3.9e-16 / -8.0e-12  C = +0.03359  (1s)
+    alpha0 = 1/9       = 0.11111  width 0.0200  bands 14  switched   3817  forbidden     0  max W forb     -     /     -      C = -0.03252  (0s)
+    alpha0 = tau       = 0.11300  width 0.0200  bands 12  switched   1874  forbidden     0  max W forb     -     /     -      C = -0.05606  (0s)
+    alpha0 = lam/6.2   = 0.07702  width 0.0125  bands 23  switched  65441  forbidden   103  max W forb +3.0e-15 / -7.3e-12  C = +0.14709  (3s)
+    alpha0 = lam/5.8   = 0.08233  width 0.0125  bands 23  switched  72422  forbidden    68  max W forb +3.1e-15 / -6.7e-12  C = +0.15107  (3s)
+    alpha0 = lam/5.4   = 0.08843  width 0.0125  bands 22  switched  34237  forbidden    15  max W forb +3.6e-15 / -6.7e-12  C = +0.14141  (1s)
+    alpha0 = lam/5.8   = 0.08233  width 0.0100  bands 28  switched 129459  forbidden    76  max W forb +1.9e-15 / -6.7e-12  C = +0.15514  (6s)
+    largest value at theta = 0.955: C = +0.15514 on the grid alpha0 = lam/5.8, width 0.0100 ; by width: 0.0200: +0.14658 at alpha0 = lam/6.2 (inside the range of alpha0 that was tried) ; 0.0125: +0.15107 at alpha0 = lam/5.8 ; 0.0100: +0.15514 at alpha0 = lam/5.8 ; smallest value: -0.06428
+  theta = 0.9525  level 0.4763  K = 8.4199  c_sw = 0.11875  tau = 119/1000 = 0.1190
+    alpha0 = lam/4.2   = 0.11339  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.10179  (0s)
+    alpha0 = lam/4.6   = 0.10353  width 0.0200  bands 13  switched   2930  forbidden     1  max W forb -3.5e+00 / -3.5e+00  C = +0.02860  (0s)
+    alpha0 = lam/5.0   = 0.09525  width 0.0200  bands 13  switched   3998  forbidden     2  max W forb -3.5e+00 / -3.5e+00  C = +0.09435  (0s)
+    alpha0 = lam/5.4   = 0.08819  width 0.0200  bands 15  switched   9432  forbidden    15  max W forb -4.0e-15 / -7.3e-12  C = +0.10263  (0s)
+    alpha0 = lam/5.8   = 0.08211  width 0.0200  bands 14  switched   7786  forbidden    20  max W forb -1.1e-16 / -6.7e-12  C = +0.08101  (0s)
+    alpha0 = lam/6.2   = 0.07681  width 0.0200  bands 14  switched   9552  forbidden    26  max W forb +2.6e-16 / -7.3e-12  C = +0.07022  (0s)
+    alpha0 = lam/6.5   = 0.07327  width 0.0200  bands 14  switched  11407  forbidden    31  max W forb +3.1e-16 / -7.3e-12  C = +0.02145  (0s)
+    alpha0 = lam/6.7   = 0.07108  width 0.0200  bands 15  switched  13422  forbidden    34  max W forb +5.4e-16 / -8.0e-12  C = -0.00434  (1s)
+    alpha0 = lam/7.0   = 0.06804  width 0.0200  bands 16  switched  26526  forbidden   144  max W forb +5.6e-16 / -6.0e-12  C = -0.05990  (1s)
+    alpha0 = 1/9       = 0.11111  width 0.0200  bands 14  switched   3717  forbidden     0  max W forb     -     /     -      C = -0.07428  (0s)
+    alpha0 = tau       = 0.11900  width 0.0200  bands 12  switched   1539  forbidden     0  max W forb     -     /     -      C = -0.18683  (0s)
+    alpha0 = lam/5.4   = 0.08819  width 0.0125  bands 23  switched  51512  forbidden    60  max W forb +3.6e-15 / -6.7e-12  C = +0.10260  (2s)
+    alpha0 = lam/5.0   = 0.09525  width 0.0125  bands 21  switched  22690  forbidden    11  max W forb -3.5e+00 / -3.5e+00  C = +0.09435  (1s)
+    alpha0 = lam/5.8   = 0.08211  width 0.0125  bands 22  switched  48135  forbidden    79  max W forb +6.1e-16 / -6.7e-12  C = +0.09130  (2s)
+    alpha0 = lam/5.4   = 0.08819  width 0.0100  bands 27  switched  85874  forbidden    59  max W forb +1.2e-15 / -6.7e-12  C = +0.10416  (3s)
+    largest value at theta = 0.9525: C = +0.10416 on the grid alpha0 = lam/5.4, width 0.0100 ; by width: 0.0200: +0.10263 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: +0.10260 at alpha0 = lam/5.4 ; 0.0100: +0.10416 at alpha0 = lam/5.4 ; smallest value: -0.18683
+  theta = 0.950  level 0.4750  K = 8.4444  c_sw = 0.12500  tau = 251/2000 = 0.1255
+    alpha0 = lam/4.2   = 0.11310  width 0.0200  bands 12  switched   1924  forbidden     1  max W forb -3.0e+00 / -3.0e+00  C = -0.13977  (0s)
+    alpha0 = lam/4.6   = 0.10326  width 0.0200  bands 13  switched   2884  forbidden     2  max W forb -3.0e+00 / -3.0e+00  C = -0.00966  (0s)
+    alpha0 = lam/5.0   = 0.09500  width 0.0200  bands 14  switched   6444  forbidden    12  max W forb -3.0e+00 / -3.0e+00  C = +0.05546  (0s)
+    alpha0 = lam/5.4   = 0.08796  width 0.0200  bands 14  switched   5929  forbidden    18  max W forb -4.0e-15 / -7.3e-12  C = +0.06294  (0s)
+    alpha0 = lam/5.8   = 0.08190  width 0.0200  bands 14  switched   7648  forbidden    23  max W forb +3.6e-15 / -6.7e-12  C = +0.03728  (0s)
+    alpha0 = lam/6.2   = 0.07661  width 0.0200  bands 15  switched  15701  forbidden    99  max W forb +8.0e-16 / -6.7e-12  C = -0.00696  (1s)
+    alpha0 = lam/6.5   = 0.07308  width 0.0200  bands 14  switched  12234  forbidden   120  max W forb +7.6e-16 / -6.7e-12  C = -0.06381  (1s)
+    alpha0 = lam/6.7   = 0.07090  width 0.0200  bands 15  switched  14301  forbidden   136  max W forb +1.2e-15 / -7.3e-12  C = -0.09608  (1s)
+    alpha0 = lam/7.0   = 0.06786  width 0.0200  bands 15  switched  16752  forbidden   156  max W forb +1.5e-15 / -6.7e-12  C = -0.16383  (1s)
+    alpha0 = 1/8       = 0.12500  width 0.0200  bands 13  switched   2011  forbidden     0  max W forb     -     /     -      C = -0.30525  (0s)
+    alpha0 = tau       = 0.12550  width 0.0200  bands 12  switched   1188  forbidden     0  max W forb     -     /     -      C = -0.31155  (0s)
+    alpha0 = lam/5.4   = 0.08796  width 0.0125  bands 22  switched  34280  forbidden    68  max W forb +3.6e-15 / -6.7e-12  C = +0.06332  (1s)
+    alpha0 = lam/5.0   = 0.09500  width 0.0125  bands 22  switched  31557  forbidden    41  max W forb -3.0e+00 / -3.0e+00  C = +0.05546  (1s)
+    alpha0 = lam/5.8   = 0.08190  width 0.0125  bands 23  switched  72043  forbidden   256  max W forb +1.5e-15 / -6.7e-12  C = +0.04738  (3s)
+    alpha0 = lam/5.4   = 0.08796  width 0.0100  bands 27  switched  89239  forbidden   209  max W forb -1.1e-16 / -6.7e-12  C = +0.06429  (3s)
+    largest value at theta = 0.950: C = +0.06429 on the grid alpha0 = lam/5.4, width 0.0100 ; by width: 0.0200: +0.06294 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: +0.06332 at alpha0 = lam/5.4 ; 0.0100: +0.06429 at alpha0 = lam/5.4 ; smallest value: -0.31155
+  theta = 0.9475  level 0.4738  K = 8.4693  c_sw = 0.13125  tau = 263/2000 = 0.1315
+    alpha0 = lam/4.2   = 0.11280  width 0.0200  bands 12  switched   1871  forbidden     1  max W forb -3.0e+00 / -3.0e+00  C = -0.17821  (0s)
+    alpha0 = lam/4.6   = 0.10299  width 0.0200  bands 14  switched   4692  forbidden    11  max W forb -3.0e+00 / -3.0e+00  C = -0.04838  (0s)
+    alpha0 = lam/5.0   = 0.09475  width 0.0200  bands 13  switched   4091  forbidden    15  max W forb -3.0e+00 / -3.0e+00  C = +0.01608  (0s)
+    alpha0 = lam/5.4   = 0.08773  width 0.0200  bands 14  switched   5837  forbidden    20  max W forb -4.0e-15 / -7.3e-12  C = +0.02276  (0s)
+    alpha0 = lam/5.8   = 0.08168  width 0.0200  bands 15  switched  11941  forbidden    88  max W forb +0.0e+00 / -7.3e-12  C = -0.00515  (1s)
+    alpha0 = lam/6.2   = 0.07641  width 0.0200  bands 14  switched  10353  forbidden   107  max W forb +4.9e-15 / -6.7e-12  C = -0.05677  (0s)
+    alpha0 = lam/6.5   = 0.07288  width 0.0200  bands 14  switched  11934  forbidden   127  max W forb +1.3e-15 / -6.7e-12  C = -0.14151  (1s)
+    alpha0 = lam/6.7   = 0.07071  width 0.0200  bands 15  switched  14213  forbidden   145  max W forb +1.7e-15 / -7.3e-12  C = -0.18933  (1s)
+    alpha0 = lam/7.0   = 0.06768  width 0.0200  bands 15  switched  16497  forbidden   170  max W forb +9.3e-16 / -6.7e-12  C = -0.26599  (1s)
+    alpha0 = 1/8       = 0.12500  width 0.0200  bands 13  switched   1961  forbidden     0  max W forb     -     /     -      C = -0.34747  (0s)
+    alpha0 = tau       = 0.13150  width 0.0200  bands 12  switched   1002  forbidden     0  max W forb     -     /     -      C = -0.43507  (0s)
+    alpha0 = lam/5.4   = 0.08773  width 0.0125  bands 23  switched  48873  forbidden   196  max W forb +3.6e-15 / -6.7e-12  C = +0.02359  (2s)
+    alpha0 = lam/5.0   = 0.09475  width 0.0125  bands 21  switched  22810  forbidden    53  max W forb -3.0e+00 / -3.0e+00  C = +0.01608  (1s)
+    alpha0 = lam/5.8   = 0.08168  width 0.0125  bands 22  switched  50329  forbidden   286  max W forb +1.2e-14 / -6.7e-12  C = +0.00604  (2s)
+    alpha0 = lam/5.4   = 0.08773  width 0.0100  bands 27  switched  87386  forbidden   234  max W forb +2.8e-15 / -6.7e-12  C = +0.02418  (4s)
+    largest value at theta = 0.9475: C = +0.02418 on the grid alpha0 = lam/5.4, width 0.0100 ; by width: 0.0200: +0.02276 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: +0.02359 at alpha0 = lam/5.4 ; 0.0100: +0.02418 at alpha0 = lam/5.4 ; smallest value: -0.43507
+  theta = 0.945  level 0.4725  K = 8.4944  c_sw = 0.13750  tau = 69/500 = 0.1380
+    alpha0 = lam/4.2   = 0.11250  width 0.0200  bands 12  switched   1798  forbidden     1  max W forb -3.0e+00 / -3.0e+00  C = -0.21713  (0s)
+    alpha0 = lam/4.6   = 0.10272  width 0.0200  bands 13  switched   3002  forbidden    11  max W forb -3.0e+00 / -3.0e+00  C = -0.08759  (0s)
+    alpha0 = lam/5.0   = 0.09450  width 0.0200  bands 13  switched   3961  forbidden    16  max W forb -3.0e+00 / -3.0e+00  C = -0.02377  (0s)
+    alpha0 = lam/5.4   = 0.08750  width 0.0200  bands 15  switched   9095  forbidden    72  max W forb -4.0e-15 / -7.3e-12  C = -0.01790  (0s)
+    alpha0 = lam/5.8   = 0.08147  width 0.0200  bands 14  switched   7843  forbidden    95  max W forb +5.3e-15 / -7.3e-12  C = -0.04616  (0s)
+    alpha0 = lam/6.2   = 0.07621  width 0.0200  bands 14  switched  10227  forbidden   118  max W forb +1.1e-14 / -7.4e-12  C = -0.10189  (0s)
+    alpha0 = lam/6.5   = 0.07269  width 0.0200  bands 14  switched  11640  forbidden   141  max W forb +4.5e-15 / -7.3e-12  C = -0.19050  (1s)
+    alpha0 = lam/6.7   = 0.07052  width 0.0200  bands 15  switched  13690  forbidden   155  max W forb +1.2e-15 / -7.3e-12  C = -0.24448  (1s)
+    alpha0 = lam/7.0   = 0.06750  width 0.0200  bands 16  switched  24878  forbidden   467  max W forb +9.3e-16 / -6.7e-12  C = -0.32658  (1s)
+    alpha0 = 1/8       = 0.12500  width 0.0200  bands 12  switched   1204  forbidden     0  max W forb     -     /     -      C = -0.39018  (0s)
+    alpha0 = tau       = 0.13800  width 0.0200  bands 11  switched    739  forbidden     0  max W forb     -     /     -      C = -0.54974  (0s)
+    alpha0 = lam/5.4   = 0.08750  width 0.0125  bands 22  switched  30827  forbidden   220  max W forb +3.6e-15 / -6.7e-12  C = -0.01664  (1s)
+    alpha0 = lam/5.0   = 0.09450  width 0.0125  bands 22  switched  31876  forbidden   150  max W forb -3.0e+00 / -3.0e+00  C = -0.02377  (1s)
+    alpha0 = lam/5.8   = 0.08147  width 0.0125  bands 23  switched  68678  forbidden   707  max W forb +3.7e-15 / -6.7e-12  C = -0.03487  (3s)
+    alpha0 = lam/5.4   = 0.08750  width 0.0100  bands 27  switched  88815  forbidden   593  max W forb +3.2e-15 / -6.7e-12  C = -0.01643  (4s)
+    largest value at theta = 0.945: C = -0.01643 on the grid alpha0 = lam/5.4, width 0.0100 ; by width: 0.0200: -0.01790 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: -0.01664 at alpha0 = lam/5.4 ; 0.0100: -0.01643 at alpha0 = lam/5.4 ; smallest value: -0.54974
+  theta = 0.941  level 0.4705  K = 8.5351  c_sw = 0.14750  tau = 37/250 = 0.1480
+    alpha0 = lam/4.2   = 0.11202  width 0.0200  bands 12  switched   1894  forbidden     9  max W forb -2.5e+00 / -2.5e+00  C = -0.28040  (0s)
+    alpha0 = lam/4.6   = 0.10228  width 0.0200  bands 13  switched   2952  forbidden    14  max W forb -2.5e+00 / -2.5e+00  C = -0.15132  (0s)
+    alpha0 = lam/5.0   = 0.09410  width 0.0200  bands 13  switched   4174  forbidden    58  max W forb -2.5e+00 / -2.5e+00  C = -0.08855  (0s)
+    alpha0 = lam/5.4   = 0.08713  width 0.0200  bands 14  switched   5898  forbidden    79  max W forb -4.0e-15 / -7.3e-12  C = -0.08402  (0s)
+    alpha0 = lam/5.8   = 0.08112  width 0.0200  bands 14  switched   7698  forbidden   103  max W forb +5.3e-15 / -7.3e-12  C = -0.11250  (0s)
+    alpha0 = lam/6.2   = 0.07589  width 0.0200  bands 14  switched  10400  forbidden   332  max W forb -4.4e-16 / -7.3e-12  C = -0.17041  (0s)
+    alpha0 = lam/6.5   = 0.07238  width 0.0200  bands 14  switched  12200  forbidden   391  max W forb +7.9e-15 / -7.4e-12  C = -0.25863  (1s)
+    alpha0 = lam/6.7   = 0.07022  width 0.0200  bands 15  switched  14323  forbidden   427  max W forb +4.4e-14 / -7.4e-12  C = -0.31966  (1s)
+    alpha0 = lam/7.0   = 0.06721  width 0.0200  bands 15  switched  16416  forbidden   514  max W forb -2.8e-17 / -7.3e-12  C = -0.41804  (1s)
+    alpha0 = 1/7       = 0.14286  width 0.0200  bands 12  switched   1041  forbidden     0  max W forb     -     /     -      C = -0.67597  (0s)
+    alpha0 = tau       = 0.14800  width 0.0200  bands 11  switched    513  forbidden     0  max W forb     -     /     -      C = -0.72369  (0s)
+    alpha0 = lam/5.4   = 0.08713  width 0.0125  bands 22  switched  37084  forbidden   583  max W forb +3.6e-15 / -6.7e-12  C = -0.08240  (2s)
+    alpha0 = lam/5.0   = 0.09410  width 0.0125  bands 21  switched  23364  forbidden   184  max W forb -2.5e+00 / -2.5e+00  C = -0.08855  (1s)
+    alpha0 = lam/5.8   = 0.08112  width 0.0125  bands 22  switched  50999  forbidden   803  max W forb +3.2e-15 / -6.7e-12  C = -0.10156  (2s)
+    alpha0 = lam/5.4   = 0.08713  width 0.0100  bands 27  switched  86661  forbidden  1304  max W forb +3.6e-15 / -6.7e-12  C = -0.08281  (4s)
+    largest value at theta = 0.941: C = -0.08240 on the grid alpha0 = lam/5.4, width 0.0125 ; by width: 0.0200: -0.08402 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: -0.08240 at alpha0 = lam/5.4 ; 0.0100: -0.08281 at alpha0 = lam/5.4 ; smallest value: -0.72369
+  theta = 0.938  level 0.4690  K = 8.5662  c_sw = 0.15500  tau = 311/2000 = 0.1555
+    alpha0 = lam/4.2   = 0.11167  width 0.0200  bands 13  switched   2071  forbidden    10  max W forb -2.5e+00 / -2.5e+00  C = -0.32870  (0s)
+    alpha0 = lam/4.6   = 0.10196  width 0.0200  bands 13  switched   3066  forbidden    50  max W forb -2.5e+00 / -2.5e+00  C = -0.19995  (0s)
+    alpha0 = lam/5.0   = 0.09380  width 0.0200  bands 13  switched   4146  forbidden    65  max W forb -2.5e+00 / -2.5e+00  C = -0.13799  (0s)
+    alpha0 = lam/5.4   = 0.08685  width 0.0200  bands 15  switched   8662  forbidden   207  max W forb -4.0e-15 / -7.3e-12  C = -0.13447  (0s)
+    alpha0 = lam/5.8   = 0.08086  width 0.0200  bands 14  switched   7783  forbidden   272  max W forb +5.3e-15 / -7.3e-12  C = -0.16301  (0s)
+    alpha0 = lam/6.2   = 0.07565  width 0.0200  bands 14  switched  10243  forbidden   354  max W forb +1.1e-14 / -7.4e-12  C = -0.22271  (0s)
+    alpha0 = lam/6.5   = 0.07215  width 0.0200  bands 14  switched  11792  forbidden   411  max W forb +9.7e-16 / -7.3e-12  C = -0.31139  (1s)
+    alpha0 = lam/6.7   = 0.07000  width 0.0200  bands 15  switched  13619  forbidden   445  max W forb +8.6e-16 / -7.3e-12  C = -0.37528  (1s)
+    alpha0 = lam/7.0   = 0.06700  width 0.0200  bands 16  switched  23340  forbidden  1120  max W forb +3.2e-15 / -7.3e-12  C = -0.47813  (1s)
+    alpha0 = 1/7       = 0.14286  width 0.0200  bands 11  switched    659  forbidden     0  max W forb     -     /     -      C = -0.72883  (0s)
+    alpha0 = tau       = 0.15550  width 0.0200  bands 10  switched    408  forbidden     0  max W forb     -     /     -      C = -0.84877  (0s)
+    alpha0 = lam/5.4   = 0.08685  width 0.0125  bands 23  switched  48107  forbidden  1191  max W forb +3.6e-15 / -6.7e-12  C = -0.13230  (3s)
+    alpha0 = lam/5.0   = 0.09380  width 0.0125  bands 21  switched  23432  forbidden   416  max W forb -2.5e+00 / -2.5e+00  C = -0.13797  (1s)
+    alpha0 = lam/5.8   = 0.08086  width 0.0125  bands 22  switched  51165  forbidden  1641  max W forb +8.7e-16 / -6.7e-12  C = -0.15232  (3s)
+    alpha0 = lam/5.4   = 0.08685  width 0.0100  bands 27  switched  93218  forbidden  2584  max W forb -3.3e-16 / -6.7e-12  C = -0.13318  (5s)
+    largest value at theta = 0.938: C = -0.13230 on the grid alpha0 = lam/5.4, width 0.0125 ; by width: 0.0200: -0.13447 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: -0.13230 at alpha0 = lam/5.4 ; 0.0100: -0.13318 at alpha0 = lam/5.4 ; smallest value: -0.84877
+  theta = 0.935  level 0.4675  K = 8.5977  c_sw = 0.16250  tau = 163/1000 = 0.1630
+    alpha0 = lam/4.2   = 0.11131  width 0.0200  bands 14  switched   3050  forbidden    35  max W forb -2.5e+00 / -2.5e+00  C = -0.37771  (0s)
+    alpha0 = lam/4.6   = 0.10163  width 0.0200  bands 13  switched   3030  forbidden    52  max W forb -2.5e+00 / -2.5e+00  C = -0.24931  (0s)
+    alpha0 = lam/5.0   = 0.09350  width 0.0200  bands 14  switched   5705  forbidden   161  max W forb -2.5e+00 / -2.5e+00  C = -0.18815  (0s)
+    alpha0 = lam/5.4   = 0.08657  width 0.0200  bands 14  switched   5879  forbidden   228  max W forb -1.8e-16 / -7.3e-12  C = -0.18607  (0s)
+    alpha0 = lam/5.8   = 0.08060  width 0.0200  bands 14  switched   7737  forbidden   283  max W forb +5.3e-15 / -7.3e-12  C = -0.21428  (0s)
+    alpha0 = lam/6.2   = 0.07540  width 0.0200  bands 14  switched   9866  forbidden   372  max W forb +1.1e-14 / -7.4e-12  C = -0.27582  (0s)
+    alpha0 = lam/6.5   = 0.07192  width 0.0200  bands 16  switched  17938  forbidden   902  max W forb +9.7e-16 / -7.3e-12  C = -0.36432  (1s)
+    alpha0 = lam/6.7   = 0.06978  width 0.0200  bands 15  switched  14375  forbidden  1019  max W forb +2.6e-15 / -6.7e-12  C = -0.43220  (1s)
+    alpha0 = lam/7.0   = 0.06679  width 0.0200  bands 15  switched  16817  forbidden  1148  max W forb +3.3e-15 / -7.3e-12  C = -0.53619  (1s)
+    alpha0 = 1/7       = 0.14286  width 0.0200  bands 11  switched    652  forbidden     0  max W forb     -     /     -      C = -0.78236  (0s)
+    alpha0 = tau       = 0.16300  width 0.0200  bands 10  switched    336  forbidden     0  max W forb     -     /     -      C = -0.96938  (0s)
+    alpha0 = lam/5.4   = 0.08657  width 0.0125  bands 22  switched  37165  forbidden  1227  max W forb +3.6e-15 / -6.7e-12  C = -0.18295  (2s)
+    alpha0 = lam/5.0   = 0.09350  width 0.0125  bands 22  switched  30769  forbidden   873  max W forb -2.5e+00 / -2.5e+00  C = -0.18815  (1s)
+    alpha0 = lam/5.8   = 0.08060  width 0.0125  bands 23  switched  66067  forbidden  2969  max W forb +2.7e-15 / -6.7e-12  C = -0.20489  (4s)
+    alpha0 = lam/5.4   = 0.08657  width 0.0100  bands 27  switched  89075  forbidden  4531  max W forb +3.6e-15 / -6.7e-12  C = -0.18402  (7s)
+    largest value at theta = 0.935: C = -0.18295 on the grid alpha0 = lam/5.4, width 0.0125 ; by width: 0.0200: -0.18607 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: -0.18295 at alpha0 = lam/5.4 ; 0.0100: -0.18402 at alpha0 = lam/5.4 ; smallest value: -0.96938
+  theta = 0.930  level 0.4650  K = 8.6512  c_sw = 0.17500  tau = 351/2000 = 0.1755
+    alpha0 = lam/4.2   = 0.11071  width 0.0200  bands 13  switched   2098  forbidden    41  max W forb -2.0e+00 / -2.0e+00  C = -0.46107  (0s)
+    alpha0 = lam/4.6   = 0.10109  width 0.0200  bands 13  switched   2960  forbidden   131  max W forb -2.0e+00 / -2.0e+00  C = -0.33324  (0s)
+    alpha0 = lam/5.0   = 0.09300  width 0.0200  bands 13  switched   4174  forbidden   183  max W forb -2.0e+00 / -2.0e+00  C = -0.27345  (0s)
+    alpha0 = lam/5.4   = 0.08611  width 0.0200  bands 15  switched   8069  forbidden   475  max W forb -1.8e-16 / -7.3e-12  C = -0.27181  (0s)
+    alpha0 = lam/5.8   = 0.08017  width 0.0200  bands 14  switched   7598  forbidden   590  max W forb +5.3e-15 / -7.3e-12  C = -0.30127  (0s)
+    alpha0 = lam/6.2   = 0.07500  width 0.0200  bands 14  switched   9694  forbidden   811  max W forb +5.9e-15 / -7.3e-12  C = -0.36616  (1s)
+    alpha0 = lam/6.5   = 0.07154  width 0.0200  bands 15  switched  12476  forbidden   962  max W forb +4.9e-15 / -6.7e-12  C = -0.45583  (1s)
+    alpha0 = lam/6.7   = 0.06940  width 0.0200  bands 15  switched  14304  forbidden  1067  max W forb +1.2e-15 / -6.7e-12  C = -0.52735  (1s)
+    alpha0 = lam/7.0   = 0.06643  width 0.0200  bands 16  switched  21987  forbidden  2228  max W forb +3.7e-15 / -7.3e-12  C = -0.63581  (2s)
+    alpha0 = 1/6       = 0.16667  width 0.0200  bands 11  switched    441  forbidden     0  max W forb     -     /     -      C = -1.08061  (0s)
+    alpha0 = tau       = 0.17550  width 0.0200  bands  9  switched    215  forbidden     0  max W forb     -     /     -      C = -1.13726  (0s)
+    alpha0 = lam/5.4   = 0.08611  width 0.0125  bands 22  switched  36123  forbidden  2283  max W forb +7.0e-15 / -7.4e-12  C = -0.26932  (2s)
+    alpha0 = lam/5.0   = 0.09300  width 0.0125  bands 22  switched  29861  forbidden  1625  max W forb -2.0e+00 / -2.0e+00  C = -0.27345  (1s)
+    alpha0 = lam/5.8   = 0.08017  width 0.0125  bands 22  switched  49443  forbidden  5107  max W forb +2.7e-15 / -6.7e-12  C = -0.29285  (4s)
+    alpha0 = lam/5.4   = 0.08611  width 0.0100  bands 27  switched  90971  forbidden  7538  max W forb +1.4e-15 / -6.7e-12  C = -0.27063  (8s)
+    largest value at theta = 0.930: C = -0.26932 on the grid alpha0 = lam/5.4, width 0.0125 ; by width: 0.0200: -0.27181 at alpha0 = lam/5.4 (inside the range of alpha0 that was tried) ; 0.0125: -0.26932 at alpha0 = lam/5.4 ; 0.0100: -0.27063 at alpha0 = lam/5.4 ; smallest value: -1.13726
+  smallest theta of this list with a positive value on one of its grids: 379/400 (grid alpha0 = lam/5.4, width 0.0100)
+    balance: root 12.7920 - marks 9.4515 + pairs 0.1635 - switched 3.4797 ; switched patterns 87386, max W 1.000
+    phi: [0.0877,0.0977) 0.550  [0.0977,0.1077) 0.550  [0.1077,0.1177) 0.550  [0.1177,0.1315) 0.550  [0.1315,0.1377) 0.550  [0.1377,0.1477) 0.550  [0.1477,0.1577) 0.550  [0.1577,0.1677) 0.550  [0.1677,0.1777) 0.550  [0.1777,0.1877) 0.500  [0.1877,0.1977) 0.450  [0.1977,0.2077) 0.450  [0.2077,0.2177) 0.450  [0.2177,0.2277) 0.450  [0.2277,0.2377) 0.450  [0.2377,0.2477) 0.450  [0.2477,0.2577) 0.450  [0.2577,0.2677) 0.450  [0.2677,0.2777) 0.450  [0.2777,0.2877) 0.450  [0.2877,0.2977) 0.450  [0.2977,0.3077) 0.450
+    psi: (0,0) 0.084, (0,1) 0.100, (0,2) 0.100, (0,3) 0.100, (0,4) 0.100, (0,5) 0.100, (0,6) 0.100, (0,7) 0.100, (0,8) 0.100, (0,9) 0.050, (1,1) 0.100, (1,2) 0.100, (1,3) 0.100, (1,4) 0.100, (1,5) 0.100, (1,6) 0.100, (1,7) 0.100, (1,8) 0.100, (1,9) 0.050, (2,2) 0.100, (2,3) 0.100, (2,4) 0.100, (2,5) 0.100, (2,6) 0.100, (2,7) 0.100, (2,8) 0.100, (2,9) 0.050, (3,3) 0.100, (3,4) 0.100, (3,5) 0.100, (3,6) 0.100, (3,7) 0.100, (3,8) 0.100, (3,9) 0.050, (4,4) 0.100, (4,5) 0.100, (4,6) 0.100, (4,7) 0.100, (5,5) 0.100, (5,6) 0.100, (5,7) 0.100, (6,6) 0.100
+
+Problem B under Hypothesis M (every pattern switched: no forbidden pattern)
+  theta = 0.941  level 0.4705  K = 8.5351  c_sw = none
+    alpha0 = lam/4.2   = 0.11202  width 0.0200  bands 12  switched   1874  forbidden     0  max W forb     -     /     -      C = -0.28040  (0s)
+    alpha0 = lam/4.6   = 0.10228  width 0.0200  bands 13  switched   3051  forbidden     0  max W forb     -     /     -      C = -0.15132  (0s)
+    alpha0 = lam/5.0   = 0.09410  width 0.0200  bands 13  switched   4066  forbidden     0  max W forb     -     /     -      C = -0.08855  (0s)
+    alpha0 = lam/5.4   = 0.08713  width 0.0200  bands 14  switched   5968  forbidden     0  max W forb     -     /     -      C = -0.05888  (0s)
+    alpha0 = lam/5.8   = 0.08112  width 0.0200  bands 14  switched   7986  forbidden     0  max W forb     -     /     -      C = +0.00197  (0s)
+    alpha0 = lam/6.2   = 0.07589  width 0.0200  bands 14  switched  10557  forbidden     0  max W forb     -     /     -      C = +0.05236  (0s)
+    alpha0 = lam/6.5   = 0.07238  width 0.0200  bands 14  switched  12274  forbidden     0  max W forb     -     /     -      C = +0.06204  (1s)
+    alpha0 = lam/6.7   = 0.07022  width 0.0200  bands 15  switched  14552  forbidden     0  max W forb     -     /     -      C = +0.06605  (1s)
+    alpha0 = lam/7.0   = 0.06721  width 0.0200  bands 15  switched  16846  forbidden     0  max W forb     -     /     -      C = +0.06023  (1s)
+    alpha0 = lam/6.7   = 0.07022  width 0.0125  bands 23  switched 105221  forbidden     0  max W forb     -     /     -      C = +0.07201  (6s)
+    alpha0 = lam/6.5   = 0.07238  width 0.0125  bands 23  switched  95864  forbidden     0  max W forb     -     /     -      C = +0.07038  (4s)
+    alpha0 = lam/7.0   = 0.06721  width 0.0125  bands 24  switched 136763  forbidden     0  max W forb     -     /     -      C = +0.06351  (8s)
+    alpha0 = lam/6.7   = 0.07022  width 0.0100  bands 29  switched 308317  forbidden     0  max W forb     -     /     -      C = +0.07252  (19s)
+    largest value at theta = 0.941: C = +0.07252 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: +0.06605 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: +0.07201 at alpha0 = lam/6.7 ; 0.0100: +0.07252 at alpha0 = lam/6.7 ; smallest value: -0.28040
+  theta = 0.940  level 0.4700  K = 8.5455  c_sw = none
+    alpha0 = lam/4.2   = 0.11190  width 0.0200  bands 13  switched   2119  forbidden     0  max W forb     -     /     -      C = -0.29642  (0s)
+    alpha0 = lam/4.6   = 0.10217  width 0.0200  bands 13  switched   3051  forbidden     0  max W forb     -     /     -      C = -0.16745  (0s)
+    alpha0 = lam/5.0   = 0.09400  width 0.0200  bands 13  switched   4086  forbidden     0  max W forb     -     /     -      C = -0.10495  (0s)
+    alpha0 = lam/5.4   = 0.08704  width 0.0200  bands 14  switched   5968  forbidden     0  max W forb     -     /     -      C = -0.07527  (0s)
+    alpha0 = lam/5.8   = 0.08103  width 0.0200  bands 14  switched   7986  forbidden     0  max W forb     -     /     -      C = -0.01432  (0s)
+    alpha0 = lam/6.2   = 0.07581  width 0.0200  bands 14  switched  10557  forbidden     0  max W forb     -     /     -      C = +0.03582  (0s)
+    alpha0 = lam/6.5   = 0.07231  width 0.0200  bands 14  switched  12273  forbidden     0  max W forb     -     /     -      C = +0.04567  (0s)
+    alpha0 = lam/6.7   = 0.07015  width 0.0200  bands 15  switched  14552  forbidden     0  max W forb     -     /     -      C = +0.04895  (1s)
+    alpha0 = lam/7.0   = 0.06714  width 0.0200  bands 15  switched  16852  forbidden     0  max W forb     -     /     -      C = +0.04335  (1s)
+    alpha0 = lam/6.7   = 0.07015  width 0.0125  bands 23  switched 105790  forbidden     0  max W forb     -     /     -      C = +0.05539  (6s)
+    alpha0 = lam/6.5   = 0.07231  width 0.0125  bands 23  switched  94901  forbidden     0  max W forb     -     /     -      C = +0.05370  (5s)
+    alpha0 = lam/7.0   = 0.06714  width 0.0125  bands 24  switched 136783  forbidden     0  max W forb     -     /     -      C = +0.04649  (8s)
+    alpha0 = lam/6.7   = 0.07015  width 0.0100  bands 29  switched 301793  forbidden     0  max W forb     -     /     -      C = +0.05586  (20s)
+    largest value at theta = 0.940: C = +0.05586 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: +0.04895 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: +0.05539 at alpha0 = lam/6.7 ; 0.0100: +0.05586 at alpha0 = lam/6.7 ; smallest value: -0.29642
+  theta = 0.939  level 0.4695  K = 8.5558  c_sw = none
+    alpha0 = lam/4.2   = 0.11179  width 0.0200  bands 13  switched   2119  forbidden     0  max W forb     -     /     -      C = -0.31252  (0s)
+    alpha0 = lam/4.6   = 0.10207  width 0.0200  bands 13  switched   3051  forbidden     0  max W forb     -     /     -      C = -0.18366  (0s)
+    alpha0 = lam/5.0   = 0.09390  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.12143  (0s)
+    alpha0 = lam/5.4   = 0.08694  width 0.0200  bands 14  switched   6111  forbidden     0  max W forb     -     /     -      C = -0.09174  (0s)
+    alpha0 = lam/5.8   = 0.08095  width 0.0200  bands 14  switched   7987  forbidden     0  max W forb     -     /     -      C = -0.03069  (0s)
+    alpha0 = lam/6.2   = 0.07573  width 0.0200  bands 14  switched  10557  forbidden     0  max W forb     -     /     -      C = +0.01919  (0s)
+    alpha0 = lam/6.5   = 0.07223  width 0.0200  bands 14  switched  12273  forbidden     0  max W forb     -     /     -      C = +0.02921  (0s)
+    alpha0 = lam/6.7   = 0.07007  width 0.0200  bands 15  switched  14552  forbidden     0  max W forb     -     /     -      C = +0.03177  (1s)
+    alpha0 = lam/7.0   = 0.06707  width 0.0200  bands 15  switched  16850  forbidden     0  max W forb     -     /     -      C = +0.02639  (1s)
+    alpha0 = lam/6.7   = 0.07007  width 0.0125  bands 23  switched 106973  forbidden     0  max W forb     -     /     -      C = +0.03869  (5s)
+    alpha0 = lam/6.5   = 0.07223  width 0.0125  bands 23  switched  94899  forbidden     0  max W forb     -     /     -      C = +0.03694  (4s)
+    alpha0 = lam/7.0   = 0.06707  width 0.0125  bands 24  switched 136792  forbidden     0  max W forb     -     /     -      C = +0.02938  (8s)
+    alpha0 = lam/6.7   = 0.07007  width 0.0100  bands 29  switched 301162  forbidden     0  max W forb     -     /     -      C = +0.03912  (20s)
+    largest value at theta = 0.939: C = +0.03912 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: +0.03177 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: +0.03869 at alpha0 = lam/6.7 ; 0.0100: +0.03912 at alpha0 = lam/6.7 ; smallest value: -0.31252
+  theta = 0.938  level 0.4690  K = 8.5662  c_sw = none
+    alpha0 = lam/4.2   = 0.11167  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.32870  (0s)
+    alpha0 = lam/4.6   = 0.10196  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.19995  (0s)
+    alpha0 = lam/5.0   = 0.09380  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.13799  (0s)
+    alpha0 = lam/5.4   = 0.08685  width 0.0200  bands 14  switched   6122  forbidden     0  max W forb     -     /     -      C = -0.10829  (0s)
+    alpha0 = lam/5.8   = 0.08086  width 0.0200  bands 14  switched   8015  forbidden     0  max W forb     -     /     -      C = -0.04714  (0s)
+    alpha0 = lam/6.2   = 0.07565  width 0.0200  bands 14  switched  10557  forbidden     0  max W forb     -     /     -      C = +0.00248  (0s)
+    alpha0 = lam/6.5   = 0.07215  width 0.0200  bands 14  switched  12273  forbidden     0  max W forb     -     /     -      C = +0.01267  (0s)
+    alpha0 = lam/6.7   = 0.07000  width 0.0200  bands 15  switched  14029  forbidden     0  max W forb     -     /     -      C = +0.01451  (1s)
+    alpha0 = lam/7.0   = 0.06700  width 0.0200  bands 15  switched  17149  forbidden     0  max W forb     -     /     -      C = +0.00933  (1s)
+    alpha0 = lam/6.7   = 0.07000  width 0.0125  bands 23  switched 107078  forbidden     0  max W forb     -     /     -      C = +0.02189  (5s)
+    alpha0 = lam/6.5   = 0.07215  width 0.0125  bands 23  switched  94925  forbidden     0  max W forb     -     /     -      C = +0.02010  (4s)
+    alpha0 = lam/7.0   = 0.06700  width 0.0125  bands 24  switched 136868  forbidden     0  max W forb     -     /     -      C = +0.01218  (8s)
+    alpha0 = lam/6.7   = 0.07000  width 0.0100  bands 29  switched 287236  forbidden     0  max W forb     -     /     -      C = +0.02229  (20s)
+    largest value at theta = 0.938: C = +0.02229 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: +0.01451 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: +0.02189 at alpha0 = lam/6.7 ; 0.0100: +0.02229 at alpha0 = lam/6.7 ; smallest value: -0.32870
+  theta = 0.937  level 0.4685  K = 8.5767  c_sw = none
+    alpha0 = lam/4.2   = 0.11155  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.34495  (0s)
+    alpha0 = lam/4.6   = 0.10185  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.21632  (0s)
+    alpha0 = lam/5.0   = 0.09370  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.15463  (0s)
+    alpha0 = lam/5.4   = 0.08676  width 0.0200  bands 14  switched   6122  forbidden     0  max W forb     -     /     -      C = -0.12491  (0s)
+    alpha0 = lam/5.8   = 0.08078  width 0.0200  bands 14  switched   8009  forbidden     0  max W forb     -     /     -      C = -0.06365  (0s)
+    alpha0 = lam/6.2   = 0.07556  width 0.0200  bands 14  switched  10557  forbidden     0  max W forb     -     /     -      C = -0.01431  (1s)
+    alpha0 = lam/6.5   = 0.07208  width 0.0200  bands 14  switched  12273  forbidden     0  max W forb     -     /     -      C = -0.00396  (0s)
+    alpha0 = lam/6.7   = 0.06993  width 0.0200  bands 15  switched  14981  forbidden     0  max W forb     -     /     -      C = -0.00284  (1s)
+    alpha0 = lam/7.0   = 0.06693  width 0.0200  bands 15  switched  17641  forbidden     0  max W forb     -     /     -      C = -0.00783  (1s)
+    alpha0 = lam/6.7   = 0.06993  width 0.0125  bands 23  switched 109055  forbidden     0  max W forb     -     /     -      C = +0.00501  (5s)
+    alpha0 = lam/6.5   = 0.07208  width 0.0125  bands 23  switched  94925  forbidden     0  max W forb     -     /     -      C = +0.00318  (5s)
+    alpha0 = lam/7.0   = 0.06693  width 0.0125  bands 24  switched 136902  forbidden     0  max W forb     -     /     -      C = -0.00511  (8s)
+    alpha0 = lam/6.7   = 0.06993  width 0.0100  bands 29  switched 307179  forbidden     0  max W forb     -     /     -      C = +0.00537  (21s)
+    largest value at theta = 0.937: C = +0.00537 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: -0.00284 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: +0.00501 at alpha0 = lam/6.7 ; 0.0100: +0.00537 at alpha0 = lam/6.7 ; smallest value: -0.34495
+  theta = 0.936  level 0.4680  K = 8.5872  c_sw = none
+    alpha0 = lam/4.2   = 0.11143  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.36129  (0s)
+    alpha0 = lam/4.6   = 0.10174  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.23278  (0s)
+    alpha0 = lam/5.0   = 0.09360  width 0.0200  bands 13  switched   4255  forbidden     0  max W forb     -     /     -      C = -0.17135  (0s)
+    alpha0 = lam/5.4   = 0.08667  width 0.0200  bands 14  switched   5944  forbidden     0  max W forb     -     /     -      C = -0.14163  (0s)
+    alpha0 = lam/5.8   = 0.08069  width 0.0200  bands 14  switched   8009  forbidden     0  max W forb     -     /     -      C = -0.08024  (0s)
+    alpha0 = lam/6.2   = 0.07548  width 0.0200  bands 14  switched  10487  forbidden     0  max W forb     -     /     -      C = -0.03119  (0s)
+    alpha0 = lam/6.5   = 0.07200  width 0.0200  bands 14  switched  12158  forbidden     0  max W forb     -     /     -      C = -0.02069  (1s)
+    alpha0 = lam/6.7   = 0.06985  width 0.0200  bands 15  switched  14987  forbidden     0  max W forb     -     /     -      C = -0.02027  (1s)
+    alpha0 = lam/7.0   = 0.06686  width 0.0200  bands 15  switched  17731  forbidden     0  max W forb     -     /     -      C = -0.02506  (1s)
+    alpha0 = lam/6.7   = 0.06985  width 0.0125  bands 23  switched 107758  forbidden     0  max W forb     -     /     -      C = -0.01196  (5s)
+    alpha0 = lam/6.5   = 0.07200  width 0.0125  bands 23  switched  94618  forbidden     0  max W forb     -     /     -      C = -0.01382  (4s)
+    alpha0 = lam/7.0   = 0.06686  width 0.0125  bands 24  switched 137018  forbidden     0  max W forb     -     /     -      C = -0.02250  (7s)
+    alpha0 = lam/6.7   = 0.06985  width 0.0100  bands 29  switched 309431  forbidden     0  max W forb     -     /     -      C = -0.01164  (21s)
+    largest value at theta = 0.936: C = -0.01164 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: -0.02027 at alpha0 = lam/6.7 (inside the range of alpha0 that was tried) ; 0.0125: -0.01196 at alpha0 = lam/6.7 ; 0.0100: -0.01164 at alpha0 = lam/6.7 ; smallest value: -0.36129
+  theta = 0.935  level 0.4675  K = 8.5977  c_sw = none
+    alpha0 = lam/4.2   = 0.11131  width 0.0200  bands 13  switched   2114  forbidden     0  max W forb     -     /     -      C = -0.37771  (0s)
+    alpha0 = lam/4.6   = 0.10163  width 0.0200  bands 13  switched   3080  forbidden     0  max W forb     -     /     -      C = -0.24931  (0s)
+    alpha0 = lam/5.0   = 0.09350  width 0.0200  bands 13  switched   4100  forbidden     0  max W forb     -     /     -      C = -0.18815  (0s)
+    alpha0 = lam/5.4   = 0.08657  width 0.0200  bands 14  switched   5906  forbidden     0  max W forb     -     /     -      C = -0.15841  (0s)
+    alpha0 = lam/5.8   = 0.08060  width 0.0200  bands 14  switched   8009  forbidden     0  max W forb     -     /     -      C = -0.09691  (0s)
+    alpha0 = lam/6.2   = 0.07540  width 0.0200  bands 14  switched  10487  forbidden     0  max W forb     -     /     -      C = -0.04815  (0s)
+    alpha0 = lam/6.5   = 0.07192  width 0.0200  bands 15  switched  13688  forbidden     0  max W forb     -     /     -      C = -0.03749  (1s)
+    alpha0 = lam/6.7   = 0.06978  width 0.0200  bands 15  switched  15014  forbidden     0  max W forb     -     /     -      C = -0.03779  (1s)
+    alpha0 = lam/7.0   = 0.06679  width 0.0200  bands 15  switched  17731  forbidden     0  max W forb     -     /     -      C = -0.04239  (1s)
+    alpha0 = lam/6.5   = 0.07192  width 0.0125  bands 23  switched  94621  forbidden     0  max W forb     -     /     -      C = -0.03092  (4s)
+    alpha0 = lam/6.7   = 0.06978  width 0.0125  bands 23  switched 110852  forbidden     0  max W forb     -     /     -      C = -0.02903  (5s)
+    alpha0 = lam/7.0   = 0.06679  width 0.0125  bands 24  switched 137493  forbidden     0  max W forb     -     /     -      C = -0.03998  (7s)
+    alpha0 = lam/6.7   = 0.06978  width 0.0100  bands 29  switched 323980  forbidden     0  max W forb     -     /     -      C = -0.02874  (17s)
+    largest value at theta = 0.935: C = -0.02874 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: -0.03749 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: -0.02903 at alpha0 = lam/6.7 ; 0.0100: -0.02874 at alpha0 = lam/6.7 ; smallest value: -0.37771
+  theta = 0.932  level 0.4660  K = 8.6296  c_sw = none
+    alpha0 = lam/4.2   = 0.11095  width 0.0200  bands 13  switched   2163  forbidden     0  max W forb     -     /     -      C = -0.42747  (0s)
+    alpha0 = lam/4.6   = 0.10130  width 0.0200  bands 13  switched   3085  forbidden     0  max W forb     -     /     -      C = -0.29941  (0s)
+    alpha0 = lam/5.0   = 0.09320  width 0.0200  bands 13  switched   4450  forbidden     0  max W forb     -     /     -      C = -0.23908  (0s)
+    alpha0 = lam/5.4   = 0.08630  width 0.0200  bands 14  switched   6384  forbidden     0  max W forb     -     /     -      C = -0.20925  (0s)
+    alpha0 = lam/5.8   = 0.08034  width 0.0200  bands 14  switched   7976  forbidden     0  max W forb     -     /     -      C = -0.14746  (0s)
+    alpha0 = lam/6.2   = 0.07516  width 0.0200  bands 14  switched  10487  forbidden     0  max W forb     -     /     -      C = -0.09953  (0s)
+    alpha0 = lam/6.5   = 0.07169  width 0.0200  bands 15  switched  13672  forbidden     0  max W forb     -     /     -      C = -0.08844  (1s)
+    alpha0 = lam/6.7   = 0.06955  width 0.0200  bands 15  switched  15028  forbidden     0  max W forb     -     /     -      C = -0.09087  (1s)
+    alpha0 = lam/7.0   = 0.06657  width 0.0200  bands 15  switched  17299  forbidden     0  max W forb     -     /     -      C = -0.09493  (1s)
+    alpha0 = lam/6.5   = 0.07169  width 0.0125  bands 23  switched  94958  forbidden     0  max W forb     -     /     -      C = -0.08273  (4s)
+    alpha0 = lam/6.7   = 0.06955  width 0.0125  bands 23  switched 110822  forbidden     0  max W forb     -     /     -      C = -0.08077  (6s)
+    alpha0 = lam/7.0   = 0.06657  width 0.0125  bands 24  switched 140409  forbidden     0  max W forb     -     /     -      C = -0.09303  (7s)
+    alpha0 = lam/6.7   = 0.06955  width 0.0100  bands 29  switched 325004  forbidden     0  max W forb     -     /     -      C = -0.08058  (20s)
+    largest value at theta = 0.932: C = -0.08058 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: -0.08844 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: -0.08077 at alpha0 = lam/6.7 ; 0.0100: -0.08058 at alpha0 = lam/6.7 ; smallest value: -0.42747
+  theta = 0.930  level 0.4650  K = 8.6512  c_sw = none
+    alpha0 = lam/4.2   = 0.11071  width 0.0200  bands 13  switched   2163  forbidden     0  max W forb     -     /     -      C = -0.46107  (0s)
+    alpha0 = lam/4.6   = 0.10109  width 0.0200  bands 13  switched   3085  forbidden     0  max W forb     -     /     -      C = -0.33324  (0s)
+    alpha0 = lam/5.0   = 0.09300  width 0.0200  bands 13  switched   4448  forbidden     0  max W forb     -     /     -      C = -0.27345  (0s)
+    alpha0 = lam/5.4   = 0.08611  width 0.0200  bands 14  switched   6384  forbidden     0  max W forb     -     /     -      C = -0.24356  (0s)
+    alpha0 = lam/5.8   = 0.08017  width 0.0200  bands 14  switched   7847  forbidden     0  max W forb     -     /     -      C = -0.18158  (0s)
+    alpha0 = lam/6.2   = 0.07500  width 0.0200  bands 14  switched  10376  forbidden     0  max W forb     -     /     -      C = -0.13419  (1s)
+    alpha0 = lam/6.5   = 0.07154  width 0.0200  bands 15  switched  13447  forbidden     0  max W forb     -     /     -      C = -0.12287  (1s)
+    alpha0 = lam/6.7   = 0.06940  width 0.0200  bands 15  switched  15644  forbidden     0  max W forb     -     /     -      C = -0.12672  (1s)
+    alpha0 = lam/7.0   = 0.06643  width 0.0200  bands 15  switched  18181  forbidden     0  max W forb     -     /     -      C = -0.13043  (1s)
+    alpha0 = lam/6.5   = 0.07154  width 0.0125  bands 23  switched  91824  forbidden     0  max W forb     -     /     -      C = -0.11772  (4s)
+    alpha0 = lam/6.7   = 0.06940  width 0.0125  bands 23  switched 115583  forbidden     0  max W forb     -     /     -      C = -0.11573  (6s)
+    alpha0 = lam/7.0   = 0.06643  width 0.0125  bands 24  switched 146795  forbidden     0  max W forb     -     /     -      C = -0.12888  (8s)
+    alpha0 = lam/6.7   = 0.06940  width 0.0100  bands 29  switched 341021  forbidden     0  max W forb     -     /     -      C = -0.11556  (22s)
+    largest value at theta = 0.930: C = -0.11556 on the grid alpha0 = lam/6.7, width 0.0100 ; by width: 0.0200: -0.12287 at alpha0 = lam/6.5 (inside the range of alpha0 that was tried) ; 0.0125: -0.11573 at alpha0 = lam/6.7 ; 0.0100: -0.11556 at alpha0 = lam/6.7 ; smallest value: -0.46107
+  smallest theta of this list with a positive value on one of its grids: 937/1000 (grid alpha0 = lam/6.7, width 0.0100)
+    balance: root 16.0586 - marks 13.9766 + pairs 1.7178 - switched 3.7944 ; switched patterns 307179, max W 16.999
+    phi: [0.0699,0.0799) 0.657  [0.0799,0.0899) 0.649  [0.0899,0.0999) 0.643  [0.0999,0.1099) 0.636  [0.1099,0.1199) 0.629  [0.1199,0.1299) 0.624  [0.1299,0.1399) 0.617  [0.1399,0.1499) 0.609  [0.1499,0.1599) 0.597  [0.1599,0.1699) 0.584  [0.1699,0.1799) 0.572  [0.1799,0.1899) 0.549  [0.1899,0.1999) 0.500  [0.1999,0.2099) 0.451  [0.2099,0.2199) 0.428  [0.2199,0.2299) 0.403  [0.2299,0.2399) 0.391  [0.2399,0.2499) 0.383  [0.2499,0.2599) 0.376  [0.2599,0.2699) 0.371  [0.2699,0.2799) 0.364  [0.2799,0.2899) 0.364  [0.2899,0.2999) 0.357  [0.2999,0.3099) 0.351  [0.3099,0.3199) 0.343
+    psi: (0,0) 0.315, (0,1) 0.307, (0,2) 0.300, (0,3) 0.293, (0,4) 0.287, (0,5) 0.281, (0,6) 0.275, (0,7) 0.267, (0,8) 0.255, (0,9) 0.241, (0,10) 0.229, (0,11) 0.206, (0,12) 0.157, (0,13) 0.109, (0,14) 0.085, (0,15) 0.060, (0,16) 0.048, (0,17) 0.040, (1,1) 0.299, (1,2) 0.292, (1,3) 0.285, (1,4) 0.279, (1,5) 0.273, (1,6) 0.267, (1,7) 0.259, (1,8) 0.247, (1,9) 0.233, (1,10) 0.221, (1,11) 0.198, (1,12) 0.149, (1,13) 0.101, (1,14) 0.077, (1,15) 0.052, (1,16) 0.040, (2,2) 0.285, (2,3) 0.279, (2,4) 0.272, (2,5) 0.267, (2,6) 0.260, (2,7) 0.252, (2,8) 0.240, (2,9) 0.227, (2,10) 0.215, (2,11) 0.191, (2,12) 0.143, (2,13) 0.094, (2,14) 0.071, (2,15) 0.045, (3,3) 0.272, (3,4) 0.265, (3,5) 0.260, (3,6) 0.253, (3,7) 0.245, (3,8) 0.233, (3,9) 0.220, (3,10) 0.208, (3,11) 0.185, (3,12) 0.136, (3,13) 0.087, (3,14) 0.064, (4,4) 0.259, (4,5) 0.253, (4,6) 0.247, (4,7) 0.239, (4,8) 0.227, (4,9) 0.213, (4,10) 0.201, (4,11) 0.178, (4,12) 0.129, (4,13) 0.081, (5,5) 0.248, (5,6) 0.241, (5,7) 0.233, (5,8) 0.221, (5,9) 0.208, (5,10) 0.196, (5,11) 0.173, (5,12) 0.124, (6,6) 0.235, (6,7) 0.227, (6,8) 0.215, (6,9) 0.201, (6,10) 0.189, (6,11) 0.166, (7,7) 0.219, (7,8) 0.207, (7,9) 0.193, (7,10) 0.181, (8,8) 0.195, (8,9) 0.181
+
+  check of the dual formulation: over all grids of this section the optimal value of the programme and Lambda
+  evaluated directly for the adjusted weight differ by at most 6.9e-12
+
+====================================================================================================
+3. The explicit weight W* of the paper (floating-point value; the enclosure is in the other script)
+====================================================================================================
+  problem A, theta = 0.969: Lambda(W*) = +0.02199 ; optimum of the programme on the same bands +0.02344 ; forbidden patterns 1, largest W* on them -9/4 : admissible
+  problem A, theta = 0.9685: Lambda(W*) = +0.00518 ; optimum of the programme on the same bands -0.09457 ; forbidden patterns 27, largest W* on them 189/16 : NOT admissible
+  problem B, theta = 0.939 (Hypothesis M): Lambda(W*) = +0.02372 ; optimum of the programme on the same bands +0.03110 ; forbidden patterns 0, largest W* on them - : admissible
+  problem B, theta = 0.939: Lambda(W*) = +0.02384 ; optimum of the programme on the same bands -0.29639 ; forbidden patterns 518, largest W* on them 189/16 : NOT admissible
+  problem B, theta = 0.941: Lambda(W*) = +0.05794 ; optimum of the programme on the same bands -0.26434 ; forbidden patterns 518, largest W* on them 189/16 : NOT admissible
+
+====================================================================================================
+4. The grids of the version of 28 December 2026 (commit 6dda5be), without and with the constraints
+====================================================================================================
+  'priced': the programme of that version (price 1e5 on the patterns of numerical mass > 1e-13 whose largest band
+            starts below c_sw - 1e-9).  'Definition 1': the same grid with one row W_P <= 0 for every forbidden pattern.
+  'violated': forbidden patterns on which the priced solution has W_P > 0 (exact), and the largest such W_P.
+Problem A, bands of width 0.02, alpha0 = level/6.5
+  problem A  theta = 0.9720  alpha0 = level/6.5  edge at c_sw exactly: no   priced +0.12430  forbidden    0  violated    0 (largest W     -)  Definition 1 +0.12430
+  problem A  theta = 0.9700  alpha0 = level/6.5  edge at c_sw exactly: yes  priced +0.06182  forbidden   20  violated   20 (largest W 17.885)  Definition 1 +0.00139
+  problem A  theta = 0.9690  alpha0 = level/6.5  edge at c_sw exactly: yes  priced +0.03012  forbidden   21  violated   21 (largest W 17.714)  Definition 1 -0.03053
+  problem A  theta = 0.9685  alpha0 = level/6.5  edge at c_sw exactly: no   priced +0.01412  forbidden    1  violated    1 (largest W 17.540)  Definition 1 +0.00684
+  problem A  theta = 0.9680  alpha0 = level/6.5  edge at c_sw exactly: yes  priced -0.01174  forbidden   19  violated   19 (largest W 13.722)  Definition 1 -0.06267
+  problem A  theta = 0.9650  alpha0 = level/6.5  edge at c_sw exactly: yes  priced -0.13992  forbidden   30  violated   28 (largest W 11.635)  Definition 1 -0.29708
+  problem A  theta = 0.9620  alpha0 = level/6.5  edge at c_sw exactly: yes  priced -0.28807  forbidden   29  violated   27 (largest W  9.666)  Definition 1 -0.40360
+  problem A  theta = 0.9600  alpha0 = level/6.5  edge at c_sw exactly: yes  priced -0.39078  forbidden  123  violated  101 (largest W  7.510)  Definition 1 -0.47035
+Problem B, Wu's theorem only, bands of width 0.03, alpha0 = level/6.2 or level/6.7
+  problem B  theta = 0.9600  alpha0 = level/6.2  edge at c_sw exactly: yes  priced +0.29063  forbidden   31  violated   28 (largest W  6.360)  Definition 1 +0.14177
+  problem B  theta = 0.9550  alpha0 = level/6.2  edge at c_sw exactly: yes  priced +0.14421  forbidden   28  violated   24 (largest W  5.091)  Definition 1 +0.05704
+  problem B  theta = 0.9500  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.00790  forbidden  121  violated   97 (largest W  2.885)  Definition 1 -0.02123
+  problem B  theta = 0.9450  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.10282  forbidden  112  violated    3 (largest W  0.140)  Definition 1 -0.10582
+  problem B  theta = 0.9410  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.17135  forbidden  109  violated    4 (largest W  0.140)  Definition 1 -0.17440
+  problem B  theta = 0.9380  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.22651  forbidden  303  violated    3 (largest W  0.153)  Definition 1 -0.22903
+  problem B  theta = 0.9350  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.27966  forbidden  297  violated    3 (largest W  0.153)  Definition 1 -0.28219
+  problem B  theta = 0.9320  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.33363  forbidden  288  violated    3 (largest W  0.153)  Definition 1 -0.33617
+  problem B  theta = 0.9300  alpha0 = level/6.2  edge at c_sw exactly: yes  priced -0.37006  forbidden  281  violated    3 (largest W  0.153)  Definition 1 -0.37261
+
+total time 1035.9s

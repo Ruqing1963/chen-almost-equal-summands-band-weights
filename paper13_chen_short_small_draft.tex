@@ -25,10 +25,12 @@
 Scripts, logs and figures accompany this draft (\texttt{chen\_short\_small\_lp.py},
 \texttt{verify\_short\_small\_enclosure.py}):
 \url{https://github.com/Ruqing1963/chen-almost-equal-summands-band-weights}.}}
-\date{Draft of 28 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
+\date{Draft of 30 December 2026 --- not refereed. Theorem~\ref{thm:A} rests on the weighted inequality of
 Theorem~\ref{thm:main}, on the mean value theorem of Wu (Lemma~\ref{lem:wu}, quoted from the literature) and on the
-computer-assisted enclosure of Proposition~\ref{prop:encl}. Proposition~\ref{prop:B} (small primes, $0.939$) is conditional on Hypothesis~M and is not a theorem. The other
-decimal values are floating-point output.}
+computer-assisted enclosure of Proposition~\ref{prop:encl} for one explicit weight. Proposition~\ref{prop:B}
+(small primes, $0.939$) is conditional on both parts of Hypothesis~M and is not a theorem. The other decimal
+values come from a floating-point search on finitely many band systems (Section~\ref{sec:search}); no proof
+uses them, and they are not bounds for the method.}
 
 \begin{document}
 \maketitle
@@ -38,18 +40,24 @@ Let $N$ be a large even integer and $P_2$ an integer with at most two prime fact
 localised forms of Chen's theorem: $N=p+P_2$ with $|p-N/2|\le N^{\theta}$ (almost equal summands), where the
 published exponent is $\theta=0.97$ (Cai, 2008), and $N=p+P_2$ with $p\le N^{\theta}$ (small primes), where the
 exponents are $0.941$ (Cai, 2015) and $0.9409$ (R.~Li, preprint). We use sieve weights that are constant on bands
-of the logarithmic sizes of the prime factors of $N-p$, with single and pair marks. The lower bound is a concave
-piecewise linear function of the weight, so that the best weight solves a linear programme; the arithmetic input is
-the linear sieve, the Bombieri--Vinogradov theorem in short intervals, and Chen's switching principle with the
-mean value theorem of Wu. For an explicit weight on eight bands the functional at $\theta=0.969$ is enclosed in
-$[0.0189,0.0245]$ by an independent computation with guaranteed error bounds. Hence every large even $N$ is
-$p+P_2$ with $|p-N/2|\le N^{0.969}$; this is the only unconditional result of the paper. For small primes nothing
-unconditional is obtained: the range of Wu's theorem does not cover all the products
-that have to be switched, and with that theorem alone the programme stops near $0.955$, above the known $0.941$.
-Under Hypothesis~M, which asks for the mean value theorem for these products up to $N^{0.928}$ (it is proved up to
-$N^{0.8475}$) and for an upper bound for the number of integers with a given pattern of prime factors in a short
-interval, the same weight gives $p\le N^{0.939}$; this second statement is conditional. The programme is
-negative at $\theta=0.968$ and, under Hypothesis~M, at $\theta=0.935$, so the method does not reach $0.96$ or $0.93$.
+of the logarithmic sizes of the prime factors of $N-p$, with single and pair marks. For given bands the lower
+bound is a concave piecewise linear function of the weight, so that the best weight on these bands solves a
+linear programme; the arithmetic input is the linear sieve, the Bombieri--Vinogradov theorem in short intervals,
+and Chen's switching principle with the mean value theorem of Wu. For one explicit weight on eight bands the
+conditions on the weight are verified in exact arithmetic, and the functional at $\theta=0.969$ is enclosed in
+$[0.0189,0.0245]$ by a computation with guaranteed error bounds. Hence every large even $N$ is $p+P_2$ with
+$|p-N/2|\le N^{0.969}$; this is the only unconditional result of the paper, and its proof uses this one weight
+and no numerical optimisation. For small primes nothing unconditional is obtained: the range of Wu's theorem
+does not cover all the products that have to be switched. Under Hypothesis~M, which asks for the mean value
+theorem for these products up to $N^{0.928}$ (it is proved up to $N^{0.8475}$) and for an upper bound for the
+number of integers with a given pattern of prime factors in a short interval, the same weight gives
+$p\le N^{0.939}$; this second statement is conditional on both parts of the hypothesis. Separately we report a
+floating-point search over a finite family of band systems, with the conditions on the weight imposed for every
+pattern. Its largest values are positive at $\theta=0.9685$ and negative at $\theta=0.968$ in the first
+problem; in the second problem they are positive at $0.9475$ and negative at $0.945$ with Wu's theorem alone,
+and positive at $0.937$ and negative at $0.936$ under Hypothesis~M. The search is not a proof in either
+direction: its positive values have no error bounds, and its negative values concern only the band systems
+that were tried, rise when the bands are refined, and do not show that band weights fail at these exponents.
 \end{abstract}
 
 \section{Introduction}
@@ -153,7 +161,10 @@ where $P_{ij}$ is taken over the box of the bands $i,j$ (with $u<v$ if $i=j$), i
 $\lambda-u-v\le2\alpha_0$, and the last sum is over the realisable patterns (only those with
 $\sigma^+(P)>1$ contribute). We write $\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)$ and
 $\Lambda_{\mathrm{small}}(\theta;\varphi,\psi)$ for the functional with the data of the first and of the second
-problem, and $C_{\mathrm{short}}(\theta)$, $C_{\mathrm{small}}(\theta)$ for the suprema over admissible weights.
+problem. The functional and the notion of an admissible weight depend on the \emph{grid}
+$G=(\alpha_0;e_1,\dots,e_M)$, that is, on $\alpha_0$ and the band edges. For a fixed grid $G$ we write
+$C_{\mathrm{short}}(\theta;G)$ and $C_{\mathrm{small}}(\theta;G)$ for the suprema of the two functionals over the
+admissible weights on $G$. The suprema over all grids are not determined in this paper.
 
 \subsection{Results}
 
@@ -165,8 +176,9 @@ problem in question. Then for all large even $N$
  \qquad U=(N/3)^{\theta},\\
  R_{\mathrm{small}}(N,\theta)&\ge\bigl(\Lambda_{\mathrm{small}}(\theta;\varphi,\psi)-\varepsilon\bigr)\frac{C_NN^{\theta}}{\theta\cL^2}.
 \end{align*}
-Both functionals are concave and piecewise linear in $(\varphi,\psi)$, and the admissible weights form a
-polyhedron; hence $C_{\mathrm{short}}(\theta)$ and $C_{\mathrm{small}}(\theta)$ are values of linear programmes.
+For a fixed grid $G$ both functionals are concave and piecewise linear in $(\varphi,\psi)$, and the admissible
+weights form a polyhedron; hence $C_{\mathrm{short}}(\theta;G)$ and $C_{\mathrm{small}}(\theta;G)$ are values of
+linear programmes.
 The proof uses the linear sieve, the Bombieri--Vinogradov theorem (in short intervals for the first problem),
 the prime number theorem in short intervals, and the mean value theorem of Wu \textup{(Lemma~\ref{lem:wu})}.
 \end{theorem}
@@ -194,15 +206,24 @@ $U=(N/3)^{0.969}>N^{0.969}/3$. For these $p$ both $p$ and $N-p$ lie within $N^{0
 
 The published exponent is $0.97$ \cite{Cai08}; we know of no smaller value in print or in preprint form. The
 gain is small, and it has the same source as the constant $0.9358$ for Chen's theorem in the companion
-manuscript \cite{P12}: the weight is chosen by a linear programme, and the functional is evaluated by a program
-instead of by hand. The result is ineffective.
+manuscript \cite{P12}: the weight was found with the help of a linear programme, and the functional is evaluated
+by a program instead of by hand. The proof itself uses the explicit weight $W^\ast$ only. That $W^\ast$ is
+admissible is a finite statement about rational numbers (Proposition~\ref{prop:encl}(a)), and the value of the
+functional at $W^\ast$ is enclosed (Proposition~\ref{prop:encl}(b)); the numerical search of
+Section~\ref{sec:search} is not part of the proof, and no number of that search is used in it. The result is
+ineffective.
 
-For small primes the situation is different. The integers $n=N-p$ all of whose prime factors are below
-$N^{c_{\mathrm{sw}}}$ cannot be written as $n=ap'$ with $a$ in the range of Wu's theorem, and
-$c_{\mathrm{sw}}=0.1475$ at $\theta=0.941$. An admissible weight must be $\le0$ on them, and with this restriction
-the programme is positive only for $\theta\ge0.955$ (Numerical statement~\ref{num:lp}). Cai \cite{Cai15} proved a
-separate mean value theorem for the products that occur in his weight; \cite{RLi} uses the same theorem. We
-state the corresponding assumption for band weights.
+For small primes the situation is different. A pattern all of whose bands start at or below $c_{\mathrm{sw}}$
+is not switched in the proof of Theorem~\ref{thm:main}: for an integer $n=ap'$ with such a pattern the cofactor
+$a$ may exceed the range of Wu's theorem. Here $c_{\mathrm{sw}}=0.1475$ at $\theta=0.941$, and an admissible
+weight must be $\le0$ on the realisable patterns of this kind with three or more elements. With this
+restriction the search of Section~\ref{sec:search} found weights with a positive floating-point value of the
+functional at $\theta=0.9475$ and at the larger exponents of its list, and none at $\theta=0.945$ or below; its
+largest value at $\theta=0.941$ is $-0.082$ (Numerical statement~\ref{num:lp}). This is the outcome of a search
+on finitely many grids; it is not a bound for band weights, and it is not a theorem for $\theta\ge0.9475$
+either, since these values are not enclosed.
+Cai \cite{Cai15} proved a separate mean value theorem for the products that occur in his weight; \cite{RLi} uses
+the same theorem. We state the corresponding assumption for band weights.
 
 \begin{hypothesis}[M$(\theta,\alpha_0)$]\label{hyp:M}
 Let $\frac35<\theta<1$, and let the bands be defined with respect to $N$.
@@ -237,24 +258,34 @@ for $1-\alpha_0<(5\theta-3)/2$ (Wu) and for the particular sets of \cite{Cai15}.
 $\alpha_0=\frac9{125}$ the hypothesis asks for $k$ up to $N^{0.928}$, while Lemma~\ref{lem:wu} stops at
 $N^{0.8475}=N^{(5\theta-3)/2}$; the gap in the exponent is $0.928-0.8475=0.0805$. Part~(ii), the upper bound for the
 number of integers with a given pattern in the interval $(N-N^{\theta}-1,N]$, is not available either for general
-patterns, and both parts of the hypothesis are used. The two results of this paper therefore have different
-status: Theorem~\ref{thm:A} ($0.969$, almost equal summands) is unconditional, given the quoted
-Lemma~\ref{lem:wu} and the enclosure; Proposition~\ref{prop:B} ($0.939$, small primes) holds under
-Hypothesis~\ref{hyp:M} only, and a positive value of the functional does not replace the hypothesis. The proposition shows what the band-weight
-programme gives once the arithmetic input of \cite{Cai15} is available for all patterns, namely $0.939$ against
-$0.941$ and $0.9409$.
+patterns. Both parts are used: part~(i) in the remainder term of the switched sieve and part~(ii) in its main
+term, for the first of the three classes of pairs in Section~\ref{sec:switch}. Neither can be omitted in the
+proof; in particular the bounds for the other two classes, which may overlap with the first, do not replace
+part~(ii). The two results of this paper therefore have different status:
+Theorem~\ref{thm:A} ($0.969$, almost equal summands) is unconditional, given the quoted Lemma~\ref{lem:wu} and
+the enclosure; Proposition~\ref{prop:B} ($0.939$, small primes) holds under both parts of
+Hypothesis~\ref{hyp:M} only, and a positive value of the functional does not replace the hypothesis. The
+proposition shows what the weight $W^\ast$ gives once the mean value theorem of the type of \cite{Cai15} and
+the pattern count are available for all patterns, namely $0.939$ against $0.941$ and $0.9409$.
 
-\begin{computation}[floating point, not certified]\label{num:lp}
-With bands of width $0.02$ and $\alpha_0=\lambda/6.5$:
+\begin{computation}[floating-point search on finitely many grids; not certified]\label{num:lp}
+For each $\theta$ below the linear programme of Theorem~\ref{thm:main} was solved in floating point on the grids
+of Section~\ref{sec:search} \textup{(}up to fifteen for each $\theta$, thirteen under
+Hypothesis~\ref{hyp:M}\textup{)}, with one inequality $W_P\le0$ for every realisable pattern that cannot be
+switched. The largest values $\widehat C$ that were found are the following.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item $C_{\mathrm{short}}(0.970)\approx0.062$, $C_{\mathrm{short}}(0.969)\approx0.030$,
-$C_{\mathrm{short}}(0.9685)\approx0.014$, $C_{\mathrm{short}}(0.968)\approx-0.012$,
-$C_{\mathrm{short}}(0.965)\approx-0.14$, $C_{\mathrm{short}}(0.960)\approx-0.39$.
-\item With Wu's theorem only (bands of width $0.03$): $C_{\mathrm{small}}(0.955)\approx0.144$,
-$C_{\mathrm{small}}(0.950)\approx-0.008$, $C_{\mathrm{small}}(0.941)\approx-0.171$.
-\item Under Hypothesis~\ref{hyp:M}: $C_{\mathrm{small}}(0.941)\approx0.062$, $C_{\mathrm{small}}(0.939)\approx0.029$,
-$C_{\mathrm{small}}(0.938)\approx0.013$, $C_{\mathrm{small}}(0.935)\approx-0.037$, $C_{\mathrm{small}}(0.930)\approx-0.123$.
+\item First problem: $+0.071$ at $\theta=0.970$, $+0.032$ at $0.969$, $+0.014$ at $0.9685$, $-0.006$ at $0.968$,
+$-0.026$ at $0.9675$, $-0.13$ at $0.965$ and $-0.37$ at $0.960$.
+\item Second problem with Wu's theorem only: $+0.155$ at $\theta=0.955$, $+0.064$ at $0.950$, $+0.024$ at
+$0.9475$, $-0.016$ at $0.945$ and $-0.082$ at $0.941$.
+\item Second problem under Hypothesis~\ref{hyp:M}: $+0.073$ at $\theta=0.941$, $+0.039$ at $0.939$, $+0.022$ at
+$0.938$, $+0.005$ at $0.937$, $-0.012$ at $0.936$, $-0.029$ at $0.935$ and $-0.12$ at $0.930$.
 \end{enumerate}
+Each number is a floating-point value, without error bound, of the functional at a weight that satisfies the
+conditions of Definition~\ref{def:data} on its grid. The numbers are samples. They are not upper bounds for
+$C_{\mathrm{short}}(\theta;G)$ or $C_{\mathrm{small}}(\theta;G)$ on the grids that were tried, and they say
+nothing about the grids that were not tried: a negative entry does not show that no admissible band weight has a
+positive functional at that $\theta$.
 \end{computation}
 
 \section{Arithmetic input}\label{sec:input}
@@ -271,7 +302,8 @@ where $V(w)=\prod_{\ell<w,\ \ell\nmid N}(1-1/(\ell-1))=2e^{-\gamma}C_N(1+O(1/\lo
 $o(1)\to0$ as $D\to\infty$ uniformly in $\cB$, $X$, $w$, $N$.
 \end{lemma}
 
-This is the linear sieve of Iwaniec \cite{Iw80}; see \cite[\S3.4]{P12} for the evaluation of $V(w)$. If
+This is the linear sieve of Iwaniec \cite{Iw80}; see \cite[Lemma~3.3 and (3.10)]{P12} for the evaluation of
+$V(w)$. If
 $X=\xi X_0$, $w=N^{\beta}$ and $D=N^{\beta s}$, then
 \begin{equation}\label{eq:convert}
  XV(w)F(s)=(1+o(1))\,\xi\,\frac{4A_+(s)}{\beta s}\cdot\frac{C_NX_0}{\cL},\qquad
@@ -304,6 +336,50 @@ Salerno \cite{PPS}: for $h\le x^{t}$, $x/2\le y\le x$,
 \end{equation}
 We also use the classical Bombieri--Vinogradov theorem, and the prime number theorem in short intervals in
 Huxley's range \cite{Huxley}: $\pi(y+h)-\pi(y)=(1+o(1))h/\log y$ uniformly for $y^{7/12+\delta}\le h\le y$.
+
+In Section~\ref{sec:switch} Lemma~\ref{lem:wu} is applied to indicator functions $g$ of sets that are defined by
+$N$, so that it is needed with a constant that does not depend on $g$. Neither quotation states this as a
+separate clause. It follows from the statement for one function at a time, because that statement holds for
+every bounded real function and with the same $B$ for all of them: if $|g|\le1$ then
+$\sum_{k\le x}g(k)^2/k\le1+\log x\le3\log x$ for $x\ge2$, so that the hypothesis holds with $C=1$.
+
+\begin{lemma}[uniform form for bounded coefficients]\label{lem:wuunif}
+Let $\frac35<t\le1$, $0\le\beta<\frac{5t-3}2$ and $A>0$, and let $B=B(A,1)$ be as in Lemma~\ref{lem:wu}. There is a
+number $M_0$, depending on $t$, $\beta$ and $A$ only, such that for every real $x\ge3$ and every real function
+$g$ with $|g|\le1$ the left side of the inequality of Lemma~\ref{lem:wu} is at most $M_0\,x^{t}(\log x)^{-A}$. Here
+$g$ may depend on $x$.
+\end{lemma}
+
+\begin{proof}
+The argument is that of \cite[Lemma~3.4(b), proof]{P12}. Let $\ell^\infty$ be the Banach space of the bounded real
+functions on the positive integers with the norm $\|g\|=\sup|g|$. For real $x\ge3$ put
+$D=x^{t-1/2}(\log x)^{-B}$, and call a \emph{choice} for $x$ a family $c=(y_d,l_d,h_d,\epsilon_d)_{d\le D}$ of real
+numbers $y_d\in[x/2,x]$ and $h_d\in(0,x^{t}]$, residue classes $l_d$ coprime to $d$ and signs
+$\epsilon_d\in\{1,-1\}$. Put
+\[
+ T_{x,c}(g)=\frac{(\log x)^{A}}{x^{t}}\sum_{d\le D}\epsilon_d\sum_{\substack{k\le x^{\beta}\\(k,d)=1}}g(k)
+ \Bigl(\sum_{\substack{y_d<kp\le y_d+h_d\\ kp\equiv l_d\ (d)}}1-\frac1{\varphi(d)}\sum_{y_d<kp\le y_d+h_d}1\Bigr).
+\]
+This is a linear functional on $\ell^\infty$. The number of primes $p$ with $y<kp\le y+h$ is at most $h/k+1$, and
+there are at most $x^{t-1/2}$ moduli, so that
+\[
+ |T_{x,c}(g)|\le b(x)\,\|g\|,\qquad b(x)=\frac{(\log x)^{A}}{x^{1/2}}\cdot2\bigl(x^{t}(1+\log x)+x^{\beta}\bigr),
+\]
+and $b$ is bounded on every bounded interval. Let $g\in\ell^\infty$ with $\|g\|\le1$. By Lemma~\ref{lem:wu},
+applied to this one function with $C=1$, there are numbers $C_g$ and $x_g$ such that $|T_{x,c}(g)|\le C_g$ for all
+$x\ge x_g$ and all choices $c$; for $3\le x\le x_g$ we have $|T_{x,c}(g)|\le\sup_{[3,x_g]}b$. Hence
+$\sup_{x,c}|T_{x,c}(g)|<\infty$ for every $g\in\ell^\infty$, and by the uniform boundedness principle (the theorem
+of Banach and Steinhaus) $M_0=\sup_{x,c}\|T_{x,c}\|<\infty$. Finally let $x\ge3$ and $|g|\le1$. For each $d\le D$
+the sum over $k$ in Lemma~\ref{lem:wu} takes only finitely many values as $y$, $l$ and $h$ vary, since it depends
+on $y$ and $y+h$ through their integer parts. Choose $y_d$, $l_d$, $h_d$ so that its absolute value is largest,
+and let $\epsilon_d$ be its sign. For this choice $c$ the left side of the inequality of Lemma~\ref{lem:wu} is
+$x^{t}(\log x)^{-A}\,T_{x,c}(g)\le M_0\,x^{t}(\log x)^{-A}$.
+\end{proof}
+
+The proof uses two features of the quoted statement: that it holds for every bounded real function, with no
+further condition on $g$, and that $B$, hence the range of the moduli, is the same for all of them. The number
+$M_0$ is not explicit. This is the only form in which Wu's theorem is used below, apart from the case
+\eqref{eq:pps} of a single fixed function.
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 
@@ -374,7 +450,7 @@ $\sum_{m<D_0}|r_m|\ll U\cL^{-3}$, since $x^{t-1/2}=N^{\lambda}$. In the second p
 theorem for the primes up to $N^{\theta}$ gives $\sum_{m<D_0}|r_m|\ll N^{\theta}\cL^{-3}$, since
 $(N^{\theta})^{1/2}=N^{\lambda}$. In both cases the sum is $o(H)$.
 
-The rest is as in \cite[Proposition~3.6]{P12}, with $\frac12$ replaced by $\lambda$ and $N/\cL$ by $X_0$. For
+The rest is as in \cite[Proposition~3.7]{P12}, with $\frac12$ replaced by $\lambda$ and $N/\cL$ by $X_0$. For
 \eqref{eq:L1} apply Lemma~\ref{lem:sieve} to $\cA$ with $X=X_0$, $w=z$, $D=D_0$ and use \eqref{eq:convert} with
 $\beta=\alpha_0$, $s=\lambda/\alpha_0-o(1)$. For \eqref{eq:L2}, let $p\nmid N$ be in band $i$; since
 $e_{i+1}\le e_M<\lambda$, $D=D_0/p\to\infty$. Lemma~\ref{lem:sieve} for $\cA_p$ with $X=X_0/(p-1)$,
@@ -413,7 +489,8 @@ the pairs $(a,p')$ of $\cB$ we have $N^{e}/\Delta<p'<\Delta N^{e'}$ and therefor
  a<\Delta N^{1-e}<2N^{1-e}.
 \end{equation}
 Let $D_1=x^{\theta-1/2}(\log x)^{-B}$ with $x=N-2U-2$ in the first problem and $x=N$ in the second, and
-$w=D_1^{1/2}$. For large $N$,
+$w=D_1^{1/2}$; here $B$ is the number that belongs to $A=6$ in Lemma~\ref{lem:wuunif} (and in part~(i) of
+Hypothesis~\ref{hyp:M} where that is used). For large $N$,
 \begin{equation}\label{eq:xrange}
  \frac x2\le y_0,\qquad y_0+h_0\le x,\qquad h_0\le x^{\theta}.
 \end{equation}
@@ -449,11 +526,12 @@ indicator function of $\cM\cap[A_j,A_{j+1})$. If $d\mid N-ap'$ then $(a,d)=1$, a
 \]
 The inner sums over $ap'\in\cI_j$ are sums over $y<ap'\le y+h$ with $y=y_j$, $h=h_j\ge1$ as in \eqref{eq:yh}. By
 \eqref{eq:range}, \eqref{eq:arange} and $x\ge N/3$ there is $\beta<(5\theta-3)/2$ with $2N^{1-e}\le x^{\beta}$ for
-large $N$, so that $g_j$ is supported on $k\le x^{\beta}$, and $\sum_kg_j(k)^2/k\le\cL$. (For the weight of
-Table~\ref{tab:weight} at $\theta=0.969$: $1-e\le0.922<0.9225$, and $\beta=0.92225$ will do.) Lemma~\ref{lem:wu}
-with $t=\theta$ and $A=6$, applied to each $g_j$, bounds the contribution of the first term to
-$\sum_{d<D_1}||\cB_d|-X/\varphi(d)|$ by $J\,x^{\theta}\cL^{-6}\ll N^{\theta}\cL^{-3}$; the implied constant of the
-lemma depends on $g_j$ only through the bound $\sum_kg_j(k)^2/k\le\cL$. If $(a,d)>1$ a prime $\ell\ge z$ divides
+large $N$, so that $g_j$ is supported on $k\le x^{\beta}$, and $0\le g_j\le1$. (For the weight of
+Table~\ref{tab:weight} at $\theta=0.969$: $1-e\le0.922<0.9225$, and $\beta=0.92225$ will do.) The functions $g_j$
+change with $N$, with $j$ and with the pattern, so that the estimate is needed with a constant that does not
+depend on them; this is Lemma~\ref{lem:wuunif}. With $t=\theta$ and $A=6$, applied to each $g_j$ with the class
+$l=N$ and with $y=y_j$, $h=h_j$, it bounds the contribution of the first term to
+$\sum_{d<D_1}||\cB_d|-X/\varphi(d)|$ by $M_0(J+1)\,x^{\theta}(\log x)^{-6}\ll N^{\theta}\cL^{-3}$. If $(a,d)>1$ a prime $\ell\ge z$ divides
 both, and the second term contributes $\ll\cL^{3}(h_0z^{-1}+N^{1/2})=o(H\cL^{-1})$. Under part~(i) of
 Hypothesis~\ref{hyp:M} the same bound holds in the second problem for every realisable pattern, without
 \eqref{eq:range}: there $x=N$, and $a<2N^{1-\alpha_0}$ by \eqref{eq:arange}.
@@ -472,7 +550,7 @@ $\cM(\eta)=\{a\in\cM:\ N^{1-e'-\eta}\le a\le N^{1-e+\eta}\}$ and
 The interval for $p'$ has length $h_0/a$ at height $y_0/a\asymp N/a$, and $h_0/a\ge(N/a)^{7/12+\delta}$ holds for
 $a\le N^{(12\theta-7)/5-\delta'}$; since $(12\theta-7)/5-(5\theta-3)/2=(1-\theta)/10>0$, \eqref{eq:range} and small
 $\eta$ place $a$ in this range. By the prime number
-theorem in short intervals and Mertens' theorem, as in \cite[Lemma~3.5 and Proposition~3.7]{P12},
+theorem in short intervals and Mertens' theorem, as in \cite[Lemma~3.6 and Proposition~3.8]{P12},
 \begin{equation}\label{eq:Xmain}
  X\le(1+o(1))\,h_0\sum_{a\in\cM(\eta)}\frac1{a\log(N/a)}=\bigl(n^\ast\mu_P+o(1)+O(\eta)\bigr)\frac{h_0}{\cL}.
 \end{equation}
@@ -521,14 +599,69 @@ weight serves both problems below.
 
 \section{Computation}\label{sec:num}
 
-\subsection{The linear programme}
-The script \texttt{chen\_short\_small\_lp.py} runs on one thread in about $50$ seconds. It integrates the delay
-equations for $A_\pm$ with step $10^{-3}$, computes the pattern masses by discrete convolution on a grid of mesh
-$1/2000$, and solves the programme with the dual simplex method. The conditions $W_P\le0$ on patterns that are not
-admissible are imposed by a prohibitive price. The programme only sees the patterns of positive mass on its
-grid; boundary patterns do not enter it, and admissibility in the sense of Definition~\ref{def:data}, for all
-realisable patterns, is verified only for the explicit weight of Proposition~\ref{prop:encl}. Table~\ref{tab:cal} is the calibration and Table~\ref{tab:lp} the
-output; Figure~\ref{fig:curves} shows the two functions of $\theta$.
+\subsection{The search for weights}\label{sec:search}
+Nothing in this subsection is used in a proof. Theorem~\ref{thm:A} and Proposition~\ref{prop:B} rest on the one
+weight $W^\ast$ of Section~\ref{sec:explicit}, whose admissibility is a finite check in rational arithmetic and
+whose value is enclosed there. Here we describe a floating-point search on finitely many grids. It shows how
+weights of this shape are found and what the weights that were found give. It does not determine the reach of
+the method.
+
+\emph{One grid.} The script \texttt{chen\_short\_small\_lp.py} (single thread) treats a grid $G$ with rational
+$\alpha_0$ and rational band edges in four steps.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item It lists, in exact rational arithmetic, all realisable patterns $P$ with $|P|\ge3$ whose largest band
+$[e,e')$ has $e\le c_{\mathrm{sw}}$, the boundary patterns included. We call them the \emph{forbidden patterns}
+of $G$. The comparisons $\sigma^-(P)<1\le\sigma^+(P)$ and $e\le c_{\mathrm{sw}}$ are comparisons of fractions,
+and the list does not depend on the numerical masses. Each forbidden pattern is one inequality $W_P\le0$ of the
+programme.
+\item It computes $A_\pm$ by the trapezoidal rule with step $10^{-3}$, the integrals $U_i$ and $P_{ij}$ by
+Gauss--Legendre quadrature, and the masses $\mu_P$ by discrete convolution on a mesh of $1/2000$. The patterns
+whose largest band starts above $c_{\mathrm{sw}}$ and whose numerical mass exceeds $10^{-13}$ form the switched
+term.
+\item It solves the linear programme, with the additional bounds $\varphi_i,\psi_{ij}\le4$ and with
+$\varphi_i=0$ on the bands that end above $\lambda-\frac1{50}$. The programme has one inequality for each
+pattern, up to $5\cdot10^{5}$ on the finest grids. It is solved through its dual, which has one inequality for
+each coefficient of the weight, by the dual simplex method, and the weight is read off from the multipliers.
+\item The solver returns the inequalities of \textup{(1)} up to rounding. The script evaluates $W_P$ on every
+forbidden pattern in exact rational arithmetic for the coefficients returned, raises $\varphi_i$ by a common
+amount, about $7\cdot10^{-13}$, on the bands that start at or below $c_{\mathrm{sw}}$, checks in exact arithmetic
+that then $W_P\le-10^{-12}$ on every forbidden pattern, and evaluates the functional directly for this weight.
+This value, and not the optimal value returned by the solver, is the number that is reported; over all grids
+the two differ by at most $7\cdot10^{-12}$.
+\end{enumerate}
+The number $\widehat C(\theta;G)$ obtained in this way is a floating-point value, without error bounds, of the
+functional at a weight on $G$ that satisfies the pattern conditions of Definition~\ref{def:data} exactly. Apart
+from the numerical errors it is a lower bound for $C_{\mathrm{short}}(\theta;G)$ or
+$C_{\mathrm{small}}(\theta;G)$. It is not an upper bound for anything. Under Hypothesis~\ref{hyp:M} every pattern
+may be switched in the second problem; then no pattern is forbidden, step~\textup{(1)} is empty, and the value
+has a meaning only under both parts of the hypothesis.
+
+\emph{The grids.} Let $\tau$ be the smallest multiple of $1/2000$ that is larger than $c_{\mathrm{sw}}$. For
+given $\alpha_0$ and band width $w$ the edges are the points $\alpha_0+kw$, $k\ge0$, below $\frac9{25}-\frac25w$,
+followed by $\frac9{25}$, $\frac12$ and $1$. If $c_{\mathrm{sw}}\ge\alpha_0$, the edge $\tau$ is added: it
+replaces the nearest of the points $\alpha_0+kw$ with $k\ge1$ if its distance from that point is less than
+$\frac25w$, and it is inserted otherwise. So every band that starts at or below $c_{\mathrm{sw}}$ ends at or
+below $\tau$, and the band that starts at $\tau$ can be switched, since $\tau>c_{\mathrm{sw}}$. Marks are allowed
+on the bands that end at or below $\lambda-\frac1{50}$. The bands above these carry no mark; they may be merged
+into the single unmarked band of Section~\ref{sec:proof} without changing the weight, the functional or the
+forbidden patterns. For every $\theta$ the search takes $\alpha_0=\lambda/r$ with
+$r\in\{4.2,\,4.6,\,5.0,\,5.4,\,5.8,\,6.2,\,6.5,\,6.7,\,7.0\}$ and, in the two blocks with a threshold, two more
+values of $\alpha_0$ for which no pattern is forbidden. One is $\alpha_0=\tau$: then no band starts at or below
+$c_{\mathrm{sw}}$. The other is $\alpha_0=1/(m+1)$, where $m$ is the largest integer with $m\tau<1$: then a
+pattern of $k$ bands that start at or below $c_{\mathrm{sw}}$ has $\sigma^+\le k\tau<1$ if $k\le m$ and
+$\sigma^-\ge k\alpha_0\ge1$ if $k>m$, so that it is not realisable. All these grids have $w=0.02$. The three
+values of $\alpha_0$ with the largest $\widehat C$ are then taken once more with $w=0.0125$, and the best of
+these three once more with $w=0.01$. This gives up to fifteen grids for each $\theta$ (thirteen under
+Hypothesis~\ref{hyp:M}) and $416$ grids in all. The script prints one line for each of them, and
+\texttt{chen\_short\_small\_lp.json} lists each grid with its edges as fractions, the number of its forbidden
+patterns and its value. Over the $416$ grids the largest value of $W_P$ on a forbidden pattern returned by the
+solver is $4.4\cdot10^{-14}$, the amount by which $\varphi_i$ is raised in step~\textup{(4)} is at most
+$6.9\cdot10^{-13}$, and the patterns left out of the switched term in step~\textup{(2)} have total numerical mass
+below $2\cdot10^{-10}$ on each grid. The run takes about $17$ minutes on one thread.
+
+Table~\ref{tab:cal} is the calibration of the numerical part. Table~\ref{tab:lp} gives, for each $\theta$, the
+largest of the values $\widehat C(\theta;G)$ over the grids, the grid on which it is attained, and the largest
+value for each of the three band widths; Figure~\ref{fig:curves} shows all the values.
 
 \begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lr}\toprule
@@ -539,47 +672,140 @@ three-term weight, first problem, $\theta=0.98$ / $0.974$ / $0.97$ & $+0.135$ / 
 zero of the three-term functional, first problem & $\theta=0.9760$\\
 three-term weight, second problem, $\theta=0.95$ / $0.945$ / $0.941$ & $-0.043$ / $-0.133$ / $-0.208$\\\bottomrule
 \end{tabular}
-\caption{Calibration. The first two lines are Chen's theorem without localisation. The three-term weight is $\varphi=\frac12$ below $N^{1/3}$ without pair marks, every pattern
-being switched. The weights of \cite{Wu04,Cai08,Cai15} use Chen's double sieve and further terms and are not
-reproduced here; the three-term values only locate the classical starting point (Ross: $0.98$).}\label{tab:cal}
+\caption{Calibration of the numerical part (floating point). The first two lines are Chen's theorem without
+localisation. The three-term weight is $\varphi=\frac12$ below $N^{1/3}$ without pair marks, with
+$\alpha_0=\lambda/5.4$, every pattern being switched. In the first problem no pattern is forbidden for the values
+of $\theta$ shown, since $\alpha_0>c_{\mathrm{sw}}$ there. In the second problem $c_{\mathrm{sw}}>\alpha_0$, so
+that the last line is the value of a model in which the range of Wu's theorem is ignored, and not a value of the
+functional of Definition~\ref{def:data}. The weights of
+\cite{Wu04,Cai08,Cai15} use Chen's double sieve and further terms and are not reproduced here; the three-term
+values only locate the classical starting point (Ross: $0.98$).}\label{tab:cal}
 \end{table}
 
-\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{lrrrrrr}\toprule
-problem & $\theta$ & $\lambda$ & $K$ & $c_{\mathrm{sw}}$ & patterns & $C(\theta)$\\\midrule
-almost equal & $0.972$ & $0.4720$ & $8.4746$ & $0.0700$ & $12057$ & $+0.1243$\\
-(Wu's theorem) & $0.970$ & $0.4700$ & $8.5106$ & $0.0750$ & $26863$ & $+0.0618$\\
- & $0.969$ & $0.4690$ & $8.5288$ & $0.0775$ & $26596$ & $+0.0301$\\
- & $0.9685$ & $0.4685$ & $8.5379$ & $0.0787$ & $25845$ & $+0.0141$\\
- & $0.968$ & $0.4680$ & $8.5470$ & $0.0800$ & $25704$ & $-0.0117$\\
- & $0.965$ & $0.4650$ & $8.6022$ & $0.0875$ & $14051$ & $-0.1399$\\
- & $0.960$ & $0.4600$ & $8.6957$ & $0.1000$ & $26031$ & $-0.3908$\\\midrule
-small primes & $0.960$ & $0.4800$ & $8.3478$ & $0.1000$ & $2512$ & $+0.2906$\\
-(Wu's theorem) & $0.955$ & $0.4775$ & $8.3956$ & $0.1125$ & $2326$ & $+0.1442$\\
- & $0.950$ & $0.4750$ & $8.4444$ & $0.1250$ & $2552$ & $-0.0079$\\
- & $0.941$ & $0.4705$ & $8.5351$ & $0.1475$ & $2403$ & $-0.1714$\\\midrule
-small primes & $0.941$ & $0.4705$ & $8.5351$ & --- & $12274$ & $+0.0620$\\
-(Hypothesis~\ref{hyp:M}) & $0.939$ & $0.4695$ & $8.5558$ & --- & $12273$ & $+0.0292$\\
- & $0.938$ & $0.4690$ & $8.5662$ & --- & $12273$ & $+0.0127$\\
- & $0.935$ & $0.4675$ & $8.5977$ & --- & $13688$ & $-0.0375$\\
- & $0.930$ & $0.4650$ & $8.6512$ & --- & $13447$ & $-0.1229$\\\bottomrule
+\begin{table}[!ht]\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lllllrrlrrr}\toprule
+ & & \multicolumn{6}{c}{grid of the largest value} & \multicolumn{3}{c}{largest $\widehat C$ with band width}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-11}
+$\theta$ & $\tau$ & $\alpha_0$ & $w$ & bands & switched & forb. & $\max W_P$ & $0.02$ & $0.0125$ & $0.01$\\\midrule
+\multicolumn{11}{l}{\emph{First problem, switching by Wu's theorem}}\\
+$0.972$ & $0.0705$ & $\tau$ & $0.01$ & $29$ & $303380$ & $0$ & --- & $+0.1289$ & $+0.1346$ & $\mathbf{+0.1352}$\\
+$0.970$ & $0.0755$ & $1/14$ & $0.01$ & $30$ & $494606$ & $0$ & --- & $+0.0618$ & $+0.0708$ & $\mathbf{+0.0714}$\\
+$0.969$ & $0.0780$ & $\lambda/6.5$ & $0.01$ & $30$ & $458368$ & $1$ & $-4\cdot10^{-16}$ & $+0.0250$ & $+0.0309$ & $\mathbf{+0.0323}$\\
+$0.9685$ & $0.0790$ & $\lambda/6.5$ & $0.01$ & $29$ & $268615$ & $1$ & $-4\cdot10^{-16}$ & $+0.0068$ & $+0.0125$ & $\mathbf{+0.0138}$\\
+$0.968$ & $0.0805$ & $\lambda/6.5$ & $0.01$ & $29$ & $266484$ & $1$ & $3\cdot10^{-16}$ & $-0.0130$ & $-0.0077$ & $\mathbf{-0.0065}$\\
+$0.9675$ & $0.0815$ & $\lambda/6.5$ & $0.01$ & $29$ & $279473$ & $1$ & $-4\cdot10^{-16}$ & $-0.0322$ & $-0.0272$ & $\mathbf{-0.0261}$\\
+$0.967$ & $0.0830$ & $\lambda/6.5$ & $0.01$ & $29$ & $277297$ & $1$ & $-4\cdot10^{-16}$ & $-0.0537$ & $-0.0490$ & $\mathbf{-0.0478}$\\
+$0.965$ & $0.0880$ & $\lambda/6.2$ & $0.0125$ & $23$ & $70027$ & $2$ & $3\cdot10^{-16}$ & $-0.1380$ & $\mathbf{-0.1342}$ & $-0.1342$\\
+$0.962$ & $0.0955$ & $\lambda/6.2$ & $0.01$ & $29$ & $220485$ & $20$ & $8\cdot10^{-16}$ & $-0.2777$ & $-0.2707$ & $\mathbf{-0.2707}$\\
+$0.960$ & $0.1005$ & $\lambda/6.2$ & $0.0125$ & $23$ & $83824$ & $21$ & $4\cdot10^{-16}$ & $-0.3764$ & $\mathbf{-0.3682}$ & $-0.3684$\\
+\midrule
+\multicolumn{11}{l}{\emph{Second problem, switching by Wu's theorem only}}\\
+$0.960$ & $0.1005$ & $\lambda/6.2$ & $0.01$ & $28$ & $176549$ & $18$ & $5\cdot10^{-16}$ & $+0.2897$ & $+0.2908$ & $\mathbf{+0.2923}$\\
+$0.955$ & $0.1130$ & $\lambda/5.8$ & $0.01$ & $28$ & $129459$ & $76$ & $2\cdot10^{-15}$ & $+0.1466$ & $+0.1511$ & $\mathbf{+0.1551}$\\
+$0.9525$ & $0.1190$ & $\lambda/5.4$ & $0.01$ & $27$ & $85874$ & $59$ & $1\cdot10^{-15}$ & $+0.1026$ & $+0.1026$ & $\mathbf{+0.1042}$\\
+$0.950$ & $0.1255$ & $\lambda/5.4$ & $0.01$ & $27$ & $89239$ & $209$ & $-1\cdot10^{-16}$ & $+0.0629$ & $+0.0633$ & $\mathbf{+0.0643}$\\
+$0.9475$ & $0.1315$ & $\lambda/5.4$ & $0.01$ & $27$ & $87386$ & $234$ & $3\cdot10^{-15}$ & $+0.0228$ & $+0.0236$ & $\mathbf{+0.0242}$\\
+$0.945$ & $0.1380$ & $\lambda/5.4$ & $0.01$ & $27$ & $88815$ & $593$ & $3\cdot10^{-15}$ & $-0.0179$ & $-0.0166$ & $\mathbf{-0.0164}$\\
+$0.941$ & $0.1480$ & $\lambda/5.4$ & $0.0125$ & $22$ & $37084$ & $583$ & $4\cdot10^{-15}$ & $-0.0840$ & $\mathbf{-0.0824}$ & $-0.0828$\\
+$0.938$ & $0.1555$ & $\lambda/5.4$ & $0.0125$ & $23$ & $48107$ & $1191$ & $4\cdot10^{-15}$ & $-0.1345$ & $\mathbf{-0.1323}$ & $-0.1332$\\
+$0.935$ & $0.1630$ & $\lambda/5.4$ & $0.0125$ & $22$ & $37165$ & $1227$ & $4\cdot10^{-15}$ & $-0.1861$ & $\mathbf{-0.1829}$ & $-0.1840$\\
+$0.930$ & $0.1755$ & $\lambda/5.4$ & $0.0125$ & $22$ & $36123$ & $2283$ & $7\cdot10^{-15}$ & $-0.2718$ & $\mathbf{-0.2693}$ & $-0.2706$\\
+\midrule
+\multicolumn{11}{l}{\emph{Second problem under Hypothesis~\ref{hyp:M} (no pattern is forbidden)}}\\
+$0.941$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $308317$ & $0$ & --- & $+0.0660$ & $+0.0720$ & $\mathbf{+0.0725}$\\
+$0.940$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $301793$ & $0$ & --- & $+0.0490$ & $+0.0554$ & $\mathbf{+0.0559}$\\
+$0.939$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $301162$ & $0$ & --- & $+0.0318$ & $+0.0387$ & $\mathbf{+0.0391}$\\
+$0.938$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $287236$ & $0$ & --- & $+0.0145$ & $+0.0219$ & $\mathbf{+0.0223}$\\
+$0.937$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $307179$ & $0$ & --- & $-0.0028$ & $+0.0050$ & $\mathbf{+0.0054}$\\
+$0.936$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $309431$ & $0$ & --- & $-0.0203$ & $-0.0120$ & $\mathbf{-0.0116}$\\
+$0.935$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $323980$ & $0$ & --- & $-0.0375$ & $-0.0290$ & $\mathbf{-0.0287}$\\
+$0.932$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $325004$ & $0$ & --- & $-0.0884$ & $-0.0808$ & $\mathbf{-0.0806}$\\
+$0.930$ & --- & $\lambda/6.7$ & $0.01$ & $29$ & $341021$ & $0$ & --- & $-0.1229$ & $-0.1157$ & $\mathbf{-0.1156}$\\
+\bottomrule
 \end{tabular}
-\caption{Output of the programme (floating point). Bands of width $0.02$ ($15$ to $17$ marked bands) in the first
-and third block, $0.03$ ($11$ bands) in the second; $\alpha_0=\lambda/6.5$ or the better of $\lambda/6.2$,
-$\lambda/6.7$.}\label{tab:lp}
+\caption{The search of Section~\ref{sec:search} (floating point, version of 30 December 2026). For each $\theta$
+the three columns on the right give the largest value over the grids with $w=0.02$ (up to eleven; nine under
+Hypothesis~\ref{hyp:M}), over the three grids with $w=0.0125$, and on the grid with $w=0.01$; the largest of the
+three is in bold. For the grid on which it is attained the table gives $\alpha_0$, the band width $w$, the number
+of bands that may carry marks, the number of patterns in the switched term, the number of forbidden patterns
+(each is one inequality $W_P\le0$ of the programme) and the largest $W_P$ on them as returned by the solver;
+$\tau$ is the smallest multiple of $1/2000$ above $c_{\mathrm{sw}}=(5-5\theta)/2$. After the adjustment of
+step~\textup{(4)}, $W_P\le-10^{-12}$ holds on every forbidden pattern of every grid in exact arithmetic. The
+values are samples on finitely many grids. They are not bounds for the method, and no proof uses them.}\label{tab:lp}
 \end{table}
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=0.95\textwidth]{fig2_constant_curves.pdf}
-\caption{The optimal constants $C_{\mathrm{short}}(\theta)$ and $C_{\mathrm{small}}(\theta)$ of the programme (floating point). For small primes two curves are shown: with Wu's theorem only, which is negative at $\theta=0.950$ and below, and under Hypothesis~\ref{hyp:M}; the positive values at $0.941$ and $0.939$ belong to the conditional curve. The red
-square is the enclosed value of Proposition~\ref{prop:encl}.}\label{fig:curves}
+\caption{The values $\widehat C(\theta;G)$ of the search of Section~\ref{sec:search} (floating point). Each grey
+dot is one grid $G$; the line joins the largest values. For small primes two series are shown: with Wu's
+theorem only, and under Hypothesis~\ref{hyp:M} (dashed; these values have a meaning only under both parts of
+the hypothesis). The values are not bounds, since other grids were not tried. The red square is the value of
+the functional at $W^\ast$, which is enclosed in Proposition~\ref{prop:encl}.}\label{fig:curves}
 \end{figure}
 
-At $\theta=0.9685$ the balance of \eqref{eq:Lambda} at the optimum of the first problem is
-$15.579-13.103+1.475-3.937=0.014$: root, single marks, pair marks, switched term. The optimal $\varphi_i$ decrease
-from $0.66$ at $N^{\alpha_0}$ to $0.35$ on $[0.292,0.312)$ and vanish above (Figure~\ref{fig:weight}).
+Three remarks on the reading of Table~\ref{tab:lp}.
 
-\subsection{The explicit weight and its enclosure}
+\emph{\textup{(i)} The value depends on the grid.} In the first problem at $\theta=0.969$ the eleven grids with
+$w=0.02$ give values from $-0.312$ at $\alpha_0=\lambda/4.2$ to $+0.025$ at $\alpha_0=\lambda/6.5$; the
+neighbouring ratios $6.2$ and $6.7$ give $+0.018$ and $+0.020$, and the two grids without forbidden patterns
+give $+0.010$ and $+0.001$. In the second problem with Wu's theorem alone the dependence on $\alpha_0$ is
+stronger: at $\theta=0.950$ the values with $w=0.02$ are $-0.164$ for $r=7.0$, $-0.007$ for $r=6.2$, $+0.063$
+for $r=5.4$ and $-0.010$ for $r=4.6$. The table of the version of 28 December 2026 used the ratios $6.2$ and
+$6.7$ only in this block, and it showed a negative value at $\theta=0.950$.
+
+\emph{\textup{(ii)} Finer bands change the values, and the sign of small entries.} In the first problem at
+$\theta=0.968$ the largest value is $-0.0130$ with $w=0.02$, $-0.0077$ with $w=0.0125$ and $-0.0065$ with
+$w=0.01$, all three at $\alpha_0=\lambda/6.5$. Under Hypothesis~\ref{hyp:M} at $\theta=0.937$ the three values
+are $-0.0028$, $+0.0050$ and $+0.0054$, all at $\alpha_0=\lambda/6.7$: the sign changes. In the first and in the
+third block the finer bands raise the largest value by $0.004$ to $0.010$. In the second block the change is
+between $0.001$ and $0.009$. In some rows ($\theta\le0.941$ in the second block, $\theta=0.965$ and $0.960$ in
+the first) the value with $w=0.01$ is slightly below the value with $w=0.0125$: the grids are not nested, and
+the value is not monotone in $w$. Bands finer than $0.01$ were not tried. So the search does not determine the sign of an entry of this size, even within the class of band
+weights with single and pair marks. This applies in particular to the entry $-0.0065$ at $\theta=0.968$.
+
+\emph{\textup{(iii)} There is no interpolation.} The table is a set of samples. We have no monotonicity or
+concavity statement in $\alpha_0$, in the band edges or in $\theta$ that would fill the gaps between them, and
+the set of patterns changes from grid to grid. In every row the largest value with $w=0.02$ is attained at a
+value of $\alpha_0$ strictly inside the range that was tried; this is all that can be said in favour of that
+range, and nothing comparable is known for the other parameters of a grid. A negative entry therefore says that the search
+found no weight with a positive floating-point value on the grids that were tried. It does not say that
+$C_{\mathrm{short}}(\theta;G)\le0$ or $C_{\mathrm{small}}(\theta;G)\le0$ for other grids $G$, and by
+\textup{(ii)} it does not even suggest this when the entry is small.
+
+\emph{Correction of the version of 28 December 2026.} In that version the conditions $W_P\le0$ were imposed by a
+prohibitive price on the patterns of numerical mass above $10^{-13}$ only, and a band that starts at
+$c_{\mathrm{sw}}$ itself was treated as switched (the comparison was $e\ge c_{\mathrm{sw}}-10^{-9}$). The weights
+that it returned did not satisfy Definition~\ref{def:data}. In the first problem at $\theta=0.969$ its grid had
+the band $[0.0775,0.09215)$, which starts at $c_{\mathrm{sw}}=0.0775$; eleven primes in this band form a
+realisable pattern, with $\sigma^-=0.8525$ and $\sigma^+\approx1.0137$, that cannot be switched, and the weight
+had $W_P\approx10.3$ on it. At $\theta=0.9685$ thirteen primes in the first band $[0.07208,0.079)$ form a
+realisable pattern whose band starts below $c_{\mathrm{sw}}=0.07875$; its numerical mass is below $10^{-13}$,
+and the weight had $W_P\approx17.5$ on it. These patterns have $\sigma^-<1<\sigma^+$, so that they are not
+boundary cases. With all forbidden patterns imposed on the same grids, the entries of the old table change as
+follows: in the first problem from $+0.0618$ to $+0.0014$ at $\theta=0.970$, from $+0.0301$ to $-0.0305$ at
+$0.969$, from $+0.0141$ to $+0.0068$ at $0.9685$ and from $-0.0117$ to $-0.0627$ at $0.968$; in the second
+problem with Wu's theorem from $+0.1442$ to $+0.0570$ at $\theta=0.955$ and from $-0.0079$ to $-0.0212$ at
+$0.950$. The row $\theta=0.972$ and the block under Hypothesis~\ref{hyp:M} had no forbidden pattern, and their
+old values are reproduced (those of the block under Hypothesis~\ref{hyp:M} on the grids $\alpha_0=\lambda/6.5$,
+$w=0.02$ of the present family). The last section of the log of the script lists this comparison for every row
+of the two blocks with Wu's theorem.
+The grids of Table~\ref{tab:lp} are not those of the old table, and a negative value on an old grid does not
+contradict a positive value on another grid. The proof of Theorem~\ref{thm:A} was not affected: it does not use
+the table, and $W^\ast$ has the single forbidden pattern of Proposition~\ref{prop:encl}\textup{(a)}, on which
+$W^\ast=-\frac94$, its first band edge above $c_{\mathrm{sw}}$ exceeding $c_{\mathrm{sw}}$ by $\frac1{2000}$.
+
+At $\theta=0.9685$ the weight found on the grid of the largest value ($\alpha_0=\lambda/6.5$, $w=0.01$) has the
+balance $15.579-13.360+1.484-3.689=0.014$ in \eqref{eq:Lambda}: root, single marks, pair marks, switched term.
+Its coefficients $\varphi_i$ decrease from $0.67$ on the first band to $0.33$ on $[0.312,0.322)$ and vanish
+above; Figure~\ref{fig:weight} shows the weight found at $\theta=0.969$. For comparison, the programme on the
+grid of $W^\ast$ itself has the floating-point optimum $0.0234$ at $\theta=0.969$, and the functional at
+$W^\ast$ is $0.0220$ in floating point; neither number is used below.
+
+\subsection{The explicit weight and its enclosure}\label{sec:explicit}
+This subsection does not depend on the search of Section~\ref{sec:search}. The weight $W^\ast$ of
+Table~\ref{tab:weight} has its own grid, $\alpha_0=\frac9{125}$ with eight marked bands, and rational
+coefficients; it is not one of the grids of Table~\ref{tab:lp}, and how it was found plays no role below. Its
+admissibility is proved by a finite enumeration in rational arithmetic, and its value is enclosed.
 
 \begin{table}[!ht]\centering\footnotesize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{1.7pt}
 \begin{tabular}{lccccccccc}\toprule
@@ -594,7 +820,9 @@ $\psi_{05}=\psi_{15}=\psi_{25}=\frac18$; $\psi_{ij}=0$ otherwise.}\label{tab:wei
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=0.8\textwidth]{fig3_band_weights.pdf}
-\caption{Single-mark coefficients: optimum of the programme at $\theta=0.969$ and the weight $W^\ast$.}\label{fig:weight}
+\caption{Single-mark coefficients $\varphi_i$: the weight found by the search of Section~\ref{sec:search} at
+$\theta=0.969$ on the grid of the largest value in Table~\ref{tab:lp} (floating point), and the explicit weight
+$W^\ast$ of Table~\ref{tab:weight}, which is the one used in the proofs.}\label{fig:weight}
 \end{figure}
 
 \begin{proposition}\label{prop:encl}
@@ -604,7 +832,11 @@ Let $W^\ast$ be the weight of Table~\ref{tab:weight}.
 satisfy $e_{i+1}+e_{j+1}\le0.3385$, and exactly one realisable pattern is not admissible, namely thirteen prime
 factors in band $0$, with $W^\ast=1-13\cdot\frac58+78\cdot\frac1{16}=-\frac94$.
 \item $0.018911\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024410$.
-\item $0.020644\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$. This is a statement about the functional; it gives a lower bound for $R_{\mathrm{small}}(N,0.939)$ only under Hypothesis~\ref{hyp:M} \textup{(Proposition~\ref{prop:B})}.
+\item $0.020644\le\Lambda_{\mathrm{small}}(0.939;W^\ast)\le0.026153$. This is a statement about the functional; it
+gives a lower bound for $R_{\mathrm{small}}(N,0.939)$ only if both parts of Hypothesis~\ref{hyp:M} hold
+\textup{(Proposition~\ref{prop:B})}. For the second problem with Wu's theorem alone $W^\ast$ is not admissible at
+$\theta=0.939$: there $c_{\mathrm{sw}}=0.1525$, and eleven primes in band $1$ form a realisable pattern
+\textup{(}$\sigma^-=0.858$, $\sigma^+=1.1$\textup{)} that cannot be switched and has $W^\ast=1-11\cdot\frac58+55\cdot\frac14=\frac{63}8$.
 \end{enumerate}
 The four terms of \eqref{eq:Lambda} are enclosed as follows; here and in \textup{(b)}, \textup{(c)} lower ends
 are rounded down and upper ends are rounded up.
@@ -635,8 +867,8 @@ switched prime has $e\ge0.078$, so that $1-e\le0.922<0.9225=(5\theta-3)/2$.
 \end{proof}
 
 The proof of \textup{(b)} and \textup{(c)} is the program \texttt{verify\_short\_small\_enclosure.py} (single
-thread, about $10$ seconds), which shares no code with the optimisation script and follows the enclosure program
-of \cite{P12}. The functions $A_\pm$ are enclosed by monotone step bounds for their delay equations on a mesh of
+thread, about $10$ seconds), which shares no code with the search script of Section~\ref{sec:search} and follows
+the enclosure program of \cite{P12}. The functions $A_\pm$ are enclosed by monotone step bounds for their delay equations on a mesh of
 width $10^{-5}$. The single marks are bounded above and the pair marks below cell by cell, each factor at its
 worst end point. Of the $5347$ patterns with $\sigma^-<1<\sigma^+$ and rank at least $3$, $3235$ have
 $W^\ast>0$; the largest value is $\frac{189}{16}$ and the largest rank is $13$. For each of them all variables
@@ -687,10 +919,12 @@ program.}\label{tab:round}
  \Lambda_{\mathrm{small}}(0.939;W^\ast)\in[0.021271,0.025743],
 \]
 with the same $5347$ and $3235$ patterns (the second interval, like part~(c) of the proposition, is used only
-under Hypothesis~\ref{hyp:M}). The floating-point values of the first script, $0.02199$ and
-$0.02372$, lie in the corresponding intervals at both cell widths. The finer run
-and the first script test the stability of the computation; they are not a second proof, and neither is any
-other use of the weight $W^\ast$.
+under both parts of Hypothesis~\ref{hyp:M}). The script of Section~\ref{sec:search}, which shares no code with
+the enclosure program, evaluates the functional at $W^\ast$ in floating point as $0.02199$ and $0.02372$; these
+lie in the corresponding intervals at both cell widths. The same script enumerates the forbidden patterns of the
+grid of $W^\ast$ at $\theta=0.969$ independently and finds the single pattern of
+Proposition~\ref{prop:encl}\textup{(a)} with $W^\ast=-\frac94$. The finer run and the search script test the
+stability of the computation; they are not a second proof, and neither is any other use of the weight $W^\ast$.
 
 The proposition is a statement about two real numbers and about finitely many rational inequalities. The sieve
 inequality is Theorem~\ref{thm:main}.
@@ -698,12 +932,23 @@ inequality is Theorem~\ref{thm:main}.
 \section{Limits of the method}\label{sec:limits}
 
 The aim of this project was an exponent near $0.96$ in the first problem and near $0.93$ in the second. Neither
-is reached, and the programme shows that band weights with single and pair marks do not reach them with the
-present arithmetic input: $C_{\mathrm{short}}(0.968)<0$ and $C_{\mathrm{short}}(0.960)\approx-0.39$, and even
-under Hypothesis~\ref{hyp:M}, $C_{\mathrm{small}}(0.935)<0$ and $C_{\mathrm{small}}(0.930)\approx-0.12$
-(Table~\ref{tab:lp}). In both problems the constant falls by about $0.03$ when $\theta$ decreases by $0.001$,
-because the root term and the single marks, each of size $15$, react to the level $\lambda$ with opposite signs
-and nearly cancel.
+is reached. What can be said about the reach of the method is limited to the search of
+Section~\ref{sec:search}. On the grids that were tried, the largest value of the functional in the first problem
+is $-0.0065$ at $\theta=0.968$ and $-0.368$ at $\theta=0.960$; in the second problem with Wu's theorem alone
+it is $-0.016$ at $\theta=0.945$ and $-0.082$ at $\theta=0.941$; and under Hypothesis~\ref{hyp:M} it is
+$-0.012$ at $\theta=0.936$ and $-0.116$ at $\theta=0.930$ (Table~\ref{tab:lp}). These are floating-point
+values on finitely many grids. We have no monotonicity or concavity statement in $\alpha_0$, in the band edges
+or in $\theta$ that would turn them into an upper bound for the functional on all grids, and the search itself
+shows that the sign of a small entry depends on the grid (Section~\ref{sec:search}, remarks (i) and (ii)). So
+the search does not prove that band weights with single and pair marks fail at $\theta=0.968$, or at any other
+exponent; it records that the weights it found do not succeed there. At $\theta=0.968$ the largest value is
+$-0.0065$ and has risen with each refinement of the bands, so that this exponent is left undecided. The
+deficits at $\theta=0.960$ and at $\theta=0.930$, namely $0.37$ and $0.12$, are more than ten times the largest
+change produced by the finer bands in Table~\ref{tab:lp}, which is $0.010$. This is evidence, and not a proof,
+that these two exponents are out of reach of band weights with the present arithmetic input. On the grids of the
+table the largest value falls by about $0.04$ in the first problem and by about $0.017$ in the second problem
+under Hypothesis~\ref{hyp:M} when $\theta$ decreases by $0.001$; the functional is a difference of terms of size
+$15$.
 
 Three inputs would change the picture, and none is used here.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
@@ -712,24 +957,28 @@ for the number of integers with a given pattern in part~(ii) of Hypothesis~\ref{
 Proposition~\ref{prop:B} into a theorem. We have not examined whether the proof in \cite{Cai15} extends from the
 sets considered there to the indicator functions of patterns.
 \item A level beyond $\theta-\frac12$ in short intervals for the sequences $N-p$ and $N-ap'$, even for special
-moduli, enters $\lambda$ and $K$ directly. A gain of $0.01$ in the level corresponds to about $0.3$ in the
-constant.
+moduli, enters $\lambda$ and $K$ directly. On the grids of Table~\ref{tab:lp} a gain of $0.01$ in the level
+corresponds to about $0.4$ in the value of the functional in the first problem.
 \item Chen's double sieve, used in \cite{Wu04,Cai08}, improves the linear sieve bounds \eqref{eq:L1} and
 \eqref{eq:L2} themselves; it is not a band weight and could be combined with the programme.
 \end{enumerate}
 The status of Theorem~\ref{thm:A} should be read with the following in mind. Its margin is $0.019$ against
 terms of size $15$. It depends on the weighted inequality with pair marks, which in the classical setting gives
 the constant $0.9358$ for Chen's theorem at level $\frac12$ \cite{P12}, above the published $0.899$ of
-\cite{Wu08}; that manuscript is not refereed. Lemma~\ref{lem:wu} is used in the form quoted in \cite{RLi}. The
-enclosure of Proposition~\ref{prop:encl} rests on a priori rounding bounds and has not been repeated with
-directed rounding or by an independent program.
+\cite{Wu08}; that manuscript is not refereed. Lemma~\ref{lem:wu} is used in the form quoted in \cite{RLi} and
+\cite{Wu04}, made uniform in the coefficient by Lemma~\ref{lem:wuunif}; the paper \cite{Wu93} itself was not
+consulted. The enclosure of Proposition~\ref{prop:encl} rests on a priori rounding bounds and has not been
+repeated with directed rounding or by an independent program. The proof does not use the search of
+Section~\ref{sec:search}: the table of that search in the version of 28 December 2026 was wrong (its weights
+violated Definition~\ref{def:data}) and has been recomputed, and this had no effect on
+Proposition~\ref{prop:encl}, which concerns the one weight $W^\ast$.
 
 \begin{thebibliography}{99}\small
 \bibitem{Cai02} Y. Cai, \emph{Chen's theorem with small primes}, Acta Math. Sin. (Engl. Ser.) 18 (2002), 597--604.
 \bibitem{Cai08} Y. Cai, \emph{On Chen's theorem. II}, J. Number Theory 128 (2008), 1336--1357.
 \bibitem{Cai15} Y. Cai, \emph{A remark on Chen's theorem with small primes}, Taiwanese J. Math. 19 (2015), 1183--1202.
 \bibitem{CaiLu} Y. Cai, M. Lu, \emph{Chen's theorem in short intervals}, Acta Arith. 91 (1999), 311--323.
-\bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 2026.
+\bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 24 December 2026, revised 30 December 2026 (repository commit \texttt{c761c72}); the numbers of its statements are quoted from this version.
 \bibitem{Huxley} M. N. Huxley, \emph{On the difference between consecutive primes}, Invent. Math. 15 (1972), 164--170.
 \bibitem{Iw80} H. Iwaniec, \emph{Rosser's sieve}, Acta Arith. 36 (1980), 171--202.
 \bibitem{LiCai} Y. Li, Y. Cai, \emph{Chen's theorem with small primes}, Chinese Ann. Math. Ser. B 32 (2011), 387--396.
