@@ -248,3 +248,11 @@ here: the numbers of the statements of Paper 12 quoted in this paper are those o
 2026-12-30), and since that commit the source of Paper 12 has changed on its first page only (DOI in the footnote,
 "Preprint" in the date line, "this paper"; its commits 32c44e9 and 8b60c2b). The DOI of Paper 12 is reserved
 (2027-01-01) and resolves once its record is published. Nothing else is changed in this paper; 19 pp.
+
+## Change of 2027-01-01 (status note moved from the date line to a first-page footnote)
+
+The line under the author now reads "Preprint, 30 December 2026" only. The status note that followed it there
+("Theorem 1.2 rests on ... they are not bounds for the method") is a footnote to that line at the bottom of the first
+page, below the footnote with the address, the repository and the DOI; it begins "Not refereed." and its wording is
+otherwise unchanged. Pages 2–19 are as before. No statement, proof, number or program is changed; 19 pp. Where
+earlier sections of this file say "date line", this footnote is meant.
