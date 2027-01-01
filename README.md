@@ -246,8 +246,8 @@ weights for Proposition (1+α): a linear programme, the transfer identity and a 
 Zenodo, https://doi.org/10.5281/zenodo.25868169." It no longer names the dates and the commit; they are recorded
 here: the numbers of the statements of Paper 12 quoted in this paper are those of its commit c761c72 (text of
 2026-12-30), and since that commit the source of Paper 12 has changed on its first page only (DOI in the footnote,
-"Preprint" in the date line, "this paper", status note moved to a footnote; its commits 32c44e9, 8b60c2b and
-8ff5685; its page breaks moved by a few lines, and it is cited here by statement numbers only). The DOI of Paper 12 is reserved
+"this paper", status note moved to a footnote, date line removed; its commits 32c44e9, 8b60c2b, 8ff5685 and
+93906b9; its page breaks moved by a few lines, and it is cited here by statement numbers only). The DOI of Paper 12 is reserved
 (2027-01-01) and resolves once its record is published. Nothing else is changed in this paper; 19 pp.
 
 ## Change of 2027-01-01 (status note moved from the date line to a first-page footnote)
@@ -257,3 +257,13 @@ The line under the author now reads "Preprint, 30 December 2026" only. The statu
 page, below the footnote with the address, the repository and the DOI; it begins "Not refereed." and its wording is
 otherwise unchanged. Pages 2–19 are as before. No statement, proof, number or program is changed; 19 pp. Where
 earlier sections of this file say "date line", this footnote is meant.
+
+## Change of 2027-01-01 (date line removed)
+
+The line "Preprint, 30 December 2026" under the author is removed: the record at Zenodo states the type (preprint)
+and the date of publication (2027-01-01). The status note ("Not refereed. Theorem 1.2 rests on ...") is now a
+footnote to the title and is printed first at the bottom of the first page; the footnote with the address, the
+repository and the DOI follows it. The wording of both is unchanged. The paper itself now carries no date; its text
+is that of 2026-12-30 (commit 73900bb) with the first-page changes and the new form of reference [5] described
+above. Pages 2–19 are as before; 19 pp. No statement, proof, number, numbering or program is changed. The same
+change was made in Paper 12.
