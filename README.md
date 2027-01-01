@@ -238,3 +238,11 @@ Two wordings on the first page follow the name: the date line reads "Preprint, 3
 draft"). The paper is still not refereed, and the section "Open points before sending out" stands as written. No
 statement, proof, number or program is changed: the text, the numbering, the programs and their logs are those of
 commit 73900bb; 19 pp. Sections of this file written before this date say "draft" where the paper is meant.
+
+## Change of 2027-01-01 (reference [5]: DOI of Paper 12)
+
+The bibliography entry of Paper 12 (`\bibitem{P12}`, printed as [5]) now gives its Zenodo DOI next to the commit:
+"(repository commit c761c72; archived at Zenodo, DOI 10.5281/zenodo.25868169)". That DOI is reserved (2027-01-01) and
+resolves once the record of Paper 12 is published. Since c761c72 the source of Paper 12 has changed on its first page
+only (DOI in the footnote, "Preprint" in the date line, "this paper"; its commits 32c44e9 and 8b60c2b), so the numbers
+of its statements quoted here are the same in both. Nothing else is changed in this paper; 19 pp.
