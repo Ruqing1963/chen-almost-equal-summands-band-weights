@@ -1,8 +1,11 @@
 # Paper 13 — Chen's theorem with almost equal summands / small primes, band-weight LP
 
-Status 2026-12-30: draft revised after four internal reviews (of commits cd24a13, d279b6a, f755b6d, 6dda5be), 19 pp.,
-not refereed.
+Status 2027-01-01: preprint (text of 2026-12-30), revised after four internal reviews (of commits cd24a13, d279b6a,
+f755b6d, 6dda5be), 19 pp., not refereed.
 Repository (private): https://github.com/Ruqing1963/chen-almost-equal-summands-band-weights
+
+Zenodo: DOI [10.5281/zenodo.25868646](https://doi.org/10.5281/zenodo.25868646) (reserved on 2027-01-01; the link
+resolves once the record is published). The DOI is printed in the footnote of the first page of the paper.
 
 ## What is obtained
 
@@ -49,7 +52,8 @@ Three kinds of statements with different status. The draft keeps them apart.
    adjustment W_P ≤ −6e-12 on every forbidden pattern of every grid (exact arithmetic).
 
 ## Files
-- `paper13_chen_short_small_draft.tex/.pdf` — draft.
+- `paper13_chen_short_small.tex/.pdf` — the paper, 19 pp. (until commit 73900bb the two files were named
+  `paper13_chen_short_small_draft.tex/.pdf`).
 - `chen_short_small_lp.py` — the search of item 3; single thread, about 17 min; writes
   `chen_short_small_lp.json/.log`. Version of 2026-12-30: rational band edges, forbidden patterns enumerated exactly
   and imposed as inequality rows, the programme solved through its dual, Λ evaluated directly for the weight that is
@@ -224,3 +228,13 @@ both forms were solved they agree to 8 digits. Two complete runs of the final sc
 **Not done.** Wu 1993 not read. No enclosure for any weight other than W* (so no claim at 0.9685, and none for small
 primes with Wu's theorem alone). No band width below 0.01, no other rule for the band edges, no proof of any upper
 bound for band weights.
+
+## Change of 2027-01-01 (Zenodo DOI; file name, "draft" removed)
+
+The reserved DOI 10.5281/zenodo.25868646 is added to the first-page footnote of the paper, after the address of the
+repository. The paper is renamed from `paper13_chen_short_small_draft.tex/.pdf` to `paper13_chen_short_small.tex/.pdf`.
+Two wordings on the first page follow the name: the date line reads "Preprint, 30 December 2026 --- not refereed"
+(was "Draft of 30 December 2026 --- not refereed"), and the footnote reads "accompany this paper" (was "this
+draft"). The paper is still not refereed, and the section "Open points before sending out" stands as written. No
+statement, proof, number or program is changed: the text, the numbering, the programs and their logs are those of
+commit 73900bb; 19 pp. Sections of this file written before this date say "draft" where the paper is meant.
