@@ -241,8 +241,10 @@ commit 73900bb; 19 pp. Sections of this file written before this date say "draft
 
 ## Change of 2027-01-01 (reference [5]: DOI of Paper 12)
 
-The bibliography entry of Paper 12 (`\bibitem{P12}`, printed as [5]) now gives its Zenodo DOI next to the commit:
-"(repository commit c761c72; archived at Zenodo, DOI 10.5281/zenodo.25868169)". That DOI is reserved (2027-01-01) and
-resolves once the record of Paper 12 is published. Since c761c72 the source of Paper 12 has changed on its first page
-only (DOI in the footnote, "Preprint" in the date line, "this paper"; its commits 32c44e9 and 8b60c2b), so the numbers
-of its statements quoted here are the same in both. Nothing else is changed in this paper; 19 pp.
+The bibliography entry of Paper 12 (`\bibitem{P12}`, printed as [5]) is now in the usual form: "R. Chen, *Band
+weights for Proposition (1+α): a linear programme, the transfer identity and a level-1/2 baseline*, preprint (2026),
+Zenodo, https://doi.org/10.5281/zenodo.25868169." It no longer names the dates and the commit; they are recorded
+here: the numbers of the statements of Paper 12 quoted in this paper are those of its commit c761c72 (text of
+2026-12-30), and since that commit the source of Paper 12 has changed on its first page only (DOI in the footnote,
+"Preprint" in the date line, "this paper"; its commits 32c44e9 and 8b60c2b). The DOI of Paper 12 is reserved
+(2027-01-01) and resolves once its record is published. Nothing else is changed in this paper; 19 pp.
